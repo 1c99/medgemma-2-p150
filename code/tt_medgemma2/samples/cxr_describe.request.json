@@ -1,0 +1,1 @@
+{"prompt": "Describe this X-ray", "system": "You are an expert radiologist.", "image_file": "chest_xray_pa_3-8-2010.png", "max_new_tokens": 32}

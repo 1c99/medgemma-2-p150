@@ -1,0 +1,31 @@
+# Performance: MedGemma 2 on Tenstorrent p150a
+
+Speed of this port on one Tenstorrent p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16,
+Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`). The text below is the speed section of the model card
+(`tt-model.yaml`, `card.performance`), copied unchanged. File names in it are relative to
+[`packaging/evidence/p150/wavefive-r7-9700x/`](../packaging/evidence/p150/wavefive-r7-9700x/).
+
+## Precision profiles
+
+The default profile is `accurate`.
+
+- `fast`: the 128 experts of every layer (22.8B of the 25.8B parameters) in bfloat4_b; attention and dense MLP weights in bfloat8_b; router, LM head and embedding in bf16.
+- `accurate`: every matmul weight (experts, attention, dense MLP) in bfloat8_b; router, LM head and embedding in bf16.
+
+## Speed on the p150a
+
+Speed on the p150 (warm, batch 1, decode traced with one trace per request; medians, wall clock on the host
+including reading the 262k logits back; no other job ran on the host or the card during these runs).
+
+| profile, batch 1 | fast (p150) | accurate (p150) |
+| --- | --- | --- |
+| Vision tower and its host inputs, one image of 10080 patches, Python API stage (ms) | 1250 | 1246 |
+| Prefill, 36-token text prompt (ms) | 457 | 458 |
+| Prefill, 1119-token VQA-RAD prompt with its image (ms) | 2330 | 2345 |
+| Decode, one token (ms; tok/s) | 23.1; 43.3 | 23.8; 42.0 |
+| Time to first token, Python `model(...)`, VQA-RAD sample (ms) | 3608 | 3619 |
+
+Both profiles run the same bf16 vision tower (five calls each, 1243 to 1293 ms). Decode is 0.7 ms per token faster
+with the experts in bfloat4_b than in bfloat8_b (23.1 against 23.8 ms over 63 traced steps): the expert matmuls
+read half the bytes but take 4.3 of the 22.2 ms of device kernel time
+(`perf/decode_profile_round3_2026-12-12.md`), so `fast` mainly saves device DRAM.

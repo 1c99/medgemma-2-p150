@@ -1,0 +1,92 @@
+{
+ "what": "fp32 CPU goldens (code/scripts/make_goldens.py, layer-streamed transformers Gemma-4, greedy) recomputed on this host on 2026-12-11 under the package's canonical x86 CPU kernels (tt_medgemma2/host_kernels.py: ATEN_CPU_CAPABILITY=avx2, MKL_CBWR=AVX2,STRICT, 8 intra-op threads), because the golden tensors are derived from the gated weights and are never committed. The goldens the gates were frozen on could not be regenerated (host/reference_reproduction_screen.json), so these are recomputed, not original. sha256 is over golden.safetensors. Every stage report, decode trace and e2e row in this folder is measured against these goldens.",
+ "samples": {
+  "text_question": {
+   "dtype": "float32",
+   "host_kernels": {
+    "isa": "AVX2",
+    "mkl_cbwr": "AVX2,STRICT",
+    "threads": 8
+   },
+   "threads": 8,
+   "transformers": "5.12.1",
+   "torch": "2.11.0+cpu",
+   "host": "x86_64",
+   "answer": "Pancreas",
+   "max_rss_bytes": 56699318272,
+   "sha256": "2dae739fe7fb140e0cf42bac3dd2c9624a742dff8852f2dd1375f070062c10f9"
+  },
+  "vqa_rad_test_0000": {
+   "dtype": "float32",
+   "host_kernels": {
+    "isa": "AVX2",
+    "mkl_cbwr": "AVX2,STRICT",
+    "threads": 8
+   },
+   "threads": 8,
+   "transformers": "5.12.1",
+   "torch": "2.11.0+cpu",
+   "host": "x86_64",
+   "answer": "No.",
+   "max_rss_bytes": 57714171904,
+   "sha256": "67837a04b1304aeff421ea4d5c2e000134542b0bb9470091cd8208423ebcb6d9"
+  },
+  "text_long": {
+   "dtype": "float32",
+   "host_kernels": {
+    "isa": "AVX2",
+    "mkl_cbwr": "AVX2,STRICT",
+    "threads": 8
+   },
+   "threads": 8,
+   "transformers": "5.12.1",
+   "torch": "2.11.0+cpu",
+   "host": "x86_64",
+   "answer": "The human heart consists of four chambers:\n\n1.  **Right Atrium:** Receives deoxygenated blood from the body.\n2.  **",
+   "max_rss_bytes": 58222026752,
+   "sha256": "ddcc65453ae92704fc38914e8e00a0b3803cd6daa654598499c33b5021e33a9a"
+  },
+  "cxr_describe": {
+   "dtype": "float32",
+   "host_kernels": {
+    "isa": "AVX2",
+    "mkl_cbwr": "AVX2,STRICT",
+    "threads": 8
+   },
+   "threads": 8,
+   "transformers": "5.12.1",
+   "torch": "2.11.0+cpu",
+   "host": "x86_64",
+   "answer": "This is a posterior-anterior (PA) chest X-ray. The lungs are clear, and the heart size is normal. The mediastinal contours are normal",
+   "max_rss_bytes": 57505951744,
+   "sha256": "a75287f5c75fa51c531f48ef5bc233309616f30c086fdd3e86ebe4b2a1b06831"
+  }
+ },
+ "vs_committed_reference": {
+  "text_question": {
+   "prompt_tokens_equal": true,
+   "tokens_compared": 3,
+   "first_differing_token": null
+  },
+  "vqa_rad_test_0000": {
+   "prompt_tokens_equal": true,
+   "tokens_compared": 3,
+   "first_differing_token": null
+  },
+  "text_long": {
+   "prompt_tokens_equal": true,
+   "tokens_compared": 32,
+   "first_differing_token": null
+  },
+  "cxr_describe": {
+   "prompt_tokens_equal": true,
+   "tokens_compared": 32,
+   "first_differing_token": null
+  }
+ },
+ "determinism_check_text_question": {
+  "regenerated": "2026-12-11, twice more with code/scripts/make_goldens.py: once on all 16 CPUs, once on 4 (taskset -c 0-3)",
+  "sha256_equal_to_the_golden_used": true,
+  "sha256": "2dae739fe7fb140e0cf42bac3dd2c9624a742dff8852f2dd1375f070062c10f9"
+ }
+}

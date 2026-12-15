@@ -1,0 +1,16 @@
+data/
+.venv/
+__pycache__/
+*.pyc
+*.safetensors
+*.pt
+*.bin
+generated/
+jobs/
+# MedGemma 2 (HAI-DEF terms): never commit its weights or tensors derived from them
+goldens/
+features/
+tt_cache/
+*.tensorbin
+*.npy
+*.npz

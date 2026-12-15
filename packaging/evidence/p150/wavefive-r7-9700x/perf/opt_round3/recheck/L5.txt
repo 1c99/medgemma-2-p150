@@ -1,0 +1,21 @@
+known miss text_stages.medgemma2.bfp4-experts.cxr_describe.json teacher.logits.top1: 0.270638 vs bound 0.278298 (min), 0.270638 at 6e3dee2
+known miss text_stages.medgemma2.bfp4-experts.vqa_rad_test_0000.json teacher.logits.top1: 0.262923 vs bound 0.275401 (min), 0.262923 at 6e3dee2
+known miss text_stages.medgemma2.bfp8.cxr_describe.json teacher.logits.top1: 0.335319 vs bound 0.340426 (min), 0.335319 at 6e3dee2
+per-stage gates 318/321 over 22 reports (321 at 6e3dee2); controls tripping 9
+e2e accurate 2 passed, 2 warnings in 48.78s
+e2e fast 2 passed, 2 warnings in 43.42s
+decode_trace.medgemma2.bfp8.text_question.json: traced 68.71 -> 32.51 ms, eager 70.74 -> 64.23, trace vs eager mismatched 0/63 max diff 0.0
+decode_trace.medgemma2.bfp8.vqa_rad_test_0000.json: traced 69.82 -> 33.65 ms, eager 71.82 -> 63.89, trace vs eager mismatched 0/63 max diff 0.0
+fast/decode_trace.medgemma2.bfp4-experts.text_question.json: traced 68.07 -> 31.87 ms, eager 70.36 -> 62.94, trace vs eager mismatched 0/63 max diff 0.0
+fast/decode_trace.medgemma2.bfp4-experts.vqa_rad_test_0000.json: traced 69.58 -> 32.64 ms, eager 71.63 -> 63.37, trace vs eager mismatched 0/63 max diff 0.0
+eval bfp8 medqa n=100: answer_agreement 0.96 -> 0.96, accuracy_reference 0.86 -> 0.86, accuracy_device 0.86 -> 0.86
+  answer_agreement at 6e3dee2 0.96
+eval bfp4-experts medqa n=100: answer_agreement 0.93 -> 0.93, accuracy_reference 0.86 -> 0.86, accuracy_device 0.86 -> 0.86
+  answer_agreement at 6e3dee2 0.93
+eval bfp8 vqa_rad n=100: answer_agreement 0.88 -> 0.88, token_agreement 0.85 -> 0.85, n_closed 49 -> 49, closed_accuracy_reference 0.7755102040816326 -> 0.7755, closed_accuracy_device 0.7959183673469388 -> 0.7959, n_open 51 -> 51, open_token_f1_reference 0.2560379707438531 -> 0.256, open_token_f1_device 0.2658418923124805 -> 0.2658
+  answer_agreement at 6e3dee2 0.88
+  token_agreement at 6e3dee2 0.85
+eval bfp4-experts vqa_rad n=100: answer_agreement 0.82 -> 0.82, token_agreement 0.79 -> 0.79, n_closed 49 -> 49, closed_accuracy_reference 0.7755102040816326 -> 0.7755, closed_accuracy_device 0.7959183673469388 -> 0.7959, n_open 51 -> 51, open_token_f1_reference 0.2560379707438531 -> 0.256, open_token_f1_device 0.2779800809212574 -> 0.278
+  answer_agreement at 6e3dee2 0.82
+  token_agreement at 6e3dee2 0.79
+CONTRACT PASS

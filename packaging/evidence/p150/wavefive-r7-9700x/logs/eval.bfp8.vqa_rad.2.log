@@ -1,0 +1,50 @@
+{"row": 223, "gold": "posterior-anterior", "pred": "PA (Posterior-Anterior)", "s": 4.153}
+{"row": 138, "gold": "no", "pred": "No", "s": 3.77}
+{"row": 318, "gold": "yes", "pred": "Yes", "s": 3.787}
+{"row": 432, "gold": "no", "pred": "No", "s": 3.763}
+{"row": 212, "gold": "yes", "pred": "No", "s": 3.771}
+{"row": 381, "gold": "no", "pred": "No", "s": 3.76}
+{"row": 421, "gold": "no", "pred": "No", "s": 3.8}
+{"row": 419, "gold": "x-ray", "pred": "Chest X-ray", "s": 3.852}
+{"row": 368, "gold": "yes", "pred": "Posterior-anterior (PA) view", "s": 3.907}
+{"row": 317, "gold": "on the patient's left", "pred": "Yes", "s": 3.742}
+{"row": 148, "gold": "csf", "pred": "Gray matter", "s": 3.781}
+{"row": 28, "gold": "lateral ventricles", "pred": "The bright white structures forming an X are", "s": 3.896}
+{"row": 243, "gold": "no", "pred": "No", "s": 3.77}
+{"row": 274, "gold": "mucosal hyperemia", "pred": "Target sign", "s": 3.805}
+{"row": 154, "gold": "brain", "pred": "Nervous system", "s": 3.812}
+{"row": 236, "gold": "caudate, putamen, left parietal", "pred": "Left basal ganglia", "s": 3.819}
+{"row": 342, "gold": "yes", "pred": "Yes", "s": 3.746}
+{"row": 6, "gold": "left", "pred": "Right side", "s": 3.767}
+{"row": 411, "gold": "right lung", "pred": "The diffuse pleural thickening is located in the", "s": 3.907}
+{"row": 155, "gold": "ct", "pred": "CT scan", "s": 3.767}
+{"row": 210, "gold": "lateral and third ventricular hydrocephalus", "pred": "Ventricular enlargement (hydrocephalus)", "s": 3.935}
+{"row": 418, "gold": "yes", "pred": "Yes", "s": 3.763}
+{"row": 276, "gold": "ascending colon", "pred": "The hyperattenuating ovoid mass is", "s": 3.898}
+{"row": 48, "gold": "no", "pred": "No", "s": 3.764}
+{"row": 364, "gold": "yes", "pred": "Yes", "s": 3.79}
+{"row": 160, "gold": "xray", "pred": "Chest X-ray", "s": 3.824}
+{"row": 198, "gold": "right vs left sided pathology", "pred": "Heart size", "s": 3.798}
+{"row": 372, "gold": "no", "pred": "No", "s": 3.751}
+{"row": 147, "gold": "adipose tissue", "pred": "The hyperattenuating ovoid mass on", "s": 3.895}
+{"row": 79, "gold": "yes", "pred": "No.", "s": 3.8}
+{"row": 282, "gold": "right", "pred": "Right kidney", "s": 3.769}
+{"row": 320, "gold": "bilateral lungs", "pred": "The right lung.", "s": 3.837}
+{"row": 80, "gold": "t2 weighted mri", "pred": "T2-weighted MRI", "s": 3.906}
+{"row": 272, "gold": "no", "pred": "No", "s": 3.749}
+{"row": 439, "gold": "above the clavicles bilaterally", "pred": "The image does not show free air trapped", "s": 3.931}
+{"row": 225, "gold": "axial", "pred": "Axial plane", "s": 3.848}
+{"row": 332, "gold": "right side", "pred": "The gastric bubble is shown on the right", "s": 3.942}
+{"row": 360, "gold": "calcified atherosclerosis", "pred": "Calcifications", "s": 3.798}
+{"row": 35, "gold": "yes", "pred": "No", "s": 3.754}
+{"row": 101, "gold": "no", "pred": "No", "s": 3.754}
+{"row": 413, "gold": "yes", "pred": "Yes", "s": 3.756}
+{"row": 195, "gold": "no", "pred": "No", "s": 3.747}
+{"row": 139, "gold": "no", "pred": "No.", "s": 3.791}
+{"row": 63, "gold": "yes", "pred": "Yes, there is a mass in the", "s": 3.965}
+{"row": 365, "gold": "yes", "pred": "Yes", "s": 3.752}
+{"row": 262, "gold": "4th ventricle", "pred": "Fourth ventricle", "s": 3.807}
+{"row": 141, "gold": "right hemisphere", "pred": "Right basal ganglia and right occipital lobe", "s": 3.894}
+{"row": 189, "gold": "right", "pred": "Right", "s": 3.751}
+{"row": 178, "gold": "yes", "pred": "Yes, through biliary obstruction.", "s": 3.874}
+{"row": 15, "gold": "no", "pred": "No.", "s": 3.794}

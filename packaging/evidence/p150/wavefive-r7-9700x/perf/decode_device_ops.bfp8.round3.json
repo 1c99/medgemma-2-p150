@@ -1,0 +1,340 @@
+{
+ "csv": "ops_perf_results_2026_12_12_03_29_15.csv",
+ "between": [
+  "start",
+  "stop"
+ ],
+ "step": {
+  "ops": 2233,
+  "kernel_ms": 22.825,
+  "op_to_op_gap_ms": 1.902,
+  "device_span_ms": 24.728,
+  "roofline": {
+   "weight_gb_per_token": 4.7782,
+   "dram_gbps": 512.0,
+   "min_step_ms": 9.332,
+   "share_of_device_span": 0.3774
+  },
+  "categories": {
+   "expert matmul (sparse)": {
+    "ops": 90,
+    "kernel_ms": 4.976,
+    "gap_ms": 0.037,
+    "share_of_kernel": 0.218,
+    "weight_gb": 1.5166,
+    "weight_gb_per_s": 304.8,
+    "op_codes": {
+     "SparseMatmul": 90
+    },
+    "core_counts": {
+     "22": 60,
+     "88": 30
+    }
+   },
+   "dense matmul (attention, shared MLP)": {
+    "ops": 120,
+    "kernel_ms": 4.886,
+    "gap_ms": 0.142,
+    "share_of_kernel": 0.2141,
+    "weight_gb": 1.7636,
+    "weight_gb_per_s": 360.9,
+    "op_codes": {
+     "Matmul": 120
+    },
+    "core_counts": {
+     "86": 25,
+     "22": 25,
+     "44": 60,
+     "107": 5,
+     "88": 5
+    }
+   },
+   "lm_head matmul": {
+    "ops": 1,
+    "kernel_ms": 3.725,
+    "gap_ms": 0.005,
+    "share_of_kernel": 0.1632,
+    "weight_gb": 1.4764,
+    "weight_gb_per_s": 396.3,
+    "op_codes": {
+     "Matmul": 1
+    },
+    "core_counts": {
+     "110": 1
+    }
+   },
+   "norms": {
+    "ops": 331,
+    "kernel_ms": 1.95,
+    "gap_ms": 0.315,
+    "share_of_kernel": 0.0854,
+    "weight_gb": 0.0,
+    "weight_gb_per_s": null,
+    "op_codes": {
+     "LayerNorm": 331
+    },
+    "core_counts": {
+     "88": 241,
+     "1": 90
+    }
+   },
+   "eltwise and reduce": {
+    "ops": 513,
+    "kernel_ms": 1.819,
+    "gap_ms": 0.266,
+    "share_of_kernel": 0.0797,
+    "weight_gb": 0.0,
+    "weight_gb_per_s": null,
+    "op_codes": {
+     "BinaryNg": 302,
+     "Unary": 151,
+     "Typecast": 60
+    },
+    "core_counts": {
+     "110": 453,
+     "1": 60
+    }
+   },
+   "layout and reshard": {
+    "ops": 814,
+    "kernel_ms": 1.728,
+    "gap_ms": 0.702,
+    "share_of_kernel": 0.0757,
+    "weight_gb": 0.0,
+    "weight_gb_per_s": null,
+    "op_codes": {
+     "TilizeWithValPadding": 1,
+     "InterleavedToSharded": 211,
+     "ShardedToInterleaved": 271,
+     "Copy": 30,
+     "Slice": 150,
+     "FillPad": 90,
+     "UntilizeWithUnpadding": 31,
+     "ReshapeView": 30
+    },
+    "core_counts": {
+     "88": 303,
+     "110": 90,
+     "1": 240,
+     "16": 30,
+     "66": 60,
+     "4": 60,
+     "8": 30,
+     "108": 1
+    }
+   },
+   "attention (SDPA, KV update, head split/concat)": {
+    "ops": 150,
+    "kernel_ms": 1.419,
+    "gap_ms": 0.182,
+    "share_of_kernel": 0.0622,
+    "weight_gb": 0.0,
+    "weight_gb_per_s": null,
+    "op_codes": {
+     "NLPCreateQKVHeadsDecode": 30,
+     "PagedUpdateCache": 60,
+     "SdpaDecode": 30,
+     "NLPConcatHeadsDecode": 30
+    },
+    "core_counts": {
+     "1": 90,
+     "110": 25,
+     "16": 30,
+     "32": 5
+    }
+   },
+   "MoE routing (softmax, top-k, scatter)": {
+    "ops": 60,
+    "kernel_ms": 0.917,
+    "gap_ms": 0.089,
+    "share_of_kernel": 0.0402,
+    "weight_gb": 0.0,
+    "weight_gb_per_s": null,
+    "op_codes": {
+     "TopK": 30,
+     "Softmax": 30
+    },
+    "core_counts": {
+     "1": 60
+    }
+   },
+   "rotary (incl. cos/sin lookup)": {
+    "ops": 64,
+    "kernel_ms": 0.584,
+    "gap_ms": 0.092,
+    "share_of_kernel": 0.0256,
+    "weight_gb": 0.0,
+    "weight_gb_per_s": null,
+    "op_codes": {
+     "Embeddings": 4,
+     "RotaryEmbedding": 60
+    },
+    "core_counts": {
+     "1": 64
+    }
+   },
+   "other": {
+    "ops": 60,
+    "kernel_ms": 0.533,
+    "gap_ms": 0.052,
+    "share_of_kernel": 0.0234,
+    "weight_gb": 0.0,
+    "weight_gb_per_s": null,
+    "op_codes": {
+     "GatherCodegen": 30,
+     "FastReduceNC": 30
+    },
+    "core_counts": {
+     "1": 30,
+     "88": 30
+    }
+   },
+   "router matmul": {
+    "ops": 30,
+    "kernel_ms": 0.289,
+    "gap_ms": 0.02,
+    "share_of_kernel": 0.0127,
+    "weight_gb": 0.0216,
+    "weight_gb_per_s": 74.7,
+    "op_codes": {
+     "Matmul": 30
+    },
+    "core_counts": {
+     "4": 30
+    }
+   }
+  }
+ },
+ "matmuls": [
+  {
+   "op": "Matmul",
+   "k": 2816,
+   "n": 262144,
+   "weight_dtype": "BFLOAT16",
+   "cores": 110,
+   "program_grid": "11-10",
+   "fidelity": "HiFi2",
+   "calls": 1,
+   "kernel_ms": 3.725,
+   "us_per_call": 3725.1,
+   "weight_gb_per_s": 396.3
+  },
+  {
+   "op": "SparseMatmul",
+   "k": 2816,
+   "n": 704,
+   "weight_dtype": "BFLOAT8_B",
+   "cores": 22,
+   "program_grid": "11-2",
+   "fidelity": "HiFi2",
+   "calls": 60,
+   "kernel_ms": 3.52,
+   "us_per_call": 58.7,
+   "weight_gb_per_s": 287.2
+  },
+  {
+   "op": "Matmul",
+   "k": 2816,
+   "n": 8192,
+   "weight_dtype": "BFLOAT8_B",
+   "cores": 86,
+   "program_grid": "11-10",
+   "fidelity": "HiFi2",
+   "calls": 25,
+   "kernel_ms": 1.691,
+   "us_per_call": 67.6,
+   "weight_gb_per_s": 362.4
+  },
+  {
+   "op": "SparseMatmul",
+   "k": 704,
+   "n": 2816,
+   "weight_dtype": "BFLOAT8_B",
+   "cores": 88,
+   "program_grid": "11-8",
+   "fidelity": "HiFi2",
+   "calls": 30,
+   "kernel_ms": 1.456,
+   "us_per_call": 48.5,
+   "weight_gb_per_s": 347.2
+  },
+  {
+   "op": "Matmul",
+   "k": 2816,
+   "n": 4224,
+   "weight_dtype": "BFLOAT8_B",
+   "cores": 44,
+   "program_grid": "11-4",
+   "fidelity": "HiFi2",
+   "calls": 30,
+   "kernel_ms": 1.034,
+   "us_per_call": 34.5,
+   "weight_gb_per_s": 366.8
+  },
+  {
+   "op": "Matmul",
+   "k": 4096,
+   "n": 2816,
+   "weight_dtype": "BFLOAT8_B",
+   "cores": 22,
+   "program_grid": "11-2",
+   "fidelity": "HiFi2",
+   "calls": 25,
+   "kernel_ms": 0.88,
+   "us_per_call": 35.2,
+   "weight_gb_per_s": 348.0
+  },
+  {
+   "op": "Matmul",
+   "k": 2112,
+   "n": 2816,
+   "weight_dtype": "BFLOAT8_B",
+   "cores": 44,
+   "program_grid": "11-4",
+   "fidelity": "HiFi2",
+   "calls": 30,
+   "kernel_ms": 0.547,
+   "us_per_call": 18.2,
+   "weight_gb_per_s": 346.4
+  },
+  {
+   "op": "Matmul",
+   "k": 2816,
+   "n": 10240,
+   "weight_dtype": "BFLOAT8_B",
+   "cores": 107,
+   "program_grid": "11-10",
+   "fidelity": "HiFi2",
+   "calls": 5,
+   "kernel_ms": 0.412,
+   "us_per_call": 82.4,
+   "weight_gb_per_s": 371.6
+  },
+  {
+   "op": "Matmul",
+   "k": 8192,
+   "n": 2816,
+   "weight_dtype": "BFLOAT8_B",
+   "cores": 88,
+   "program_grid": "11-8",
+   "fidelity": "HiFi2",
+   "calls": 5,
+   "kernel_ms": 0.322,
+   "us_per_call": 64.3,
+   "weight_gb_per_s": 381.0
+  },
+  {
+   "op": "Matmul",
+   "k": 2816,
+   "n": 128,
+   "weight_dtype": "BFLOAT16",
+   "cores": 4,
+   "program_grid": "4-1",
+   "fidelity": "HiFi4",
+   "calls": 30,
+   "kernel_ms": 0.289,
+   "us_per_call": 9.6,
+   "weight_gb_per_s": 74.7
+  }
+ ]
+}

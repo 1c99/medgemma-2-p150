@@ -1,0 +1,41 @@
+medgemma-2-p150
+Copyright 2026 1c99
+
+The port and serving code in this repository is licensed under the Apache License, Version 2.0 (see LICENSE). It is
+unofficial and is not affiliated with or endorsed by Tenstorrent, Google or Hugging Face.
+
+Research use only. Not a medical device. Not for diagnosis or treatment.
+
+Model weights (not included in this repository)
+  google/medgemma-2-26B-A4B-it, commit 7b3cfd24a9016d61812993108993b225c840f38e
+  https://huggingface.co/google/medgemma-2-26B-A4B-it
+  Gated and governed by the Health AI Developer Foundations Terms of Use
+  (https://developers.google.com/health-ai-developer-foundations/terms). The weights are downloaded at run time with
+  your own Hugging Face token after you accept those terms on the model page, and are not redistributed here. Nor
+  are tensors derived from them (device weight caches, fp32 goldens) or their chat template.
+  The *.medgemma2.reference.json sample files, eval result files and evidence logs contain outputs of this model.
+
+  Stand-in weights (MEDGEMMA2_SOURCE=gemma4): google/gemma-4-26B-A4B-it, commit
+  4d7ae4984b7db7de8f8457170b3f1a419ee76d52 (https://huggingface.co/google/gemma-4-26B-A4B-it), Apache-2.0 with the
+  Gemma 4 license page (https://ai.google.dev/gemma/docs/gemma_4_license), downloaded at run time and not
+  redistributed here. The *.gemma4.reference.json sample files contain outputs of that model.
+  Paper: Gemma 4 technical report, arXiv:2607.02770.
+
+Third-party code used or followed
+  tt-metal / TTNN v0.81.0-rc1 (18b718f8cc9c9f15ecec754e28489d1dc915dd81), Tenstorrent, Apache-2.0, unmodified.
+  tt-metal models/demos/gemma4, models/tt_transformers and models/common are used from tt-metal, Apache-2.0; two
+  attributes of models/demos/gemma4 modules are replaced in-process at run time (patches/README.md).
+  The MedQA prompt template and answer prefix of the eval come from Google-Health/medgemma
+  (https://github.com/Google-Health/medgemma), Apache-2.0.
+  Hugging Face transformers (Gemma 4 modules, the fp32 CPU reference), Apache-2.0, a dependency.
+
+Data
+  code/tt_medgemma2/samples/vqa_rad_test_0000.png and its question are VQA-RAD test row 0 (Lau et al. 2018, via
+  flaviagiammarino/vqa-rad at bcf91e7654fb9d51c8ab6a5b82cacf3fafd2fae9), CC0-1.0.
+  code/tt_medgemma2/samples/chest_xray_pa_3-8-2010.png is Chest_Xray_PA_3-8-2010.png by Stillwaterising, Wikimedia
+  Commons (https://commons.wikimedia.org/wiki/File:Chest_Xray_PA_3-8-2010.png), CC0.
+  The other sample requests were written for this package (Apache-2.0).
+  The eval reads VQA-RAD test rows (CC0-1.0) and MedQA test rows (openlifescienceai/medqa) at run time. MedQA states
+  no licence, so no MedQA text is in this repository; the eval files hold row numbers, letters and logits only.
+  Details and checksums: code/tt_medgemma2/samples/README.md.
+  The repository holds no patient data beyond these public, de-identified dataset images.

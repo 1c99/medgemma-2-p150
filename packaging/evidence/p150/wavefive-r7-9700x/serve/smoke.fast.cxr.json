@@ -1,0 +1,257 @@
+{
+ "started": "2026-12-11T19:39:28Z",
+ "health": {
+  "status": "ok",
+  "model": "medgemma-2-p150",
+  "backend": "tt",
+  "profile": "fast",
+  "device": {
+   "backend": "tt",
+   "arch": "blackhole",
+   "mesh_shape": "1x1",
+   "dispatch": "worker",
+   "grid": "11x10",
+   "device_id": 0,
+   "decode_trace": true,
+   "host_kernels": {
+    "isa": "AVX2",
+    "mkl_cbwr": "AVX2,STRICT",
+    "mkl_probe": "canonical",
+    "threads": 8
+   }
+  },
+  "error": null
+ },
+ "info": {
+  "model": "medgemma-2-p150",
+  "task": "medical image and text question answering (image-text-to-text)",
+  "status": "ok",
+  "backend": "tt",
+  "profile": "fast",
+  "precision": {
+   "name": "bfp4-experts",
+   "shared_mlp": "bfp8",
+   "attention": "bfp8",
+   "experts": "bfp4",
+   "router": "bf16",
+   "lm_head": "bf16",
+   "embedding": "bf16"
+  },
+  "hardware": "Tenstorrent Blackhole p150 (single chip) via tt-nn",
+  "weights": {
+   "repo": "google/medgemma-2-26B-A4B-it",
+   "revision": "7b3cfd24a9016d61812993108993b225c840f38e",
+   "local_dir": "~/data/medgemma-2-p150/hf/medgemma2/7b3cfd24a9016d61812993108993b225c840f38e"
+  },
+  "device": {
+   "backend": "tt",
+   "arch": "blackhole",
+   "mesh_shape": "1x1",
+   "dispatch": "worker",
+   "grid": "11x10",
+   "device_id": 0,
+   "decode_trace": true,
+   "host_kernels": {
+    "isa": "AVX2",
+    "mkl_cbwr": "AVX2,STRICT",
+    "mkl_probe": "canonical",
+    "threads": 8
+   }
+  },
+  "mesh_shape": "1x1",
+  "input": {
+   "prompt": "text",
+   "image": "at most one 8-bit PNG or JPEG, at most 40000000 pixels, at most 280 image tokens after the processor",
+   "max_new_tokens": 1024,
+   "max_seq_len": 4096,
+   "batch_size": 1,
+   "max_body_bytes": 33554432
+  },
+  "output": {
+   "text": "greedy decoding",
+   "stop_token_ids": [
+    1,
+    50,
+    106
+   ]
+  },
+  "warmup_ms": 702.7677059959387,
+  "boot_ms": 6645.387746000779,
+  "source": {
+   "repo": "<owner>/medgemma-2-p150",
+   "license": "Apache-2.0"
+  }
+ },
+ "models": {
+  "object": "list",
+  "data": [
+   {
+    "id": "google/medgemma-2-26B-A4B-it",
+    "object": "model",
+    "owned_by": "<owner>"
+   }
+  ]
+ },
+ "sample": "cxr_describe",
+ "predict_status": 200,
+ "predict": {
+  "model": "medgemma-2-p150",
+  "weights": "google/medgemma-2-26B-A4B-it@7b3cfd24a9016d61812993108993b225c840f38e",
+  "backend": "tt",
+  "profile": "fast",
+  "text": "This is a posterior-anterior (PA) chest X-ray. The lungs are clear, and the heart size is normal. The mediastinal contours are normal",
+  "token_ids": [
+   2094,
+   563,
+   496,
+   23138,
+   236772,
+   147167,
+   568,
+   6597,
+   236768,
+   15350,
+   1684,
+   236772,
+   1254,
+   236761,
+   669,
+   38464,
+   659,
+   3582,
+   236764,
+   532,
+   506,
+   3710,
+   2425,
+   563,
+   3867,
+   236761,
+   669,
+   220331,
+   1049,
+   58526,
+   659,
+   3867
+  ],
+  "finish_reason": "length",
+  "usage": {
+   "prompt_tokens": 1143,
+   "completion_tokens": 32,
+   "total_tokens": 1175
+  },
+  "timing_ms": {
+   "preprocess": 25.37,
+   "vision": 1265.71,
+   "prefill": 2338.023,
+   "decode": 32.479,
+   "decode_per_token": 28.118,
+   "generate": 4476.476,
+   "postprocess": 0.074,
+   "model_total": 4501.921,
+   "lock_wait": 0.002,
+   "model_call": 4501.942,
+   "total": 4534.442
+  }
+ },
+ "predict_rtt_ms": 4546.3,
+ "request_file": "~/ports/medgemma-2-p150/code/tt_medgemma2/samples/cxr_describe.request.json",
+ "reference_file": "~/ports/medgemma-2-p150/code/tt_medgemma2/samples/cxr_describe.medgemma2.reference.json",
+ "reference_token_ids": [
+  2094,
+  563,
+  496,
+  23138,
+  236772,
+  147167,
+  568,
+  6597,
+  236768,
+  15350,
+  1684,
+  236772,
+  1254,
+  236761,
+  669,
+  38464,
+  659,
+  3582,
+  236764,
+  532,
+  506,
+  3710,
+  2425,
+  563,
+  3867,
+  236761,
+  669,
+  220331,
+  1049,
+  58526,
+  659,
+  3867
+ ],
+ "reference_metrics": {
+  "first_token_match": 1.0,
+  "prefix_tokens": 32,
+  "tokens": 32,
+  "reference_tokens": 32,
+  "all_tokens_match": true
+ },
+ "chat_status": 200,
+ "chat": {
+  "id": "chatcmpl-daf0bbb430674099a64c86995d5a6ebc",
+  "object": "chat.completion",
+  "created": 1797017977,
+  "model": "google/medgemma-2-26B-A4B-it",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "This is a posterior-anterior (PA) chest X-ray. The lungs are clear, and the heart size is normal. The mediastinal contours are normal"
+    },
+    "finish_reason": "length"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1143,
+   "completion_tokens": 32,
+   "total_tokens": 1175
+  },
+  "backend": "tt",
+  "profile": "fast",
+  "timing_ms": {
+   "preprocess": 21.135,
+   "vision": 1252.343,
+   "prefill": 2329.766,
+   "decode": 34.057,
+   "decode_per_token": 28.179,
+   "generate": 4455.683,
+   "postprocess": 0.073,
+   "model_total": 4476.891,
+   "lock_wait": 0.003,
+   "model_call": 4478.905,
+   "total": 4512.986
+  }
+ },
+ "bad_requests": [
+  {
+   "path": "/predict",
+   "status": 400,
+   "body": {
+    "detail": "image.data: not valid base64"
+   }
+  },
+  {
+   "path": "/v1/chat/completions",
+   "status": 400,
+   "body": {
+    "detail": "temperature: only 0 (greedy decoding) is supported"
+   }
+  }
+ ],
+ "result": "PASS",
+ "fails": [],
+ "line": "PASS medgemma-2-p150 backend=tt profile=fast sample=cxr_describe tokens=32 first_token_match=1.0 all_tokens_match=True text='This is a posterior-anterior (PA) chest X-ray. The lungs are clear, and the heart size is normal. The mediastinal contours are normal'"
+}
