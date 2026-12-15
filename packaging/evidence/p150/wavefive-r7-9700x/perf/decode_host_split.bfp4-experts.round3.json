@@ -1,0 +1,107 @@
+{
+ "source": "medgemma2",
+ "sample": "text_question",
+ "profile": "bfp4-experts",
+ "prompt_len": 36,
+ "batch": 1,
+ "logits_device": {
+  "shape": [
+   1,
+   1,
+   1,
+   262144
+  ],
+  "dtype": "DataType.BFLOAT16",
+  "layout": "Layout.ROW_MAJOR",
+  "memory": "BufferType.DRAM"
+ },
+ "host_split_synced": {
+  "inputs_host": {
+   "n": 62,
+   "p50_ms": 0.105,
+   "min_ms": 0.049,
+   "max_ms": 0.26
+  },
+  "h2d_copy": {
+   "n": 62,
+   "p50_ms": 0.015,
+   "min_ms": 0.009,
+   "max_ms": 0.04
+  },
+  "enqueue": {
+   "n": 62,
+   "p50_ms": 0.002,
+   "min_ms": 0.001,
+   "max_ms": 0.012
+  },
+  "device_wait": {
+   "n": 62,
+   "p50_ms": 22.853,
+   "min_ms": 22.729,
+   "max_ms": 22.893
+  },
+  "readback": {
+   "n": 62,
+   "p50_ms": 0.088,
+   "min_ms": 0.055,
+   "max_ms": 0.246
+  },
+  "to_fp32": {
+   "n": 62,
+   "p50_ms": 0.037,
+   "min_ms": 0.028,
+   "max_ms": 0.106
+  },
+  "argmax": {
+   "n": 62,
+   "p50_ms": 0.3,
+   "min_ms": 0.111,
+   "max_ms": 0.455
+  }
+ },
+ "production_step": {
+  "n": 62,
+  "p50_ms": 23.394,
+  "min_ms": 23.155,
+  "max_ms": 23.63
+ },
+ "back_to_back_replay_ms": {
+  "per_step_ms": [
+   22.978,
+   22.974,
+   22.978,
+   22.973,
+   22.971
+  ],
+  "p50_ms": 22.974
+ },
+ "readback_alone": {
+  "to_torch": {
+   "n": 20,
+   "p50_ms": 0.047,
+   "min_ms": 0.044,
+   "max_ms": 0.21
+  },
+  "to_fp32": {
+   "n": 20,
+   "p50_ms": 0.008,
+   "min_ms": 0.007,
+   "max_ms": 0.127
+  },
+  "argmax": {
+   "n": 20,
+   "p50_ms": 0.11,
+   "min_ms": 0.109,
+   "max_ms": 0.269
+  },
+  "host_tensor": {
+   "shape": [
+    1,
+    1,
+    1,
+    262144
+   ],
+   "dtype": "torch.bfloat16"
+  }
+ }
+}

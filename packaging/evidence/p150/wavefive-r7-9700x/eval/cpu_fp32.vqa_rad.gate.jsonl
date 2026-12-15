@@ -1,0 +1,100 @@
+{"row": 96, "gold": "right", "pred": "Right side", "token_ids": [7225, 2678, 106], "prompt_tokens": 1119}
+{"row": 67, "gold": "pulmonary/lymphatic", "pred": "Respiratory system", "token_ids": [207176, 1458, 106], "prompt_tokens": 1125}
+{"row": 284, "gold": "yes", "pred": "Yes.", "token_ids": [10784, 236761, 106], "prompt_tokens": 1123}
+{"row": 50, "gold": "mid left subclavian vein", "pred": "The tip of the port-a-", "token_ids": [818, 6508, 529, 506, 2411, 236772, 236746, 236772], "prompt_tokens": 1132}
+{"row": 135, "gold": "yes", "pred": "Yes", "token_ids": [10784, 106], "prompt_tokens": 1127}
+{"row": 286, "gold": "mediport", "pred": "Port-a-cath", "token_ids": [8999, 236772, 236746, 236772, 120237, 106], "prompt_tokens": 1134}
+{"row": 429, "gold": "no", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1133}
+{"row": 227, "gold": "yes", "pred": "Yes", "token_ids": [10784, 106], "prompt_tokens": 1124}
+{"row": 169, "gold": "gallbladder", "pred": "The hypodensity in the liver is", "token_ids": [818, 7317, 590, 4627, 528, 506, 15961, 563], "prompt_tokens": 1137}
+{"row": 209, "gold": "intestines", "pred": "The colon.", "token_ids": [818, 11850, 236761, 106], "prompt_tokens": 1121}
+{"row": 268, "gold": "no", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1118}
+{"row": 378, "gold": "axial", "pred": "axial plane", "token_ids": [59837, 8180, 106], "prompt_tokens": 1134}
+{"row": 99, "gold": "yes", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1128}
+{"row": 0, "gold": "yes", "pred": "No.", "token_ids": [3771, 236761, 106], "prompt_tokens": 1119}
+{"row": 181, "gold": "no", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1139}
+{"row": 142, "gold": "right hemisphere", "pred": "Right hemisphere", "token_ids": [7225, 60833, 106], "prompt_tokens": 1138}
+{"row": 384, "gold": "appendicitis", "pred": "Peritoneal carcinomatosis", "token_ids": [5141, 87434, 28036, 26397, 6015, 106], "prompt_tokens": 1110}
+{"row": 437, "gold": "yes", "pred": "Yes", "token_ids": [10784, 106], "prompt_tokens": 1109}
+{"row": 389, "gold": "no", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1130}
+{"row": 100, "gold": "yes", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1125}
+{"row": 300, "gold": "yes", "pred": "Yes", "token_ids": [10784, 106], "prompt_tokens": 1127}
+{"row": 392, "gold": "yes", "pred": "Yes", "token_ids": [10784, 106], "prompt_tokens": 1136}
+{"row": 117, "gold": "coronal plane?", "pred": "Craniocaudal measurement", "token_ids": [15760, 3236, 11300, 46829, 12167, 106], "prompt_tokens": 1137}
+{"row": 264, "gold": "yes", "pred": "Yes", "token_ids": [10784, 106], "prompt_tokens": 1128}
+{"row": 183, "gold": "maxillary sinuses", "pred": "The least dense region represents the **central", "token_ids": [818, 3198, 19707, 4128, 9282, 506, 5213, 35707], "prompt_tokens": 1118}
+{"row": 370, "gold": "soft tissue mass in the region of the terminal ileum with mesenteric lymphadenopathy", "pred": "Diverticulosis", "token_ids": [236796, 150116, 13607, 6015, 106], "prompt_tokens": 1112}
+{"row": 337, "gold": "2.5cm x 1.7cm x 1.6cm", "pred": "Approximately 1.5 cm.", "token_ids": [140365, 236743, 236770, 236761, 236810, 6480, 236761, 106], "prompt_tokens": 1110}
+{"row": 5, "gold": "no", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1112}
+{"row": 423, "gold": "yes", "pred": "Yes", "token_ids": [10784, 106], "prompt_tokens": 1104}
+{"row": 380, "gold": "no", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1135}
+{"row": 295, "gold": "anterior mediastinum", "pred": "The mass is located in the **left", "token_ids": [818, 3413, 563, 5628, 528, 506, 5213, 989], "prompt_tokens": 1131}
+{"row": 376, "gold": "mri", "pred": "MRI", "token_ids": [99845, 106], "prompt_tokens": 1136}
+{"row": 81, "gold": "the base of the cecum", "pred": "The large hypodense mass is emanating", "token_ids": [818, 2455, 7317, 590, 1867, 3413, 563, 126517], "prompt_tokens": 1136}
+{"row": 310, "gold": "mri", "pred": "MRI (FLAIR)", "token_ids": [99845, 568, 7750, 47112, 236768, 106], "prompt_tokens": 1110}
+{"row": 42, "gold": "no", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1135}
+{"row": 65, "gold": "cardiomegaly with pulmonary edema", "pred": "Cardiomegaly", "token_ids": [9789, 236747, 229865, 5626, 106], "prompt_tokens": 1121}
+{"row": 149, "gold": "csf", "pred": "The lesion is isointense to **", "token_ids": [818, 54856, 563, 563, 1078, 1867, 531, 5213], "prompt_tokens": 1138}
+{"row": 445, "gold": "on the right shoulder.", "pred": "Right chest wall", "token_ids": [7225, 15350, 3549, 106], "prompt_tokens": 1118}
+{"row": 115, "gold": "yes", "pred": "Yes", "token_ids": [10784, 106], "prompt_tokens": 1128}
+{"row": 26, "gold": "no", "pred": "No.", "token_ids": [3771, 236761, 106], "prompt_tokens": 1154}
+{"row": 444, "gold": "yes", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1120}
+{"row": 87, "gold": "yes", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1135}
+{"row": 121, "gold": "axial", "pred": "axial plane", "token_ids": [59837, 8180, 106], "prompt_tokens": 1136}
+{"row": 119, "gold": "mri - t2 weighted", "pred": "MRI", "token_ids": [99845, 106], "prompt_tokens": 1136}
+{"row": 58, "gold": "yes", "pred": "Yes, there is a left pleural effusion", "token_ids": [10784, 236764, 993, 563, 496, 2378, 181069, 156605], "prompt_tokens": 1130}
+{"row": 443, "gold": "psoas muscle", "pred": "The structure lying directly posterior to the appendix", "token_ids": [818, 3904, 17164, 5467, 23138, 531, 506, 56273], "prompt_tokens": 1116}
+{"row": 450, "gold": "anterior mediastinum", "pred": "Right lung", "token_ids": [7225, 17195, 106], "prompt_tokens": 1129}
+{"row": 287, "gold": "no", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1115}
+{"row": 362, "gold": "yes", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1161}
+{"row": 369, "gold": "t2-weighted", "pred": "T2-weighted MRI", "token_ids": [236774, 236778, 236772, 65580, 47358, 106], "prompt_tokens": 1136}
+{"row": 223, "gold": "posterior-anterior", "pred": "PA (posteroanterior) view", "token_ids": [6597, 568, 3274, 2304, 147167, 236768, 1927, 106], "prompt_tokens": 1132}
+{"row": 138, "gold": "no", "pred": "Yes", "token_ids": [10784, 106], "prompt_tokens": 1134}
+{"row": 318, "gold": "yes", "pred": "Yes", "token_ids": [10784, 106], "prompt_tokens": 1136}
+{"row": 432, "gold": "no", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1153}
+{"row": 212, "gold": "yes", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1120}
+{"row": 381, "gold": "no", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1136}
+{"row": 421, "gold": "no", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1147}
+{"row": 419, "gold": "x-ray", "pred": "Chest X-ray", "token_ids": [175237, 1684, 236772, 1254, 106], "prompt_tokens": 1118}
+{"row": 368, "gold": "yes", "pred": "No, this is a posterior-anterior", "token_ids": [3771, 236764, 672, 563, 496, 23138, 236772, 147167], "prompt_tokens": 1119}
+{"row": 317, "gold": "on the patient's left", "pred": "Yes", "token_ids": [10784, 106], "prompt_tokens": 1132}
+{"row": 148, "gold": "csf", "pred": "The lesion is isointense to **", "token_ids": [818, 54856, 563, 563, 1078, 1867, 531, 5213], "prompt_tokens": 1145}
+{"row": 28, "gold": "lateral ventricles", "pred": "The bright white structures forming an X are", "token_ids": [818, 7804, 2173, 9108, 18911, 614, 1684, 659], "prompt_tokens": 1119}
+{"row": 243, "gold": "no", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1114}
+{"row": 274, "gold": "mucosal hyperemia", "pred": "Target sign", "token_ids": [10206, 1519, 106], "prompt_tokens": 1151}
+{"row": 154, "gold": "brain", "pred": "Nervous system", "token_ids": [236797, 879, 806, 1458, 106], "prompt_tokens": 1133}
+{"row": 236, "gold": "caudate, putamen, left parietal", "pred": "Left basal ganglia", "token_ids": [9057, 42611, 209414, 106], "prompt_tokens": 1123}
+{"row": 342, "gold": "yes", "pred": "Yes", "token_ids": [10784, 106], "prompt_tokens": 1136}
+{"row": 6, "gold": "left", "pred": "Right side", "token_ids": [7225, 2678, 106], "prompt_tokens": 1145}
+{"row": 411, "gold": "right lung", "pred": "The diffuse pleural thickening is located in the", "token_ids": [818, 44513, 181069, 118729, 563, 5628, 528, 506], "prompt_tokens": 1118}
+{"row": 155, "gold": "ct", "pred": "CT scan", "token_ids": [1692, 13952, 106], "prompt_tokens": 1133}
+{"row": 210, "gold": "lateral and third ventricular hydrocephalus", "pred": "Ventricular enlargement (hydrocephalus)", "token_ids": [88446, 37852, 69316, 568, 17911, 186507, 236768, 106], "prompt_tokens": 1148}
+{"row": 418, "gold": "yes", "pred": "Yes", "token_ids": [10784, 106], "prompt_tokens": 1126}
+{"row": 276, "gold": "ascending colon", "pred": "The hyperattenuating ovoid mass is", "token_ids": [818, 10835, 45955, 92672, 512, 4117, 3413, 563], "prompt_tokens": 1140}
+{"row": 48, "gold": "no", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1133}
+{"row": 364, "gold": "yes", "pred": "Yes", "token_ids": [10784, 106], "prompt_tokens": 1129}
+{"row": 160, "gold": "xray", "pred": "Chest X-ray", "token_ids": [175237, 1684, 236772, 1254, 106], "prompt_tokens": 1133}
+{"row": 198, "gold": "right vs left sided pathology", "pred": "Heart size", "token_ids": [45362, 2425, 106], "prompt_tokens": 1133}
+{"row": 372, "gold": "no", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1129}
+{"row": 147, "gold": "adipose tissue", "pred": "The hyperattenuating ovoid mass on", "token_ids": [818, 10835, 45955, 92672, 512, 4117, 3413, 580], "prompt_tokens": 1155}
+{"row": 79, "gold": "yes", "pred": "No.", "token_ids": [3771, 236761, 106], "prompt_tokens": 1137}
+{"row": 282, "gold": "right", "pred": "Right kidney", "token_ids": [7225, 29491, 106], "prompt_tokens": 1111}
+{"row": 320, "gold": "bilateral lungs", "pred": "The right lung.", "token_ids": [818, 1447, 17195, 236761, 106], "prompt_tokens": 1128}
+{"row": 80, "gold": "t2 weighted mri", "pred": "T2-weighted MRI", "token_ids": [236774, 236778, 236772, 65580, 47358, 106], "prompt_tokens": 1135}
+{"row": 272, "gold": "no", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1128}
+{"row": 439, "gold": "above the clavicles bilaterally", "pred": "There is no free air trapped subcutaneously", "token_ids": [3810, 563, 951, 2196, 2634, 34190, 212751, 15665], "prompt_tokens": 1122}
+{"row": 225, "gold": "axial", "pred": "Axial plane", "token_ids": [48347, 706, 8180, 106], "prompt_tokens": 1131}
+{"row": 332, "gold": "right side", "pred": "The gastric bubble is shown on the right", "token_ids": [818, 56218, 24225, 563, 3505, 580, 506, 1447], "prompt_tokens": 1142}
+{"row": 360, "gold": "calcified atherosclerosis", "pred": "Calcifications", "token_ids": [80940, 8112, 106], "prompt_tokens": 1141}
+{"row": 35, "gold": "yes", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1118}
+{"row": 101, "gold": "no", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1138}
+{"row": 413, "gold": "yes", "pred": "Yes", "token_ids": [10784, 106], "prompt_tokens": 1136}
+{"row": 195, "gold": "no", "pred": "No", "token_ids": [3771, 106], "prompt_tokens": 1128}
+{"row": 139, "gold": "no", "pred": "No.", "token_ids": [3771, 236761, 106], "prompt_tokens": 1136}
+{"row": 63, "gold": "yes", "pred": "Yes, there is a mass in the", "token_ids": [10784, 236764, 993, 563, 496, 3413, 528, 506], "prompt_tokens": 1158}
+{"row": 365, "gold": "yes", "pred": "Yes", "token_ids": [10784, 106], "prompt_tokens": 1130}
+{"row": 262, "gold": "4th ventricle", "pred": "Fourth ventricle", "token_ids": [95739, 112106, 106], "prompt_tokens": 1126}
+{"row": 141, "gold": "right hemisphere", "pred": "Right basal ganglia and right occipital lobe", "token_ids": [7225, 42611, 209414, 532, 1447, 175920, 1693, 75806], "prompt_tokens": 1134}
+{"row": 189, "gold": "right", "pred": "Right", "token_ids": [7225, 106], "prompt_tokens": 1120}
+{"row": 178, "gold": "yes", "pred": "Yes, it can.", "token_ids": [10784, 236764, 625, 740, 236761, 106], "prompt_tokens": 1130}
+{"row": 15, "gold": "no", "pred": "No.", "token_ids": [3771, 236761, 106], "prompt_tokens": 1125}

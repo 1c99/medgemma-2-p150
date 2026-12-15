@@ -1,0 +1,1 @@
+PASS medgemma-2-p150 backend=tt profile=fast sample=cxr_describe tokens=32 first_token_match=1.0 all_tokens_match=True text='This is a posterior-anterior (PA) chest X-ray. The lungs are clear, and the heart size is normal. The mediastinal contours are normal'

@@ -1,0 +1,12 @@
+{
+ "what": "text_stages.medgemma2.bfp8.vqa_rad_test_0000 run twice on this p150a on 2026-12-11 (same goldens, same tt cache, code at 9cdb5ed: fp32 router, expert decode configs, one-row decode logits); each run of the report compared as JSON",
+ "runs_equal": {
+  "isolated": true,
+  "experts": true,
+  "chained": true,
+  "golden_embeds": true,
+  "teacher": true,
+  "decode": false
+ },
+ "decode_note": "the decode run differs only in its timing fields"
+}

@@ -1,0 +1,42 @@
+{
+ "dtype": "bfp4",
+ "calls": 30,
+ "seeds": [
+  {
+   "seed": 0,
+   "dense_nrmse_vs_fp32": 0.011483,
+   "routed_nrmse_vs_fp32": 0.011483,
+   "routed_equals_dense": false,
+   "max_abs_diff": 3.0517578125e-05,
+   "max_abs_out": 0.53515625
+  },
+  {
+   "seed": 1,
+   "dense_nrmse_vs_fp32": 0.010398,
+   "routed_nrmse_vs_fp32": 0.010399,
+   "routed_equals_dense": false,
+   "max_abs_diff": 0.00048828125,
+   "max_abs_out": 0.42578125
+  },
+  {
+   "seed": 2,
+   "dense_nrmse_vs_fp32": 0.009176,
+   "routed_nrmse_vs_fp32": 0.009146,
+   "routed_equals_dense": false,
+   "max_abs_diff": 0.00390625,
+   "max_abs_out": 0.96484375
+  },
+  {
+   "seed": 3,
+   "dense_nrmse_vs_fp32": 0.011504,
+   "routed_nrmse_vs_fp32": 0.011504,
+   "routed_equals_dense": false,
+   "max_abs_diff": 7.62939453125e-06,
+   "max_abs_out": 0.61328125
+  }
+ ],
+ "us_per_layer": {
+  "dense": 366.8,
+  "routed": 263.1
+ }
+}

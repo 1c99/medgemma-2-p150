@@ -1,0 +1,1 @@
+{"prompt": "is there evidence of an aortic aneurysm?\nAnswer with a single word or short phrase.", "system": "You are an expert radiologist.", "image_file": "vqa_rad_test_0000.png", "max_new_tokens": 16}

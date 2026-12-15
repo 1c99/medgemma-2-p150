@@ -1,0 +1,1516 @@
+{
+ "date": "2026-12-11",
+ "platform": "wavefive-r7-9700x (../platform.json)",
+ "tt_metal": "18b718f8",
+ "repo_head_profiled": "6e3dee2",
+ "sample": "text_question (36-token prompt), batch 1, traced decode",
+ "how": {
+  "host_split": "code/scripts/decode_profile.py (no profiler): 64 replayed steps, first 2 dropped; back-to-back: 5 x 16 replays",
+  "device_ops": "TT_METAL_DEVICE_PROFILER=1 python -m tracy -p -r -v --op-support-count 20000 code/scripts/decode_profile.py --device-ops; then code/scripts/profile_summary.py --between start stop (one replay)",
+  "microbench": "code/scripts/sparse_matmul_grid.py (a trace of 60 calls, replayed)"
+ },
+ "host_split": {
+  "bfp8": {
+   "host_split_synced": {
+    "inputs_host": {
+     "n": 62,
+     "p50_ms": 0.16,
+     "min_ms": 0.1,
+     "max_ms": 0.264
+    },
+    "h2d_copy": {
+     "n": 62,
+     "p50_ms": 0.029,
+     "min_ms": 0.015,
+     "max_ms": 0.055
+    },
+    "enqueue": {
+     "n": 62,
+     "p50_ms": 0.007,
+     "min_ms": 0.003,
+     "max_ms": 0.019
+    },
+    "device_wait": {
+     "n": 62,
+     "p50_ms": 65.002,
+     "min_ms": 64.899,
+     "max_ms": 65.032
+    },
+    "readback": {
+     "n": 62,
+     "p50_ms": 3.671,
+     "min_ms": 3.347,
+     "max_ms": 4.148
+    },
+    "to_fp32": {
+     "n": 62,
+     "p50_ms": 0.076,
+     "min_ms": 0.042,
+     "max_ms": 0.11
+    },
+    "argmax": {
+     "n": 62,
+     "p50_ms": 0.136,
+     "min_ms": 0.121,
+     "max_ms": 0.204
+    }
+   },
+   "production_step": {
+    "n": 62,
+    "p50_ms": 68.852,
+    "min_ms": 68.424,
+    "max_ms": 69.346
+   },
+   "back_to_back_replay_ms": {
+    "per_step_ms": [
+     65.126,
+     65.122,
+     65.113,
+     65.121,
+     65.108
+    ],
+    "p50_ms": 65.121
+   },
+   "readback_alone": {
+    "to_torch": {
+     "n": 20,
+     "p50_ms": 3.342,
+     "min_ms": 3.3,
+     "max_ms": 3.941
+    },
+    "to_fp32": {
+     "n": 20,
+     "p50_ms": 0.019,
+     "min_ms": 0.014,
+     "max_ms": 0.109
+    },
+    "argmax": {
+     "n": 20,
+     "p50_ms": 0.117,
+     "min_ms": 0.111,
+     "max_ms": 0.203
+    },
+    "host_tensor": {
+     "shape": [
+      1,
+      1,
+      1,
+      262144
+     ],
+     "dtype": "torch.bfloat16"
+    }
+   },
+   "logits_device": {
+    "shape": [
+     1,
+     1,
+     1,
+     262144
+    ],
+    "dtype": "DataType.BFLOAT16",
+    "layout": "Layout.TILE",
+    "memory": "BufferType.DRAM"
+   }
+  },
+  "bfp4-experts": {
+   "host_split_synced": {
+    "inputs_host": {
+     "n": 62,
+     "p50_ms": 0.121,
+     "min_ms": 0.096,
+     "max_ms": 0.301
+    },
+    "h2d_copy": {
+     "n": 62,
+     "p50_ms": 0.021,
+     "min_ms": 0.015,
+     "max_ms": 0.078
+    },
+    "enqueue": {
+     "n": 62,
+     "p50_ms": 0.005,
+     "min_ms": 0.003,
+     "max_ms": 0.013
+    },
+    "device_wait": {
+     "n": 62,
+     "p50_ms": 64.692,
+     "min_ms": 64.59,
+     "max_ms": 64.75
+    },
+    "readback": {
+     "n": 62,
+     "p50_ms": 3.44,
+     "min_ms": 3.31,
+     "max_ms": 7.123
+    },
+    "to_fp32": {
+     "n": 62,
+     "p50_ms": 0.06,
+     "min_ms": 0.042,
+     "max_ms": 0.132
+    },
+    "argmax": {
+     "n": 62,
+     "p50_ms": 0.162,
+     "min_ms": 0.118,
+     "max_ms": 0.21
+    }
+   },
+   "production_step": {
+    "n": 62,
+    "p50_ms": 68.618,
+    "min_ms": 68.057,
+    "max_ms": 68.905
+   },
+   "back_to_back_replay_ms": {
+    "per_step_ms": [
+     64.826,
+     64.829,
+     64.83,
+     64.823,
+     64.831
+    ],
+    "p50_ms": 64.829
+   },
+   "readback_alone": {
+    "to_torch": {
+     "n": 20,
+     "p50_ms": 3.549,
+     "min_ms": 3.328,
+     "max_ms": 3.985
+    },
+    "to_fp32": {
+     "n": 20,
+     "p50_ms": 0.04,
+     "min_ms": 0.021,
+     "max_ms": 0.119
+    },
+    "argmax": {
+     "n": 20,
+     "p50_ms": 0.155,
+     "min_ms": 0.113,
+     "max_ms": 0.229
+    },
+    "host_tensor": {
+     "shape": [
+      1,
+      1,
+      1,
+      262144
+     ],
+     "dtype": "torch.bfloat16"
+    }
+   },
+   "logits_device": {
+    "shape": [
+     1,
+     1,
+     1,
+     262144
+    ],
+    "dtype": "DataType.BFLOAT16",
+    "layout": "Layout.TILE",
+    "memory": "BufferType.DRAM"
+   }
+  }
+ },
+ "device_step": {
+  "bfp8": {
+   "ops": 2622,
+   "kernel_ms": 64.162,
+   "op_to_op_gap_ms": 2.128,
+   "device_span_ms": 66.291,
+   "roofline": {
+    "weight_gb_per_token": 4.7782,
+    "dram_gbps": 512.0,
+    "min_step_ms": 9.332,
+    "share_of_device_span": 0.1408
+   },
+   "categories": {
+    "expert matmul (sparse)": {
+     "ops": 90,
+     "kernel_ms": 38.031,
+     "gap_ms": 0.059,
+     "share_of_kernel": 0.5927,
+     "weight_gb": 1.5166,
+     "weight_gb_per_s": 39.9,
+     "op_codes": {
+      "SparseMatmul": 90
+     },
+     "core_counts": {
+      "2": 60,
+      "8": 30
+     }
+    },
+    "dense matmul (attention, shared MLP)": {
+     "ops": 120,
+     "kernel_ms": 8.189,
+     "gap_ms": 0.146,
+     "share_of_kernel": 0.1276,
+     "weight_gb": 1.7636,
+     "weight_gb_per_s": 215.4,
+     "op_codes": {
+      "Matmul": 120
+     },
+     "core_counts": {
+      "86": 25,
+      "88": 60,
+      "66": 30,
+      "107": 5
+     }
+    },
+    "layout and reshard": {
+     "ops": 1113,
+     "kernel_ms": 4.056,
+     "gap_ms": 0.969,
+     "share_of_kernel": 0.0632,
+     "weight_gb": 0.0,
+     "weight_gb_per_s": null,
+     "op_codes": {
+      "TilizeWithValPadding": 31,
+      "InterleavedToSharded": 301,
+      "ShardedToInterleaved": 331,
+      "Copy": 30,
+      "Slice": 90,
+      "FillPad": 60,
+      "UntilizeWithUnpadding": 120,
+      "Transpose": 120,
+      "ReshapeView": 30
+     },
+     "core_counts": {
+      "88": 423,
+      "110": 180,
+      "1": 360,
+      "16": 30,
+      "66": 60,
+      "4": 60
+     }
+    },
+    "lm_head matmul": {
+     "ops": 1,
+     "kernel_ms": 3.715,
+     "gap_ms": 0.002,
+     "share_of_kernel": 0.0579,
+     "weight_gb": 1.4764,
+     "weight_gb_per_s": 397.4,
+     "op_codes": {
+      "Matmul": 1
+     },
+     "core_counts": {
+      "110": 1
+     }
+    },
+    "eltwise and reduce": {
+     "ops": 633,
+     "kernel_ms": 3.706,
+     "gap_ms": 0.271,
+     "share_of_kernel": 0.0578,
+     "weight_gb": 0.0,
+     "weight_gb_per_s": null,
+     "op_codes": {
+      "BinaryNg": 332,
+      "Unary": 181,
+      "Reduce": 60,
+      "Typecast": 60
+     },
+     "core_counts": {
+      "110": 513,
+      "1": 60,
+      "4": 30,
+      "88": 30
+     }
+    },
+    "norms": {
+     "ops": 331,
+     "kernel_ms": 2.325,
+     "gap_ms": 0.246,
+     "share_of_kernel": 0.0362,
+     "weight_gb": 0.0,
+     "weight_gb_per_s": null,
+     "op_codes": {
+      "LayerNorm": 331
+     },
+     "core_counts": {
+      "88": 211,
+      "1": 120
+     }
+    },
+    "attention (SDPA, KV update, head split/concat)": {
+     "ops": 150,
+     "kernel_ms": 1.416,
+     "gap_ms": 0.195,
+     "share_of_kernel": 0.0221,
+     "weight_gb": 0.0,
+     "weight_gb_per_s": null,
+     "op_codes": {
+      "NLPCreateQKVHeadsDecode": 30,
+      "PagedUpdateCache": 60,
+      "SdpaDecode": 30,
+      "NLPConcatHeadsDecode": 30
+     },
+     "core_counts": {
+      "1": 90,
+      "110": 25,
+      "16": 30,
+      "32": 5
+     }
+    },
+    "router matmul": {
+     "ops": 30,
+     "kernel_ms": 1.072,
+     "gap_ms": 0.02,
+     "share_of_kernel": 0.0167,
+     "weight_gb": 0.0216,
+     "weight_gb_per_s": 20.2,
+     "op_codes": {
+      "Matmul": 30
+     },
+     "core_counts": {
+      "4": 30
+     }
+    },
+    "MoE routing (softmax, top-k, scatter)": {
+     "ops": 90,
+     "kernel_ms": 1.071,
+     "gap_ms": 0.129,
+     "share_of_kernel": 0.0167,
+     "weight_gb": 0.0,
+     "weight_gb_per_s": null,
+     "op_codes": {
+      "Softmax": 30,
+      "TopK": 30,
+      "Scatter": 30
+     },
+     "core_counts": {
+      "1": 90
+     }
+    },
+    "rotary (incl. cos/sin lookup)": {
+     "ops": 64,
+     "kernel_ms": 0.581,
+     "gap_ms": 0.091,
+     "share_of_kernel": 0.0091,
+     "weight_gb": 0.0,
+     "weight_gb_per_s": null,
+     "op_codes": {
+      "Embeddings": 4,
+      "RotaryEmbedding": 60
+     },
+     "core_counts": {
+      "1": 64
+     }
+    }
+   }
+  },
+  "bfp4-experts": {
+   "ops": 2622,
+   "kernel_ms": 63.977,
+   "op_to_op_gap_ms": 2.174,
+   "device_span_ms": 66.152,
+   "roofline": {
+    "weight_gb_per_token": 4.0645,
+    "dram_gbps": 512.0,
+    "min_step_ms": 7.939,
+    "share_of_device_span": 0.12
+   },
+   "categories": {
+    "expert matmul (sparse)": {
+     "ops": 90,
+     "kernel_ms": 37.843,
+     "gap_ms": 0.062,
+     "share_of_kernel": 0.5915,
+     "weight_gb": 0.8029,
+     "weight_gb_per_s": 21.2,
+     "op_codes": {
+      "SparseMatmul": 90
+     },
+     "core_counts": {
+      "2": 60,
+      "8": 30
+     }
+    },
+    "dense matmul (attention, shared MLP)": {
+     "ops": 120,
+     "kernel_ms": 8.19,
+     "gap_ms": 0.137,
+     "share_of_kernel": 0.128,
+     "weight_gb": 1.7636,
+     "weight_gb_per_s": 215.3,
+     "op_codes": {
+      "Matmul": 120
+     },
+     "core_counts": {
+      "86": 25,
+      "88": 60,
+      "66": 30,
+      "107": 5
+     }
+    },
+    "layout and reshard": {
+     "ops": 1113,
+     "kernel_ms": 4.052,
+     "gap_ms": 0.97,
+     "share_of_kernel": 0.0633,
+     "weight_gb": 0.0,
+     "weight_gb_per_s": null,
+     "op_codes": {
+      "TilizeWithValPadding": 31,
+      "InterleavedToSharded": 301,
+      "ShardedToInterleaved": 331,
+      "Copy": 30,
+      "Slice": 90,
+      "FillPad": 60,
+      "UntilizeWithUnpadding": 120,
+      "Transpose": 120,
+      "ReshapeView": 30
+     },
+     "core_counts": {
+      "88": 423,
+      "110": 180,
+      "1": 360,
+      "16": 30,
+      "66": 60,
+      "4": 60
+     }
+    },
+    "lm_head matmul": {
+     "ops": 1,
+     "kernel_ms": 3.716,
+     "gap_ms": 0.0,
+     "share_of_kernel": 0.0581,
+     "weight_gb": 1.4764,
+     "weight_gb_per_s": 397.3,
+     "op_codes": {
+      "Matmul": 1
+     },
+     "core_counts": {
+      "110": 1
+     }
+    },
+    "eltwise and reduce": {
+     "ops": 633,
+     "kernel_ms": 3.703,
+     "gap_ms": 0.271,
+     "share_of_kernel": 0.0579,
+     "weight_gb": 0.0,
+     "weight_gb_per_s": null,
+     "op_codes": {
+      "BinaryNg": 332,
+      "Unary": 181,
+      "Reduce": 60,
+      "Typecast": 60
+     },
+     "core_counts": {
+      "110": 513,
+      "1": 60,
+      "4": 30,
+      "88": 30
+     }
+    },
+    "norms": {
+     "ops": 331,
+     "kernel_ms": 2.328,
+     "gap_ms": 0.249,
+     "share_of_kernel": 0.0364,
+     "weight_gb": 0.0,
+     "weight_gb_per_s": null,
+     "op_codes": {
+      "LayerNorm": 331
+     },
+     "core_counts": {
+      "88": 211,
+      "1": 120
+     }
+    },
+    "attention (SDPA, KV update, head split/concat)": {
+     "ops": 150,
+     "kernel_ms": 1.417,
+     "gap_ms": 0.246,
+     "share_of_kernel": 0.0222,
+     "weight_gb": 0.0,
+     "weight_gb_per_s": null,
+     "op_codes": {
+      "NLPCreateQKVHeadsDecode": 30,
+      "PagedUpdateCache": 60,
+      "SdpaDecode": 30,
+      "NLPConcatHeadsDecode": 30
+     },
+     "core_counts": {
+      "1": 90,
+      "110": 25,
+      "16": 30,
+      "32": 5
+     }
+    },
+    "router matmul": {
+     "ops": 30,
+     "kernel_ms": 1.074,
+     "gap_ms": 0.02,
+     "share_of_kernel": 0.0168,
+     "weight_gb": 0.0216,
+     "weight_gb_per_s": 20.1,
+     "op_codes": {
+      "Matmul": 30
+     },
+     "core_counts": {
+      "4": 30
+     }
+    },
+    "MoE routing (softmax, top-k, scatter)": {
+     "ops": 90,
+     "kernel_ms": 1.072,
+     "gap_ms": 0.129,
+     "share_of_kernel": 0.0168,
+     "weight_gb": 0.0,
+     "weight_gb_per_s": null,
+     "op_codes": {
+      "Softmax": 30,
+      "TopK": 30,
+      "Scatter": 30
+     },
+     "core_counts": {
+      "1": 90
+     }
+    },
+    "rotary (incl. cos/sin lookup)": {
+     "ops": 64,
+     "kernel_ms": 0.582,
+     "gap_ms": 0.091,
+     "share_of_kernel": 0.0091,
+     "weight_gb": 0.0,
+     "weight_gb_per_s": null,
+     "op_codes": {
+      "Embeddings": 4,
+      "RotaryEmbedding": 60
+     },
+     "core_counts": {
+      "1": 64
+     }
+    }
+   }
+  }
+ },
+ "matmuls": {
+  "bfp8": [
+   {
+    "op": "SparseMatmul",
+    "k": 2816,
+    "n": 704,
+    "weight_dtype": "BFLOAT8_B",
+    "cores": 2,
+    "program_grid": "2-1",
+    "fidelity": "LoFi",
+    "calls": 60,
+    "kernel_ms": 33.105,
+    "us_per_call": 551.7,
+    "weight_gb_per_s": 30.5
+   },
+   {
+    "op": "SparseMatmul",
+    "k": 704,
+    "n": 2816,
+    "weight_dtype": "BFLOAT8_B",
+    "cores": 8,
+    "program_grid": "8-1",
+    "fidelity": "LoFi",
+    "calls": 30,
+    "kernel_ms": 4.927,
+    "us_per_call": 164.2,
+    "weight_gb_per_s": 102.6
+   },
+   {
+    "op": "Matmul",
+    "k": 2816,
+    "n": 262144,
+    "weight_dtype": "BFLOAT16",
+    "cores": 110,
+    "program_grid": "11-10",
+    "fidelity": "HiFi2",
+    "calls": 1,
+    "kernel_ms": 3.715,
+    "us_per_call": 3715.1,
+    "weight_gb_per_s": 397.4
+   },
+   {
+    "op": "Matmul",
+    "k": 4096,
+    "n": 2816,
+    "weight_dtype": "BFLOAT8_B",
+    "cores": 88,
+    "program_grid": "11-10",
+    "fidelity": "HiFi2",
+    "calls": 25,
+    "kernel_ms": 2.209,
+    "us_per_call": 88.4,
+    "weight_gb_per_s": 138.7
+   },
+   {
+    "op": "Matmul",
+    "k": 2816,
+    "n": 8192,
+    "weight_dtype": "BFLOAT8_B",
+    "cores": 86,
+    "program_grid": "11-10",
+    "fidelity": "HiFi2",
+    "calls": 25,
+    "kernel_ms": 1.689,
+    "us_per_call": 67.5,
+    "weight_gb_per_s": 362.9
+   },
+   {
+    "op": "Matmul",
+    "k": 2816,
+    "n": 4224,
+    "weight_dtype": "BFLOAT8_B",
+    "cores": 66,
+    "program_grid": "11-10",
+    "fidelity": "HiFi2",
+    "calls": 30,
+    "kernel_ms": 1.604,
+    "us_per_call": 53.5,
+    "weight_gb_per_s": 236.3
+   },
+   {
+    "op": "Matmul",
+    "k": 2112,
+    "n": 2816,
+    "weight_dtype": "BFLOAT8_B",
+    "cores": 88,
+    "program_grid": "11-10",
+    "fidelity": "HiFi2",
+    "calls": 30,
+    "kernel_ms": 1.401,
+    "us_per_call": 46.7,
+    "weight_gb_per_s": 135.3
+   },
+   {
+    "op": "Matmul",
+    "k": 2816,
+    "n": 128,
+    "weight_dtype": "BFLOAT16",
+    "cores": 4,
+    "program_grid": "11-10",
+    "fidelity": "HiFi4",
+    "calls": 30,
+    "kernel_ms": 1.072,
+    "us_per_call": 35.7,
+    "weight_gb_per_s": 20.2
+   },
+   {
+    "op": "Matmul",
+    "k": 8192,
+    "n": 2816,
+    "weight_dtype": "BFLOAT8_B",
+    "cores": 88,
+    "program_grid": "11-10",
+    "fidelity": "HiFi2",
+    "calls": 5,
+    "kernel_ms": 0.872,
+    "us_per_call": 174.5,
+    "weight_gb_per_s": 140.5
+   },
+   {
+    "op": "Matmul",
+    "k": 2816,
+    "n": 10240,
+    "weight_dtype": "BFLOAT8_B",
+    "cores": 107,
+    "program_grid": "11-10",
+    "fidelity": "HiFi2",
+    "calls": 5,
+    "kernel_ms": 0.413,
+    "us_per_call": 82.6,
+    "weight_gb_per_s": 370.7
+   }
+  ],
+  "bfp4-experts": [
+   {
+    "op": "SparseMatmul",
+    "k": 2816,
+    "n": 704,
+    "weight_dtype": "BFLOAT4_B",
+    "cores": 2,
+    "program_grid": "2-1",
+    "fidelity": "LoFi",
+    "calls": 60,
+    "kernel_ms": 32.94,
+    "us_per_call": 549.0,
+    "weight_gb_per_s": 16.2
+   },
+   {
+    "op": "SparseMatmul",
+    "k": 704,
+    "n": 2816,
+    "weight_dtype": "BFLOAT4_B",
+    "cores": 8,
+    "program_grid": "8-1",
+    "fidelity": "LoFi",
+    "calls": 30,
+    "kernel_ms": 4.903,
+    "us_per_call": 163.4,
+    "weight_gb_per_s": 54.6
+   },
+   {
+    "op": "Matmul",
+    "k": 2816,
+    "n": 262144,
+    "weight_dtype": "BFLOAT16",
+    "cores": 110,
+    "program_grid": "11-10",
+    "fidelity": "HiFi2",
+    "calls": 1,
+    "kernel_ms": 3.716,
+    "us_per_call": 3715.9,
+    "weight_gb_per_s": 397.3
+   },
+   {
+    "op": "Matmul",
+    "k": 4096,
+    "n": 2816,
+    "weight_dtype": "BFLOAT8_B",
+    "cores": 88,
+    "program_grid": "11-10",
+    "fidelity": "HiFi2",
+    "calls": 25,
+    "kernel_ms": 2.206,
+    "us_per_call": 88.2,
+    "weight_gb_per_s": 138.9
+   },
+   {
+    "op": "Matmul",
+    "k": 2816,
+    "n": 8192,
+    "weight_dtype": "BFLOAT8_B",
+    "cores": 86,
+    "program_grid": "11-10",
+    "fidelity": "HiFi2",
+    "calls": 25,
+    "kernel_ms": 1.693,
+    "us_per_call": 67.7,
+    "weight_gb_per_s": 362.0
+   },
+   {
+    "op": "Matmul",
+    "k": 2816,
+    "n": 4224,
+    "weight_dtype": "BFLOAT8_B",
+    "cores": 66,
+    "program_grid": "11-10",
+    "fidelity": "HiFi2",
+    "calls": 30,
+    "kernel_ms": 1.604,
+    "us_per_call": 53.5,
+    "weight_gb_per_s": 236.4
+   },
+   {
+    "op": "Matmul",
+    "k": 2112,
+    "n": 2816,
+    "weight_dtype": "BFLOAT8_B",
+    "cores": 88,
+    "program_grid": "11-10",
+    "fidelity": "HiFi2",
+    "calls": 30,
+    "kernel_ms": 1.401,
+    "us_per_call": 46.7,
+    "weight_gb_per_s": 135.3
+   },
+   {
+    "op": "Matmul",
+    "k": 2816,
+    "n": 128,
+    "weight_dtype": "BFLOAT16",
+    "cores": 4,
+    "program_grid": "11-10",
+    "fidelity": "HiFi4",
+    "calls": 30,
+    "kernel_ms": 1.074,
+    "us_per_call": 35.8,
+    "weight_gb_per_s": 20.1
+   },
+   {
+    "op": "Matmul",
+    "k": 8192,
+    "n": 2816,
+    "weight_dtype": "BFLOAT8_B",
+    "cores": 88,
+    "program_grid": "11-10",
+    "fidelity": "HiFi2",
+    "calls": 5,
+    "kernel_ms": 0.872,
+    "us_per_call": 174.5,
+    "weight_gb_per_s": 140.5
+   },
+   {
+    "op": "Matmul",
+    "k": 2816,
+    "n": 10240,
+    "weight_dtype": "BFLOAT8_B",
+    "cores": 107,
+    "program_grid": "11-10",
+    "fidelity": "HiFi2",
+    "calls": 5,
+    "kernel_ms": 0.414,
+    "us_per_call": 82.8,
+    "weight_gb_per_s": 370.0
+   }
+  ]
+ },
+ "roofline": {
+  "bfp8": {
+   "weight_gb_per_token": 4.7782,
+   "bytes_basis": "matmul weight operands of one profiled step (K x N x dtype bytes; x 8 active experts for sparse_matmul); KV-cache reads at a 36-token context and activations left out",
+   "spec_dram_gbps": 512,
+   "spec_source": "Tenstorrent p150a specification: 32 GB GDDR6, 512 GB/s",
+   "measured_best_gemv_gbps": 397.4,
+   "measured_best_gemv_source": "lm_head GEMV (2816 x 262144 bf16, 110 cores) in this same step",
+   "min_step_ms_at_spec": 9.332,
+   "min_step_ms_at_measured_best": 12.024,
+   "device_step_ms": 65.121,
+   "end_to_end_step_ms": 68.852,
+   "achieved_gbps_device": 73.4,
+   "share_of_spec_roofline_device": 0.1433,
+   "share_of_spec_roofline_end_to_end": 0.1355,
+   "share_of_measured_roofline_device": 0.1846
+  },
+  "bfp4-experts": {
+   "weight_gb_per_token": 4.0645,
+   "bytes_basis": "matmul weight operands of one profiled step (K x N x dtype bytes; x 8 active experts for sparse_matmul); KV-cache reads at a 36-token context and activations left out",
+   "spec_dram_gbps": 512,
+   "spec_source": "Tenstorrent p150a specification: 32 GB GDDR6, 512 GB/s",
+   "measured_best_gemv_gbps": 397.4,
+   "measured_best_gemv_source": "lm_head GEMV (2816 x 262144 bf16, 110 cores) in this same step",
+   "min_step_ms_at_spec": 7.938,
+   "min_step_ms_at_measured_best": 10.228,
+   "device_step_ms": 64.829,
+   "end_to_end_step_ms": 68.618,
+   "achieved_gbps_device": 62.7,
+   "share_of_spec_roofline_device": 0.1225,
+   "share_of_spec_roofline_end_to_end": 0.1157,
+   "share_of_measured_roofline_device": 0.1578
+  }
+ },
+ "sparse_matmul_microbench": {
+  "bfp8": [
+   {
+    "op": "gate_or_up",
+    "config": "upstream",
+    "grid": [
+     2,
+     1
+    ],
+    "cores": 2,
+    "in0_block_w": 1,
+    "us_per_call": 562.3,
+    "nrmse_vs_fp32": 0.023196
+   },
+   {
+    "op": "gate_or_up",
+    "config": "11x2",
+    "grid": [
+     11,
+     2
+    ],
+    "cores": 22,
+    "in0_block_w": 1,
+    "us_per_call": 583.4,
+    "nrmse_vs_fp32": 0.023196,
+    "equals_upstream": true,
+    "max_abs_diff_vs_upstream": 0.0
+   },
+   {
+    "op": "gate_or_up",
+    "config": "upstream grid, in0_block_w=2",
+    "grid": [
+     2,
+     1
+    ],
+    "cores": 2,
+    "in0_block_w": 2,
+    "us_per_call": 465.5,
+    "nrmse_vs_fp32": 0.021432,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.09375
+   },
+   {
+    "op": "gate_or_up",
+    "config": "upstream grid, in0_block_w=4",
+    "grid": [
+     2,
+     1
+    ],
+    "cores": 2,
+    "in0_block_w": 4,
+    "us_per_call": 412.1,
+    "nrmse_vs_fp32": 0.019914,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.09375
+   },
+   {
+    "op": "gate_or_up",
+    "config": "upstream grid, in0_block_w=8",
+    "grid": [
+     2,
+     1
+    ],
+    "cores": 2,
+    "in0_block_w": 8,
+    "us_per_call": 380.6,
+    "nrmse_vs_fp32": 0.018409,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.09375
+   },
+   {
+    "op": "gate_or_up",
+    "config": "upstream grid, in0_block_w=11",
+    "grid": [
+     2,
+     1
+    ],
+    "cores": 2,
+    "in0_block_w": 11,
+    "us_per_call": 351.9,
+    "nrmse_vs_fp32": 0.018149,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.109375
+   },
+   {
+    "op": "gate_or_up",
+    "config": "upstream grid, in0_block_w=22",
+    "grid": [
+     2,
+     1
+    ],
+    "cores": 2,
+    "in0_block_w": 22,
+    "us_per_call": 358.2,
+    "nrmse_vs_fp32": 0.020974,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.15625
+   },
+   {
+    "op": "gate_or_up",
+    "config": "11x2, in0_block_w=8",
+    "grid": [
+     11,
+     2
+    ],
+    "cores": 22,
+    "in0_block_w": 8,
+    "us_per_call": 128.9,
+    "nrmse_vs_fp32": 0.018409,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.09375
+   },
+   {
+    "op": "gate_or_up",
+    "config": "11x2, in0_block_w=22",
+    "grid": [
+     11,
+     2
+    ],
+    "cores": 22,
+    "in0_block_w": 22,
+    "us_per_call": 84.6,
+    "nrmse_vs_fp32": 0.020974,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.15625
+   },
+   {
+    "op": "gate_up_fused",
+    "config": "11x4, in0_block_w=1",
+    "grid": [
+     11,
+     4
+    ],
+    "cores": 44,
+    "in0_block_w": 1,
+    "us_per_call": 691.3,
+    "nrmse_vs_fp32": 0.023625
+   },
+   {
+    "op": "gate_up_fused",
+    "config": "11x4, in0_block_w=8",
+    "grid": [
+     11,
+     4
+    ],
+    "cores": 44,
+    "in0_block_w": 8,
+    "us_per_call": 139.0,
+    "nrmse_vs_fp32": 0.018733
+   },
+   {
+    "op": "gate_up_fused",
+    "config": "11x4, in0_block_w=22",
+    "grid": [
+     11,
+     4
+    ],
+    "cores": 44,
+    "in0_block_w": 22,
+    "us_per_call": 117.4,
+    "nrmse_vs_fp32": 0.020688
+   },
+   {
+    "op": "down",
+    "config": "upstream",
+    "grid": [
+     8,
+     1
+    ],
+    "cores": 8,
+    "in0_block_w": 1,
+    "us_per_call": 200.2,
+    "nrmse_vs_fp32": 0.021317
+   },
+   {
+    "op": "down",
+    "config": "11x8",
+    "grid": [
+     11,
+     8
+    ],
+    "cores": 88,
+    "in0_block_w": 1,
+    "us_per_call": 270.3,
+    "nrmse_vs_fp32": 0.021317,
+    "equals_upstream": true,
+    "max_abs_diff_vs_upstream": 0.0
+   },
+   {
+    "op": "down",
+    "config": "upstream grid, in0_block_w=2",
+    "grid": [
+     8,
+     1
+    ],
+    "cores": 8,
+    "in0_block_w": 2,
+    "us_per_call": 176.6,
+    "nrmse_vs_fp32": 0.020457,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.03125
+   },
+   {
+    "op": "down",
+    "config": "upstream grid, in0_block_w=11",
+    "grid": [
+     8,
+     1
+    ],
+    "cores": 8,
+    "in0_block_w": 11,
+    "us_per_call": 156.9,
+    "nrmse_vs_fp32": 0.018495,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.0625
+   },
+   {
+    "op": "down",
+    "config": "upstream grid, in0_block_w=22",
+    "grid": [
+     8,
+     1
+    ],
+    "cores": 8,
+    "in0_block_w": 22,
+    "us_per_call": 157.7,
+    "nrmse_vs_fp32": 0.018495,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.0625
+   },
+   {
+    "op": "down",
+    "config": "11x8, in0_block_w=11",
+    "grid": [
+     11,
+     8
+    ],
+    "cores": 88,
+    "in0_block_w": 11,
+    "us_per_call": 85.3,
+    "nrmse_vs_fp32": 0.018495,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.0625
+   },
+   {
+    "op": "down",
+    "config": "11x8, in0_block_w=22",
+    "grid": [
+     11,
+     8
+    ],
+    "cores": 88,
+    "in0_block_w": 22,
+    "us_per_call": 87.1,
+    "nrmse_vs_fp32": 0.018495,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.0625
+   }
+  ],
+  "bfp4": [
+   {
+    "op": "gate_or_up",
+    "config": "upstream",
+    "grid": [
+     2,
+     1
+    ],
+    "cores": 2,
+    "in0_block_w": 1,
+    "us_per_call": 558.5,
+    "nrmse_vs_fp32": 0.012399
+   },
+   {
+    "op": "gate_or_up",
+    "config": "11x2",
+    "grid": [
+     11,
+     2
+    ],
+    "cores": 22,
+    "in0_block_w": 1,
+    "us_per_call": 583.4,
+    "nrmse_vs_fp32": 0.012399,
+    "equals_upstream": true,
+    "max_abs_diff_vs_upstream": 0.0
+   },
+   {
+    "op": "gate_or_up",
+    "config": "upstream grid, in0_block_w=2",
+    "grid": [
+     2,
+     1
+    ],
+    "cores": 2,
+    "in0_block_w": 2,
+    "us_per_call": 455.9,
+    "nrmse_vs_fp32": 0.009715,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.125
+   },
+   {
+    "op": "gate_or_up",
+    "config": "upstream grid, in0_block_w=4",
+    "grid": [
+     2,
+     1
+    ],
+    "cores": 2,
+    "in0_block_w": 4,
+    "us_per_call": 377.2,
+    "nrmse_vs_fp32": 0.009281,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.125
+   },
+   {
+    "op": "gate_or_up",
+    "config": "upstream grid, in0_block_w=8",
+    "grid": [
+     2,
+     1
+    ],
+    "cores": 2,
+    "in0_block_w": 8,
+    "us_per_call": 345.8,
+    "nrmse_vs_fp32": 0.011466,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.109375
+   },
+   {
+    "op": "gate_or_up",
+    "config": "upstream grid, in0_block_w=11",
+    "grid": [
+     2,
+     1
+    ],
+    "cores": 2,
+    "in0_block_w": 11,
+    "us_per_call": 342.3,
+    "nrmse_vs_fp32": 0.014313,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.140625
+   },
+   {
+    "op": "gate_or_up",
+    "config": "upstream grid, in0_block_w=22",
+    "grid": [
+     2,
+     1
+    ],
+    "cores": 2,
+    "in0_block_w": 22,
+    "us_per_call": 372.8,
+    "nrmse_vs_fp32": 0.023931,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.1875
+   },
+   {
+    "op": "gate_or_up",
+    "config": "11x2, in0_block_w=8",
+    "grid": [
+     11,
+     2
+    ],
+    "cores": 22,
+    "in0_block_w": 8,
+    "us_per_call": 128.4,
+    "nrmse_vs_fp32": 0.011466,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.109375
+   },
+   {
+    "op": "gate_or_up",
+    "config": "11x2, in0_block_w=22",
+    "grid": [
+     11,
+     2
+    ],
+    "cores": 22,
+    "in0_block_w": 22,
+    "us_per_call": 83.5,
+    "nrmse_vs_fp32": 0.023931,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.1875
+   },
+   {
+    "op": "gate_up_fused",
+    "config": "11x4, in0_block_w=1",
+    "grid": [
+     11,
+     4
+    ],
+    "cores": 44,
+    "in0_block_w": 1,
+    "us_per_call": 690.7,
+    "nrmse_vs_fp32": 0.012253
+   },
+   {
+    "op": "gate_up_fused",
+    "config": "11x4, in0_block_w=8",
+    "grid": [
+     11,
+     4
+    ],
+    "cores": 44,
+    "in0_block_w": 8,
+    "us_per_call": 137.5,
+    "nrmse_vs_fp32": 0.01136
+   },
+   {
+    "op": "gate_up_fused",
+    "config": "11x4, in0_block_w=22",
+    "grid": [
+     11,
+     4
+    ],
+    "cores": 44,
+    "in0_block_w": 22,
+    "us_per_call": 94.6,
+    "nrmse_vs_fp32": 0.022938
+   },
+   {
+    "op": "down",
+    "config": "upstream",
+    "grid": [
+     8,
+     1
+    ],
+    "cores": 8,
+    "in0_block_w": 1,
+    "us_per_call": 210.4,
+    "nrmse_vs_fp32": 0.007304
+   },
+   {
+    "op": "down",
+    "config": "11x8",
+    "grid": [
+     11,
+     8
+    ],
+    "cores": 88,
+    "in0_block_w": 1,
+    "us_per_call": 270.4,
+    "nrmse_vs_fp32": 0.007304,
+    "equals_upstream": true,
+    "max_abs_diff_vs_upstream": 0.0
+   },
+   {
+    "op": "down",
+    "config": "upstream grid, in0_block_w=2",
+    "grid": [
+     8,
+     1
+    ],
+    "cores": 8,
+    "in0_block_w": 2,
+    "us_per_call": 174.0,
+    "nrmse_vs_fp32": 0.006572,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.03125
+   },
+   {
+    "op": "down",
+    "config": "upstream grid, in0_block_w=11",
+    "grid": [
+     8,
+     1
+    ],
+    "cores": 8,
+    "in0_block_w": 11,
+    "us_per_call": 159.0,
+    "nrmse_vs_fp32": 0.010886,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.046875
+   },
+   {
+    "op": "down",
+    "config": "upstream grid, in0_block_w=22",
+    "grid": [
+     8,
+     1
+    ],
+    "cores": 8,
+    "in0_block_w": 22,
+    "us_per_call": 152.3,
+    "nrmse_vs_fp32": 0.010886,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.046875
+   },
+   {
+    "op": "down",
+    "config": "11x8, in0_block_w=11",
+    "grid": [
+     11,
+     8
+    ],
+    "cores": 88,
+    "in0_block_w": 11,
+    "us_per_call": 73.5,
+    "nrmse_vs_fp32": 0.010886,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.046875
+   },
+   {
+    "op": "down",
+    "config": "11x8, in0_block_w=22",
+    "grid": [
+     11,
+     8
+    ],
+    "cores": 88,
+    "in0_block_w": 22,
+    "us_per_call": 75.5,
+    "nrmse_vs_fp32": 0.010886,
+    "equals_upstream": false,
+    "max_abs_diff_vs_upstream": 0.046875
+   }
+  ]
+ },
+ "limiter": "The expert gate/up sparse_matmul (33.1 ms of 64.2 ms kernel time) runs on a 2x1 grid with in0_block_w=1, so each call does 88 K-blocks x 8 experts of in0 multicast. Its time does not move with 2 -> 22 cores (562 -> 583 us) or bfp8 -> bfp4 weights (562 -> 558 us), and falls 4.4x with in0_block_w=8 on 22 cores: it is bound by per-K-block synchronization, not by DRAM bandwidth or core count.",
+ "levers_ranked": [
+  {
+   "rank": 1,
+   "lever": "expert gate/up sparse_matmul: in0_block_w 1 -> 8 and grid 2x1 -> 11x2 (or gate+up fused into one [E,2816,1408] weight on 11x4)",
+   "expected_ms_saved": [
+    25.4,
+    28.9
+   ],
+   "basis": "measured per op: upstream 551.7 us/call in the step (562.3 us microbench) vs 128.9 us (11x2, in0_block_w=8) or 139.0 us per fused gate+up call; x60 or x30 calls",
+   "accuracy": "not bit-identical to upstream (max abs diff 0.094 on random data); error vs an fp32 matmul of the same dequantized weights 0.0232 -> 0.0184 (bfp8); needs the full gate set, e2e, trace==eager and N=100"
+  },
+  {
+   "rank": 2,
+   "lever": "read back one token: argmax of the 262k logits on device inside the trace",
+   "expected_ms_saved": [
+    2.8,
+    3.5
+   ],
+   "basis": "measured: logits readback 3.34-3.67 ms p50 + host fp32 cast and argmax 0.2 ms per step; device argmax cost not measured",
+   "accuracy": "argmax of the same bf16 logits; tie order to check; logits path kept for the gates and trace==eager"
+  },
+  {
+   "rank": 3,
+   "lever": "dense decode GEMVs with N=2816 (o_proj, global o_proj, shared-MLP down) and QKV: DRAM-sharded program config (upstream DramShardedLinear is gated off by tp>1 and not is_moe) or deeper in0_block_w",
+   "expected_ms_saved": [
+    2.5,
+    3.4
+   ],
+   "basis": "inferred: these run at 135-140 GB/s (QKV 236 GB/s) while this step's 2816->8192/10240 GEMVs reach 363-371 GB/s",
+   "accuracy": "a changed in0_block_w changes the K accumulation; run the gate set"
+  },
+  {
+   "rank": 4,
+   "lever": "expert down sparse_matmul: in0_block_w 1 -> 11 and grid 8x1 -> 11x8",
+   "expected_ms_saved": [
+    2.4,
+    2.8
+   ],
+   "basis": "measured microbench 200.2 -> 85.3 us/call (in the step 164.2 us/call, L1 input), x30",
+   "accuracy": "not bit-identical; error vs fp32 0.0213 -> 0.0185 (bfp8)"
+  },
+  {
+   "rank": 5,
+   "lever": "expert post-processing on the 8 active experts instead of 128 slots (GeGLU, 3 transposes, routing mul and sum)",
+   "expected_ms_saved": [
+    2.0,
+    3.5
+   ],
+   "basis": "measured cost 4.1 ms kernel over about 330 ops on [128, 32, 704|2816] tensors; the saving is a guess",
+   "accuracy": "same math on fewer rows; bit-identical if op order is kept"
+  },
+  {
+   "rank": 6,
+   "lever": "fewer ops: 2622 ops per step, 1113 of them layout/reshard (4.06 ms kernel + 0.97 ms gaps); 211 interleaved<->sharded pairs around the 88-core RMSNorms, 60 FillPad, 120 untilize",
+   "expected_ms_saved": [
+    1.0,
+    2.0
+   ],
+   "basis": "measured cost; the saving is a guess",
+   "accuracy": "layout-only changes are bit-identical"
+  },
+  {
+   "rank": 7,
+   "lever": "fuse norm + rotary + QKV head split (331 norms 2.33 ms, of which 30 router norms on 1 core 0.56 ms; rotary 0.58 ms)",
+   "expected_ms_saved": [
+    0.5,
+    1.0
+   ],
+   "basis": "measured cost; the saving is a guess",
+   "accuracy": "needs the gate set"
+  },
+  {
+   "rank": 8,
+   "lever": "router matmul (2816x128 fp32 HiFi4, 4 cores, 35.7 us/call): deeper in0_block_w",
+   "expected_ms_saved": [
+    0.5,
+    0.8
+   ],
+   "basis": "guess from the sparse_matmul K-block result",
+   "accuracy": "router choices are gate-sensitive (fp32 router path); run the router gates"
+  },
+  {
+   "rank": 9,
+   "lever": "host-side work: inputs 0.12-0.16 ms, H2D 0.02-0.03 ms, enqueue 0.01 ms",
+   "expected_ms_saved": [
+    0.0,
+    0.2
+   ],
+   "basis": "measured",
+   "accuracy": "n/a"
+  },
+  {
+   "rank": 10,
+   "lever": "not recommended: lm_head bf16 -> bfp8",
+   "expected_ms_saved": [
+    1.5,
+    1.9
+   ],
+   "basis": "inferred: 1.48 GB at 397 GB/s now, half the bytes",
+   "accuracy": "changes the 262k-way logits that the top-1 and teacher-logit gates read"
+  }
+ ],
+ "accuracy_contract": "Profiling only: no model code, gate or threshold changed. Every lever above changes numerics unless marked otherwise and must pass the full gate set, e2e 32/32, trace==eager and N=100 agreement before it is kept."
+}

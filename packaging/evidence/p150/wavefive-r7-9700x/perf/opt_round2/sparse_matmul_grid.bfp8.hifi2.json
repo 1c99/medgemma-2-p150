@@ -1,0 +1,333 @@
+{
+ "dtype": "bfp8",
+ "compute": "hifi2",
+ "calls": 60,
+ "rows": [
+  {
+   "op": "gate_or_up",
+   "config": "upstream",
+   "grid": [
+    2,
+    1
+   ],
+   "cores": 2,
+   "in0_block_w": 1,
+   "us_per_call": 561.5,
+   "nrmse_vs_fp32": 0.012564
+  },
+  {
+   "op": "gate_or_up",
+   "config": "11x2",
+   "grid": [
+    11,
+    2
+   ],
+   "cores": 22,
+   "in0_block_w": 1,
+   "us_per_call": 583.2,
+   "nrmse_vs_fp32": 0.012564,
+   "equals_upstream": true,
+   "max_abs_diff_vs_upstream": 0.0
+  },
+  {
+   "op": "gate_or_up",
+   "config": "upstream grid, in0_block_w=2",
+   "grid": [
+    2,
+    1
+   ],
+   "cores": 2,
+   "in0_block_w": 2,
+   "us_per_call": 466.4,
+   "nrmse_vs_fp32": 0.010637,
+   "equals_upstream": false,
+   "max_abs_diff_vs_upstream": 0.109375
+  },
+  {
+   "op": "gate_or_up",
+   "config": "upstream grid, in0_block_w=4",
+   "grid": [
+    2,
+    1
+   ],
+   "cores": 2,
+   "in0_block_w": 4,
+   "us_per_call": 413.1,
+   "nrmse_vs_fp32": 0.010913,
+   "equals_upstream": false,
+   "max_abs_diff_vs_upstream": 0.109375
+  },
+  {
+   "op": "gate_or_up",
+   "config": "upstream grid, in0_block_w=8",
+   "grid": [
+    2,
+    1
+   ],
+   "cores": 2,
+   "in0_block_w": 8,
+   "us_per_call": 381.6,
+   "nrmse_vs_fp32": 0.014564,
+   "equals_upstream": false,
+   "max_abs_diff_vs_upstream": 0.1171875
+  },
+  {
+   "op": "gate_or_up",
+   "config": "upstream grid, in0_block_w=11",
+   "grid": [
+    2,
+    1
+   ],
+   "cores": 2,
+   "in0_block_w": 11,
+   "us_per_call": 354.8,
+   "nrmse_vs_fp32": 0.018194,
+   "equals_upstream": false,
+   "max_abs_diff_vs_upstream": 0.1328125
+  },
+  {
+   "op": "gate_or_up",
+   "config": "upstream grid, in0_block_w=22",
+   "grid": [
+    2,
+    1
+   ],
+   "cores": 2,
+   "in0_block_w": 22,
+   "us_per_call": 367.3,
+   "nrmse_vs_fp32": 0.029728,
+   "equals_upstream": false,
+   "max_abs_diff_vs_upstream": 0.171875
+  },
+  {
+   "op": "gate_or_up",
+   "config": "11x2, in0_block_w=8",
+   "grid": [
+    11,
+    2
+   ],
+   "cores": 22,
+   "in0_block_w": 8,
+   "us_per_call": 129.6,
+   "nrmse_vs_fp32": 0.014564,
+   "equals_upstream": false,
+   "max_abs_diff_vs_upstream": 0.1171875
+  },
+  {
+   "op": "gate_or_up",
+   "config": "11x2, in0_block_w=11",
+   "grid": [
+    11,
+    2
+   ],
+   "cores": 22,
+   "in0_block_w": 11,
+   "us_per_call": 108.9,
+   "nrmse_vs_fp32": 0.018194,
+   "equals_upstream": false,
+   "max_abs_diff_vs_upstream": 0.1328125
+  },
+  {
+   "op": "gate_or_up",
+   "config": "11x2, in0_block_w=22",
+   "grid": [
+    11,
+    2
+   ],
+   "cores": 22,
+   "in0_block_w": 22,
+   "us_per_call": 84.6,
+   "nrmse_vs_fp32": 0.029728,
+   "equals_upstream": false,
+   "max_abs_diff_vs_upstream": 0.171875
+  },
+  {
+   "op": "gate_or_up",
+   "config": "11x2, in0_block_w=44",
+   "grid": [
+    11,
+    2
+   ],
+   "cores": 22,
+   "in0_block_w": 44,
+   "us_per_call": 73.8,
+   "nrmse_vs_fp32": 0.047681,
+   "equals_upstream": false,
+   "max_abs_diff_vs_upstream": 0.25
+  },
+  {
+   "op": "gate_or_up",
+   "config": "11x2, in0_block_w=88",
+   "grid": [
+    11,
+    2
+   ],
+   "cores": 22,
+   "in0_block_w": 88,
+   "us_per_call": 70.8,
+   "nrmse_vs_fp32": 0.047681,
+   "equals_upstream": false,
+   "max_abs_diff_vs_upstream": 0.25
+  },
+  {
+   "op": "gate_up_fused",
+   "config": "11x4, in0_block_w=1",
+   "grid": [
+    11,
+    4
+   ],
+   "cores": 44,
+   "in0_block_w": 1,
+   "us_per_call": 691.2,
+   "nrmse_vs_fp32": 0.012401
+  },
+  {
+   "op": "gate_up_fused",
+   "config": "11x4, in0_block_w=8",
+   "grid": [
+    11,
+    4
+   ],
+   "cores": 44,
+   "in0_block_w": 8,
+   "us_per_call": 138.4,
+   "nrmse_vs_fp32": 0.014692
+  },
+  {
+   "op": "gate_up_fused",
+   "config": "11x4, in0_block_w=11",
+   "grid": [
+    11,
+    4
+   ],
+   "cores": 44,
+   "in0_block_w": 11,
+   "us_per_call": 119.8,
+   "nrmse_vs_fp32": 0.018033
+  },
+  {
+   "op": "gate_up_fused",
+   "config": "11x4, in0_block_w=22",
+   "grid": [
+    11,
+    4
+   ],
+   "cores": 44,
+   "in0_block_w": 22,
+   "us_per_call": 119.0,
+   "nrmse_vs_fp32": 0.029177
+  },
+  {
+   "op": "gate_up_fused",
+   "config": "11x4, in0_block_w=44",
+   "grid": [
+    11,
+    4
+   ],
+   "cores": 44,
+   "in0_block_w": 44,
+   "us_per_call": 117.9,
+   "nrmse_vs_fp32": 0.046741
+  },
+  {
+   "op": "down",
+   "config": "upstream",
+   "grid": [
+    8,
+    1
+   ],
+   "cores": 8,
+   "in0_block_w": 1,
+   "us_per_call": 210.6,
+   "nrmse_vs_fp32": 0.007808
+  },
+  {
+   "op": "down",
+   "config": "11x8",
+   "grid": [
+    11,
+    8
+   ],
+   "cores": 88,
+   "in0_block_w": 1,
+   "us_per_call": 270.8,
+   "nrmse_vs_fp32": 0.007808,
+   "equals_upstream": true,
+   "max_abs_diff_vs_upstream": 0.0
+  },
+  {
+   "op": "down",
+   "config": "upstream grid, in0_block_w=2",
+   "grid": [
+    8,
+    1
+   ],
+   "cores": 8,
+   "in0_block_w": 2,
+   "us_per_call": 176.7,
+   "nrmse_vs_fp32": 0.007681,
+   "equals_upstream": false,
+   "max_abs_diff_vs_upstream": 0.03125
+  },
+  {
+   "op": "down",
+   "config": "upstream grid, in0_block_w=11",
+   "grid": [
+    8,
+    1
+   ],
+   "cores": 8,
+   "in0_block_w": 11,
+   "us_per_call": 158.3,
+   "nrmse_vs_fp32": 0.016328,
+   "equals_upstream": false,
+   "max_abs_diff_vs_upstream": 0.0546875
+  },
+  {
+   "op": "down",
+   "config": "upstream grid, in0_block_w=22",
+   "grid": [
+    8,
+    1
+   ],
+   "cores": 8,
+   "in0_block_w": 22,
+   "us_per_call": 170.9,
+   "nrmse_vs_fp32": 0.016328,
+   "equals_upstream": false,
+   "max_abs_diff_vs_upstream": 0.0546875
+  },
+  {
+   "op": "down",
+   "config": "11x8, in0_block_w=11",
+   "grid": [
+    11,
+    8
+   ],
+   "cores": 88,
+   "in0_block_w": 11,
+   "us_per_call": 85.5,
+   "nrmse_vs_fp32": 0.016328,
+   "equals_upstream": false,
+   "max_abs_diff_vs_upstream": 0.0546875
+  },
+  {
+   "op": "down",
+   "config": "11x8, in0_block_w=22",
+   "grid": [
+    11,
+    8
+   ],
+   "cores": 88,
+   "in0_block_w": 22,
+   "us_per_call": 88.2,
+   "nrmse_vs_fp32": 0.016328,
+   "equals_upstream": false,
+   "max_abs_diff_vs_upstream": 0.0546875
+  }
+ ],
+ "device_grid": [
+  11,
+  10
+ ]
+}

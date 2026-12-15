@@ -1,0 +1,3 @@
+tile_then_row {"equal": true, "max_diff": 0.0, "us": 330.3}
+chain_then_row {"equal": false, "max_diff": 0.25, "us": 155.3}
+err_vs_fp32 chain 0.22969818115234375 sep 0.1948394775390625 ndiff 230508

@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tt-medgemma2"
+version = "0.1.0"
+description = "MedGemma 2 (Gemma-4 26B-A4B MoE) on a Tenstorrent Blackhole p150, with a streaming fp32 CPU reference"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+# torchvision: the Gemma-4 image processor imports it; install the build that matches the installed torch.
+dependencies = ["torch>=2.4", "torchvision", "transformers==5.12.1", "numpy>=1.24.4,<2", "pillow", "safetensors",
+                "huggingface_hub"]
+
+[project.optional-dependencies]
+server = ["fastapi", "uvicorn", "pydantic>=2"]
+test = ["pytest", "httpx"]
+
+[tool.setuptools.packages.find]
+where = ["code"]
+include = ["tt_medgemma2*"]
+
+[tool.setuptools.package-data]
+tt_medgemma2 = ["configs/*.json", "samples/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["code/tt_medgemma2/tests"]
+markers = ["device: needs ttnn and a Tenstorrent device"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["packaging/evidence"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+# Single-letter names and assigned lambdas are kept in the numeric code; they read like the reference math.
+ignore = ["E731", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+# Device tests import ttnn-backed modules after pytest.importorskip; quickstarts parse arguments before heavy imports.
+"**/tests/*.py" = ["E402"]
+"examples/*.py" = ["E402"]
+"**/__init__.py" = ["F401"]

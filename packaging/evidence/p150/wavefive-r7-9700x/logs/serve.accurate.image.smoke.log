@@ -1,0 +1,1 @@
+PASS medgemma-2-p150 backend=tt profile=accurate sample=vqa_rad_test_0000 tokens=3 first_token_match=1.0 all_tokens_match=True text='No.'

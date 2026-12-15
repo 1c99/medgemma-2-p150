@@ -1,0 +1,19 @@
+{
+ "schema": "tt-medical-build-info/1",
+ "bundle": "medgemma-2-p150",
+ "recorded_at": "2026-12-15T00:52:23Z",
+ "image": null,
+ "image_status": "not built: tt-model package --container needs amd64 Docker; not run",
+ "code_sha256": "9bfcbeeb1271d905658c956afccb80f4bd7e599702645c57540fa05a6fcad7f9",
+ "tt_metal": {
+  "sha": "18b718f8cc9c9f15ecec754e28489d1dc915dd81",
+  "describe": "v0.81.0-rc1",
+  "dirty": false,
+  "remote": "https://github.com/tenstorrent/tt-metal.git",
+  "mode": "git"
+ },
+ "tools": {
+  "tt_model": "0.1.0",
+  "tt_model_manager": "713eeb2f33354881beca0fffc2b1ffe15bb5867d"
+ }
+}
