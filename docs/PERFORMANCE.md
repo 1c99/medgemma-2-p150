@@ -28,4 +28,5 @@ including reading the 262k logits back; no other job ran on the host or the card
 Both profiles run the same bf16 vision tower (five calls each, 1243 to 1293 ms). Decode is 0.7 ms per token faster
 with the experts in bfloat4_b than in bfloat8_b (23.1 against 23.8 ms over 63 traced steps): the expert matmuls
 read half the bytes but take 4.3 of the 22.2 ms of device kernel time
-(`perf/decode_profile_round3_2026-12-12.md`), so `fast` mainly saves device DRAM.
+(`perf/decode_device_ops.bfp4-experts.round3.json`: `step.kernel_ms` and its two `SparseMatmul` rows), so `fast`
+mainly saves device DRAM.
