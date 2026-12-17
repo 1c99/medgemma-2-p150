@@ -6,6 +6,22 @@ All notable changes to medgemma-2-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-17
+
+### Removed
+
+- Not listed in the 0.1.1 entry: 0.1.1 stopped shipping the development evidence of 0.1.0 under `packaging/evidence/`
+  (device test logs, per-stage and end-to-end PCC records, gate checks, served smoke tests, earlier runs). The release
+  ships the speed files its docs read.
+
+### Fixed
+
+- `docs/PERFORMANCE.md` cited `perf/decode_profile_round3_2026-12-12.md`, which is not in this release; it now cites
+  the shipped `perf/decode_device_ops.bfp4-experts.round3.json`, the record of the 4.3 and 22.2 ms it quotes.
+- NOTICE names the vendored tt-med-common (`code/tt_medgemma2/_vendor/tt_med_common`).
+- README and model card: they said `docs/PERFORMANCE.md` gives every speed row with its N, p90 and evidence file,
+  which not every page does; they now say it gives every speed row and how it was measured.
+
 ## [0.1.1] - 2026-12-17
 
 ### Added
