@@ -6,6 +6,24 @@ All notable changes to medgemma-2-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-17
+
+### Added
+
+- `packaging/ci/suite.yaml`: the device suite, the device-test failures the card lists, and the card speed rows, for
+  `tt-med ci-device` and `tt-med bench`. `packaging/ci/bench_baseline.json`: those speed rows from the WAVEFIVE
+  evidence, the baseline for the 15% regression check.
+
+### Changed
+
+- Development tooling, not used by the package at run time: the accuracy check v2 reference and gate runner
+  (`code/scripts/cleanroom_v2.py`), with tt-med-common 0.2.0 vendored. Its results are not in this release.
+
+### Fixed
+
+- The host test of the CPU-kernel pin refusal skips on CPUs whose default kernels are already AVX2.
+- The Hugging Face package ships `tt_py_test_utils_common`, which the `models/common` shims import.
+
 ## [0.1.0] - 2026-12-15
 
 ### Added

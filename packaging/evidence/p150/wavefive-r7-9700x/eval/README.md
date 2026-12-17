@@ -1,1 +1,0 @@
-`cpu_fp32.*.gate.jsonl` are copies of the committed fp32 CPU eval answers of the same weights, the fixed inputs the agreement rows compare with; they were not re-run on this PC. `tt-*.gate.jsonl` were run on this host's p150a on 2026-12-11; `agreement.*.json` is `code/scripts/eval.py compare`.

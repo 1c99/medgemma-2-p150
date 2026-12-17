@@ -1,1 +1,0 @@
-{"source": "medgemma2", "sample": "text_long", "profile": "bfp4-experts", "control": "none", "prompt_len": 35, "golden_answer": "The human heart consists of four chambers:\n\n1.  **Right Atrium:** Receives deoxygenated blood from the body.\n2.  **", "build_seconds": 4.439939527997922, "warm_cache": true, "layers": 30, "chained_prefill_seconds": 0.5051539030027925}

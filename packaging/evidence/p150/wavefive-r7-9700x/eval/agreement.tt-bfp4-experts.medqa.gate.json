@@ -1,9 +1,0 @@
-{
- "reference": "cpu_fp32.medqa.gate.jsonl",
- "device": "tt-bfp4-experts.medqa.gate.jsonl",
- "task": "medqa",
- "n": 100,
- "answer_agreement": 0.93,
- "accuracy_reference": 0.86,
- "accuracy_device": 0.86
-}

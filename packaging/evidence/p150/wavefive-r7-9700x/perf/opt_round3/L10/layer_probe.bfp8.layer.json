@@ -1,1 +1,0 @@
-{"profile": "bfp8", "bit_identical": true, "max_abs_diff": 0.0, "upstream_step_ms": 24.94, "package_step_ms": 24.497, "shapes": "{'add': ((1, 1, 64, 2816), (1, 1, 64, 2816), 'TensorMemoryLayout.INTERLEAVED')}"}

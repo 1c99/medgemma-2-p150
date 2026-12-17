@@ -1,1 +1,0 @@
-{"source": "medgemma2", "sample": "text_question", "profile": "bfp4-experts", "control": "experts_next_layer", "prompt_len": 36, "golden_answer": "Pancreas", "build_seconds": 3.3637412460011547, "warm_cache": true, "layers": 30, "chained_prefill_seconds": 0.5019628520021797}

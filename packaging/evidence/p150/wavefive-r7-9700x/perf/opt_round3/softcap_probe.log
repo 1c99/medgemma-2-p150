@@ -1,5 +1,0 @@
-tile_then_row {"equal": true, "max_diff": 0.0, "us": 329.7}
-row_then_cap_rm {"equal": true, "max_diff": 0.0, "us": 476.7}
-row_then_tilize_1row {"equal": true, "max_diff": 0.0, "us": 525.2}
-2026-12-12 02:29:05.064 | critical |          Always | TT_THROW: Statically allocated dataflow buffers on core range [0-0 - 10-9] grow to 2242000 B which is beyond max L1 size of 1572864 B (assert.hpp:104)
-slice_tile_reshape {"error": "TT_THROW @ ~/tt-metal/tt_metal/impl/dataflow_buffer/dataflow_buffer.cpp:3087: tt::exception"}

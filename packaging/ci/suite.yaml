@@ -1,0 +1,36 @@
+# Device CI for tt-med ci-device and tt-med bench (tt-med docs/CI.md). Same commands as the 2026-12-12 p150a runs
+# (jobs/wavefive.jobs: e2e_accurate, e2e_fast and the run_decode_trace.py text_question rows of the card).
+schema: tt-med-ci/1
+port: medgemma-2-p150
+env:
+  PYTHONPATH: "{repo}/code"
+  HF_HUB_OFFLINE: "1"
+  TT_DISPATCH_CORE_TYPE: worker
+  MEDGEMMA2_DATA: "{data}"
+  MEDGEMMA2_SOURCE: medgemma2
+  MEDGEMMA2_WEIGHTS_DIR: "{data}/hf/medgemma2/7b3cfd24a9016d61812993108993b225c840f38e"
+  MEDGEMMA2_CACHE: "{data}/tt_cache/medgemma2"
+device_suite:
+  - step: e2e_accurate
+    pytest: ["-q", "-m", "device", "code/tt_medgemma2/tests/test_e2e_device.py"]
+    env: {MEDGEMMA2_PROFILE: accurate, MEDGEMMA2_E2E_OUT: "{out}/e2e.accurate.json"}
+    ram: true
+  - step: e2e_fast
+    pytest: ["-q", "-m", "device", "code/tt_medgemma2/tests/test_e2e_device.py"]
+    env: {MEDGEMMA2_PROFILE: fast, MEDGEMMA2_E2E_OUT: "{out}/e2e.fast.json"}
+    ram: true
+bench:
+  - run: fast
+    argv: ["python", "code/scripts/run_decode_trace.py", "--source", "medgemma2", "--profile", "bfp4-experts", "--sample",
+           "text_question", "--new-tokens", "64", "--out", "{out}"]
+    ram: true
+    metrics:
+      - {name: decode_traced_step_median, path: [traced_step_seconds_median], scale: 1000, unit: ms, better: lower,
+         n: 63, evidence: packaging/evidence/p150/wavefive-r7-9700x/fast/decode_trace.medgemma2.bfp4-experts.text_question.json}
+  - run: accurate
+    argv: ["python", "code/scripts/run_decode_trace.py", "--source", "medgemma2", "--profile", "bfp8", "--sample",
+           "text_question", "--new-tokens", "64", "--out", "{out}"]
+    ram: true
+    metrics:
+      - {name: decode_traced_step_median, path: [traced_step_seconds_median], scale: 1000, unit: ms, better: lower,
+         n: 63, evidence: packaging/evidence/p150/wavefive-r7-9700x/decode_trace.medgemma2.bfp8.text_question.json}

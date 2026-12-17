@@ -1,8 +1,8 @@
 # Python API: MedGemma 2 (Gemma-4 26B-A4B architecture) on Blackhole
 
-> **Release v0.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
-> this release; they ship with the accuracy results in v0.2. Commands below that compare with them (the smoke
-> test's reference check, the device accuracy tests) need those files.
+> **Release v0.1.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
+> this release. Commands below that compare with them (the smoke test's reference check, the device
+> accuracy tests) need those files.
 
 
 Use this API from Python code (a pipeline, a notebook, an evaluation script). You do not need the HTTP server: the
@@ -149,7 +149,7 @@ From the repository root, with `code/` on `PYTHONPATH` (or the package installed
   run the `cpu_fp32` backend on a tiny random Gemma-4 checkpoint built by `conftest.py`; the server tests run the app
   with a stub model; the session tests run the device lifecycle against a fake `ttnn`.
 - Device (one p150): `python -m pytest -q code/tt_medgemma2/tests -m device`, under the card lock on a shared host.
-- The frozen gates ship with the accuracy results in v0.2.
+- The frozen gates are not part of the public release; the accuracy results ship in a later release.
 
 ## Limits
 

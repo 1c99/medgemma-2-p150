@@ -34,6 +34,8 @@ source:
   # unpatched: models.demos.gemma4 (text decoder) and models.tt_transformers (paged attention config), plus
   # models/common, which gemma4 imports.
   code:
+    # models/common/utility_functions.py (and the other models/common shims) re-export this top-level tt-metal package.
+    - tt_py_test_utils_common
     - models/common
     - models/tt_transformers
     - models/demos/gemma4
@@ -95,7 +97,7 @@ verify:
   - "import numpy; assert int(numpy.__version__.split('.')[0]) < 2, numpy.__version__"
   - "import numpy, huggingface_hub, safetensors, transformers, torchvision, jinja2, PIL, fastapi, uvicorn"
   - "from transformers import AutoProcessor, Gemma4ForConditionalGeneration, Gemma4Processor"
-  - "from tt_medgemma2 import SOURCES; from tt_medgemma2.api import MedGemma2; assert tuple(SOURCES[MedGemma2.DEFAULT_SOURCE]) == ('google/medgemma-2-26B-A4B-it', '7b3cfd24a9016d61812993108993b225c840f38e')"
+  - "from tt_medgemma2 import SOURCES; from tt_medgemma2.api import MedGemma2; s = SOURCES[MedGemma2.DEFAULT_SOURCE]; assert (s.repo, s.revision) == ('google/medgemma-2-26B-A4B-it', '7b3cfd24a9016d61812993108993b225c840f38e')"
   - "from tt_medgemma2.api import PROFILES, MedGemma2; from tt_medgemma2.tt.model import PROFILES as ROWS; assert set(PROFILES) == {'fast', 'accurate'} and set(PROFILES.values()) <= set(ROWS) and MedGemma2.DEFAULT_PROFILE == 'accurate'"
   - "from tt_medgemma2.server.app import config_from_env as c; d = c({}); assert d['max_body_bytes'] == 32 << 20 and d['max_image_pixels'] == 40000000 and d['model_id'] == 'google/medgemma-2-26B-A4B-it'"
   - "import os; os.environ.pop('TT_DISPATCH_CORE_TYPE', None); from tt_medgemma2.tt.session import resolve_dispatch; assert resolve_dispatch() == 'worker'"
@@ -126,6 +128,9 @@ card:
     offline evaluation against the fp32 CPU reference of the same weights, and engineering work on the port. The
     Gemma-4 26B-A4B weights serve as a general-purpose stand-in with the same architecture, for work without access to
     the gated MedGemma 2 weights.
+  prerequisites: |
+    - A Hugging Face login (`hf auth login`) on an account that accepted the google/medgemma-2-26B-A4B-it terms
+    - About 52 GB of free disk for the weights, fetched at serve time
   quickstart: |
     Send the VQA-RAD sample image shipped in this repo with its question to `/predict` on the serving port (20000 by default).
     The served weights are gated: the server needs a Hugging Face login that has accepted the MedGemma 2 terms.
@@ -223,7 +228,7 @@ card:
     - [1c99/h-optimus-0-p150](https://huggingface.co/1c99/h-optimus-0-p150): H-optimus-0 histology tile embeddings on the p150.
   license:
     id: other
-    name: health-ai-developer-foundations
+    name: Health AI Developer Foundations
     link: https://developers.google.com/health-ai-developer-foundations/terms
   pipeline_tag: "image-text-to-text"
   base_model:

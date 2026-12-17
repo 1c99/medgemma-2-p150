@@ -18,7 +18,6 @@ NOT_SHIPPED = (
     "*/packaging/upstream/*/evidence/*", "*/docs/implementation-parity.md", "*/packaging/card_tables.md",
     "*.card.tmpl.yaml", "*/media/demo_transcript.md",
 )
-WAVEFIVE = "*/packaging/evidence/p150/wavefive-r7-9700x/*"
 # Tests that need a file or registry field this release leaves out but do not stop on a missing file (they check that
 # committed records exist, or run a subprocess that does). Filled in per repo by ports/tools/v01_public.py.
 REQUIRES_EXCLUDED: tuple[str, ...] = ()
@@ -26,13 +25,13 @@ REQUIRES_EXCLUDED: tuple[str, ...] = ()
 
 def pytest_collection_modifyitems(config, items):
     for item in items:
-        if item.nodeid in REQUIRES_EXCLUDED:
+        if item.nodeid in REQUIRES_EXCLUDED or f"code/{item.nodeid}" in REQUIRES_EXCLUDED:   # rootdir code/
             item.add_marker(pytest.mark.skip(reason=REASON))
 
 
 def _not_shipped(name: str) -> str | None:
     path = Path(name).absolute().as_posix()
-    if any(fnmatch.fnmatch(path, p) for p in NOT_SHIPPED) and not fnmatch.fnmatch(path, WAVEFIVE):
+    if any(fnmatch.fnmatch(path, p) for p in NOT_SHIPPED):
         return path
     return None
 

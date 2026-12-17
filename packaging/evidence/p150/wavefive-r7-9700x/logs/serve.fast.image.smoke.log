@@ -1,1 +1,0 @@
-PASS medgemma-2-p150 backend=tt profile=fast sample=vqa_rad_test_0000 tokens=4 first_token_match=1.0 all_tokens_match=False text='No evidence.'
