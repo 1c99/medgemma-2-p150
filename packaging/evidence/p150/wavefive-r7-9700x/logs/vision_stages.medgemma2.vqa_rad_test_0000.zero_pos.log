@@ -1,1 +1,0 @@
-{"source": "medgemma2", "sample": "vqa_rad_test_0000", "weights": "bf16", "residual": "fp32", "control": "zero_pos", "patches": 10080, "padding_patches": 423, "build_seconds": 2.0886691539999447, "tower_seconds_warm": 1.0445147620048374, "min_chained_pcc": 0.526902329886179}

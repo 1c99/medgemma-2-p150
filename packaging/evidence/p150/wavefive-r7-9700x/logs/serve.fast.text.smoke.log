@@ -1,1 +1,0 @@
-PASS medgemma-2-p150 backend=tt profile=fast sample=text_question tokens=3 first_token_match=1.0 all_tokens_match=True text='Pancreas'
