@@ -1,8 +1,8 @@
 # Serving MedGemma 2 (Gemma-4 26B-A4B architecture) on Blackhole with tt-model-manager
 
-> **Release v0.1.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
-> this release. Commands below that compare with them (the smoke test's reference check, the device
-> accuracy tests) need those files.
+> **Release v0.2.** The v1 frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
+> this release; accuracy check v2 results are in `docs/ACCURACY.md`. Commands below that compare
+> with those files (the smoke test's reference check, the device accuracy tests) need them.
 
 
 This repo is the source of the tt-model container package `1c99/medgemma-2-p150` (`kind: tt-dit-server`, schema

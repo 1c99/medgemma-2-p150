@@ -25,7 +25,8 @@ some of them exist here:
   chose for the 26B experts (tt-metal #49068). `accurate` turns fp32 accumulation on. This was the largest single
   source of the 2026-12-17 drift: each layer's expert output alone was 6-10x bf16 CPU's error, and about 1x with it.
 
-Measured on the p150, and kept off: `head_norm` (the decode per-head Q/K/V norms with fp32 accumulation; upstream left it off because it
+Measured on the p150 (packaging/evidence/p150/wavefive-r7-9700x/accurate-fix-2026-12-18/rootcause/README.md), and
+kept off: `head_norm` (the decode per-head Q/K/V norms with fp32 accumulation; upstream left it off because it
 lowered paged-decode attention PCC, and on the p150 it made the decode steps slightly worse, as upstream said) and
 `expert_decode` (the routed expert decode at HiFi4 instead of HiFi2 with fp32 accumulation: no measurable change).
 Both stay as diagnostic fields.

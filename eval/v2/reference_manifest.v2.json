@@ -1,0 +1,223 @@
+{
+ "schema": "tt-med/reference-manifest/v2",
+ "port": "medgemma-2-p150",
+ "port_commit": "9fff05204a1f6f53ca9976050e266adafc70dd6a",
+ "host": {
+  "label": "wavefive-r7-9700x",
+  "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+  "os": "Linux 7.0.0-44-generic",
+  "python": "3.12.12",
+  "torch": "2.11.0+cpu",
+  "numpy": "1.26.4",
+  "aten_cpu_capability": "AVX2",
+  "torch_threads": 8,
+  "interop_threads": 16,
+  "mkl": true,
+  "mkldnn": true,
+  "env": {
+   "ATEN_CPU_CAPABILITY": "avx2",
+   "MKL_CBWR": "AVX2,STRICT",
+   "ONEDNN_MAX_CPU_ISA": "AVX2",
+   "OMP_NUM_THREADS": "8",
+   "MKL_NUM_THREADS": "8"
+  },
+  "deviations": []
+ },
+ "entries": [
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "gate",
+   "status": "ok",
+   "path": "eval/cache/v2/gate.fp32.safetensors",
+   "sha256": "9d56db21a5418c03d181c20ccf95296e7af64386243678a920f78e6da4b308e8",
+   "bytes": 6291800,
+   "tensor_sha256": "ba746f4a95c1d6f1f0a85184eab235166c7737f2d3f35e2c7af1c7635e3ac773",
+   "computed_at_commit": "9fff05204a1f6f53ca9976050e266adafc70dd6a"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "heldout",
+   "status": "ok",
+   "path": "eval/cache/v2/heldout.fp32.safetensors",
+   "sha256": "a06287173b79bf4fdfd8de842563f2365f2d02a05d4e0334f623918ea667f9a8",
+   "bytes": 67109448,
+   "tensor_sha256": "2e271739cc45515b55e90b7ca85ae25a962bc4616e73eb66827b02f2381c620e",
+   "computed_at_commit": "9fff05204a1f6f53ca9976050e266adafc70dd6a"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "gate-gemma4",
+   "status": "ok",
+   "path": "eval/cache/v2/gate-gemma4.fp32.safetensors",
+   "sha256": "4da7a0a2b194cdc60281e6d5858cf81c3e14fa64902cc0987ac790732b0b128b",
+   "bytes": 7340380,
+   "tensor_sha256": "bdff411b92b37cbf7b9fab96f5a5297a9342f1d625d531ac5d20c9c4e65312e0",
+   "computed_at_commit": "9fff05204a1f6f53ca9976050e266adafc70dd6a"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "heldout-gemma4",
+   "status": "ok",
+   "path": "eval/cache/v2/heldout-gemma4.fp32.safetensors",
+   "sha256": "28f7565e9fa7e7f07d915c41c3ab09c11b4eef1b259abd14536c2b5fac1d64d2",
+   "bytes": 67109448,
+   "tensor_sha256": "12863cab5db0487d5ef07616e40baaca664a2a25fa295ed464ca93068b93275d",
+   "computed_at_commit": "9fff05204a1f6f53ca9976050e266adafc70dd6a"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "gate",
+   "status": "ok",
+   "path": "eval/cache/v2/gate.bf16.safetensors",
+   "sha256": "e69b729557912874b77e077d26df35689352abb29d49eadae45db56f9e407863",
+   "bytes": 6291800,
+   "tensor_sha256": "ce713f0cc71310f3d21fc1b7f1a46e34f81840af52efa41531f009fcaa5470b3",
+   "computed_at_commit": "9fff05204a1f6f53ca9976050e266adafc70dd6a"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "heldout",
+   "status": "ok",
+   "path": "eval/cache/v2/heldout.bf16.safetensors",
+   "sha256": "b911baef15586a9b79ac7697999ea74d9b00c9d2a45a20386c24b4261545811b",
+   "bytes": 67109448,
+   "tensor_sha256": "703ffc9ee2fcbd6646e9d8803221c32fa126cc338e1311857128aeb154c12e66",
+   "computed_at_commit": "9fff05204a1f6f53ca9976050e266adafc70dd6a"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "gate-gemma4",
+   "status": "ok",
+   "path": "eval/cache/v2/gate-gemma4.bf16.safetensors",
+   "sha256": "aa41c512c758fa8a196c75c0221d7c619fe07b232aaf6574a23444efe5ef4579",
+   "bytes": 7340380,
+   "tensor_sha256": "f8bc533c88ffaabbed563555fe88c25824c5714b0875d5fbc22636f7d0de41d9",
+   "computed_at_commit": "9fff05204a1f6f53ca9976050e266adafc70dd6a"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "heldout-gemma4",
+   "status": "ok",
+   "path": "eval/cache/v2/heldout-gemma4.bf16.safetensors",
+   "sha256": "a0253d2e89466d2eea31810da8ac29132f54adc1264e3beb4593dd0f1984d0fe",
+   "bytes": 67109448,
+   "tensor_sha256": "8014831b5e31224f0a92dd7044d482c99c1a21dce82b24e95fc921c2db144b8a",
+   "computed_at_commit": "9fff05204a1f6f53ca9976050e266adafc70dd6a"
+  }
+ ],
+ "inputs": {
+  "gate": {
+   "weights": "google/medgemma-2-26B-A4B-it@7b3cfd24a9016d61812993108993b225c840f38e",
+   "streamed": "one decoder layer resident at a time",
+   "bf16_kernels": "ref_bf16: torch.matmul, the @ operator and grouped_mm are given a row-major bfloat16 right operand column-major (bf16_col_major_rhs), the fast AVX2 kernel; values and dtypes are unchanged",
+   "samples": [
+    {
+     "name": "text_question",
+     "request": {
+      "prompt": "Which organ produces insulin? Answer with one word.",
+      "system": "You are a helpful medical assistant.",
+      "max_new_tokens": 16
+     },
+     "input_ids_sha256": "3b3ff00d007cfdef354449921440b9c8da0c80cfff93627789f6e36f3794bbb0"
+    },
+    {
+     "name": "vqa_rad_test_0000",
+     "request": {
+      "prompt": "is there evidence of an aortic aneurysm?\nAnswer with a single word or short phrase.",
+      "system": "You are an expert radiologist.",
+      "image_file": "vqa_rad_test_0000.png",
+      "max_new_tokens": 16
+     },
+     "input_ids_sha256": "628025b67357ea9ca455f47899a99d97f998f6edf66a9037850e906884733df7"
+    }
+   ]
+  },
+  "heldout": {
+   "weights": "google/medgemma-2-26B-A4B-it@7b3cfd24a9016d61812993108993b225c840f38e",
+   "streamed": "one decoder layer resident at a time",
+   "bf16_kernels": "ref_bf16: torch.matmul, the @ operator and grouped_mm are given a row-major bfloat16 right operand column-major (bf16_col_major_rhs), the fast AVX2 kernel; values and dtypes are unchanged",
+   "samples": [
+    {
+     "name": "text_long",
+     "request": {
+      "prompt": "List the four chambers of the human heart.",
+      "system": "You are a helpful medical assistant.",
+      "max_new_tokens": 32
+     },
+     "input_ids_sha256": "ca50ee1d39f334563fd1a577e43774e1d2aaa5029386fa78635fbc2ec8367dd3"
+    },
+    {
+     "name": "cxr_describe",
+     "request": {
+      "prompt": "Describe this X-ray",
+      "system": "You are an expert radiologist.",
+      "image_file": "chest_xray_pa_3-8-2010.png",
+      "max_new_tokens": 32
+     },
+     "input_ids_sha256": "7f9cd75e516255af9dea6a2e5a9077c1a2bf3d386c1cc89154229e79f766e451"
+    }
+   ]
+  },
+  "gate-gemma4": {
+   "weights": "google/gemma-4-26B-A4B-it@4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+   "streamed": "one decoder layer resident at a time",
+   "bf16_kernels": "ref_bf16: torch.matmul, the @ operator and grouped_mm are given a row-major bfloat16 right operand column-major (bf16_col_major_rhs), the fast AVX2 kernel; values and dtypes are unchanged",
+   "samples": [
+    {
+     "name": "text_question",
+     "request": {
+      "prompt": "Which organ produces insulin? Answer with one word.",
+      "system": "You are a helpful medical assistant.",
+      "max_new_tokens": 16
+     },
+     "input_ids_sha256": "3b3ff00d007cfdef354449921440b9c8da0c80cfff93627789f6e36f3794bbb0"
+    },
+    {
+     "name": "vqa_rad_test_0000",
+     "request": {
+      "prompt": "is there evidence of an aortic aneurysm?\nAnswer with a single word or short phrase.",
+      "system": "You are an expert radiologist.",
+      "image_file": "vqa_rad_test_0000.png",
+      "max_new_tokens": 16
+     },
+     "input_ids_sha256": "62350debe0fa98bf8ab5271098e69f84ca3418e9225bf9ae75d5a6c883becc4f"
+    }
+   ]
+  },
+  "heldout-gemma4": {
+   "weights": "google/gemma-4-26B-A4B-it@4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+   "streamed": "one decoder layer resident at a time",
+   "bf16_kernels": "ref_bf16: torch.matmul, the @ operator and grouped_mm are given a row-major bfloat16 right operand column-major (bf16_col_major_rhs), the fast AVX2 kernel; values and dtypes are unchanged",
+   "samples": [
+    {
+     "name": "text_long",
+     "request": {
+      "prompt": "List the four chambers of the human heart.",
+      "system": "You are a helpful medical assistant.",
+      "max_new_tokens": 32
+     },
+     "input_ids_sha256": "ca50ee1d39f334563fd1a577e43774e1d2aaa5029386fa78635fbc2ec8367dd3"
+    },
+    {
+     "name": "cxr_describe",
+     "request": {
+      "prompt": "Describe this X-ray",
+      "system": "You are an expert radiologist.",
+      "image_file": "chest_xray_pa_3-8-2010.png",
+      "max_new_tokens": 32
+     },
+     "input_ids_sha256": "ca8e2c50cb7cae3d080145b17404d936ce8be4e68a75d87d7219398a00596696"
+    }
+   ]
+  }
+ },
+ "created": "2026-12-17T16:45:07+09:00"
+}
