@@ -9,7 +9,8 @@ matmul reads it: the attention input, the shared-MLP input, the expert input and
 the sharded residual and norms it on the same cores (`router.decode_route`). Each of the seven norms is the same
 sharded `ttnn.rms_norm` call on the same data, and each add the same bf16 add.
 
-Prefill, and any layer or norm the sharded decode path does not cover, runs the upstream call.
+Prefill, and any layer or norm the sharded decode path does not cover, runs the upstream call. Under the `accurate`
+profile each norm here runs at HiFi4 with fp32 accumulation (`accurate.py`); `fast` keeps the op default.
 """
 
 from __future__ import annotations
@@ -60,8 +61,11 @@ def decode_call(layer, hidden_states, memcfg, attn_kwargs: dict):
     import torch
     import ttnn
 
+    from . import accurate
+
     def norm(n, x):
-        return ttnn.rms_norm(x, weight=n.tt_weight, epsilon=n.eps, program_config=n._sharded_cfg[1])
+        return ttnn.rms_norm(x, weight=n.tt_weight, epsilon=n.eps, program_config=n._sharded_cfg[1],
+                             **accurate.norm_kwargs(x))
 
     def interleaved(x):
         return ttnn.sharded_to_interleaved(x, ttnn.DRAM_MEMORY_CONFIG)

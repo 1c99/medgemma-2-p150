@@ -10,7 +10,9 @@ Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`). The text below is the speed se
 The default profile is `accurate`.
 
 - `fast`: the 128 experts of every layer (22.8B of the 25.8B parameters) in bfloat4_b; attention and dense MLP weights in bfloat8_b; router, LM head and embedding in bf16.
-- `accurate`: every matmul weight (experts, attention, dense MLP) in bfloat8_b; router, LM head and embedding in bf16.
+- `accurate`: every matmul weight (experts, attention, dense MLP) in bfloat8_b; router, LM head and embedding in bf16; the MoE prefill, the dense attention and shared-MLP matmuls, the one-token RMSNorms, the LM head and decode attention at HiFi4 with fp32 accumulation (`code/tt_medgemma2/tt/accurate.py`; upstream leaves those ops at their HiFi2 or 16-bit
+  accumulation defaults, which `fast` keeps). The speed rows below were measured before this change;
+  its measured cost is in the last section of this page.
 
 ## Speed on the p150a
 
@@ -30,3 +32,19 @@ with the experts in bfloat4_b than in bfloat8_b (23.1 against 23.8 ms over 63 tr
 read half the bytes but take 4.3 of the 22.2 ms of device kernel time
 (`perf/decode_device_ops.bfp4-experts.round3.json`: `step.kernel_ms` and its two `SparseMatmul` rows), so `fast`
 mainly saves device DRAM.
+
+## `accurate` row of 2026-12-18: measured cost
+
+The tables above were measured with the earlier `accurate` row. The row of `c6bccda` (MoE prefill with fp32
+accumulation, dense matmuls at HiFi4 + fp32) was measured against the earlier row in the same session, same N as the
+card (`packaging/evidence/p150/wavefive-r7-9700x/accurate-fix-2026-12-18/`, earlier row under `old/`):
+
+| row | earlier row | 2026-12-18 row |
+|---|---|---|
+| Decode, one token, traced, median of 63 steps (ms) | 24.01, 23.96 | 24.23, 24.12 |
+| Prefill, 36-token text prompt (ms) | 458 | 459 |
+| Prefill, 1119-token VQA-RAD prompt with its image, p50 of 5 (ms) | 2342 | 2710 |
+| Time to first token, Python `model(...)`, VQA-RAD sample, p50 of 5 (ms) | 3646 | 4022 |
+
+The long-prompt prefill cost (+16%) is the MoE prefill with fp32 accumulation. `fast` is unchanged.
+

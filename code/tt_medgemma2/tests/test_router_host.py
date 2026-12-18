@@ -132,3 +132,14 @@ def test_a_router_norm_without_the_residuals_shard_layout_norms_an_interleaved_c
     route(1, linear_calls, sharded=True, norm_memcfg=norm_memcfg)
     assert ("plain_norm",) in linear_calls and not any(c[0] == "sharded_norm" for c in linear_calls
                                                          if isinstance(c, tuple))
+
+
+def test_accurate_sharded_router_norm_passes_the_rows_compute_config(linear_calls, monkeypatch):
+    from tt_medgemma2.tt import accurate
+
+    ttnn = sys.modules["ttnn"]
+    monkeypatch.setattr(ttnn, "rms_norm", lambda t, epsilon, program_config, **kw: linear_calls.append(
+        ("sharded_norm", program_config, kw)) or T(*t.shape, sharded=True))
+    monkeypatch.setattr(accurate, "norm_kwargs", lambda x: {"compute_kernel_config": "hifi4_fp32"})
+    route(1, linear_calls, sharded=True)
+    assert ("sharded_norm", "pc2816", {"compute_kernel_config": "hifi4_fp32"}) in linear_calls

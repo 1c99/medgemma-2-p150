@@ -6,6 +6,38 @@ All notable changes to medgemma-2-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-18
+
+### Added
+
+- Development tooling, not used by the package at run time: `code/scripts/rootcause_cpu.py`, `rootcause_device.py` and
+  `rootcause_table.py`, the per-layer and per-op comparison with fp32 and bf16 CPU that located the `accurate` change
+  below, and its host tests (`code/tt_medgemma2/tests/test_accurate_host.py`).
+- The speed records `docs/PERFORMANCE.md` cites for the cost of that change, in
+  `packaging/evidence/p150/wavefive-r7-9700x/accurate-fix-2026-12-18/` (the earlier settings under `old/`).
+
+### Changed
+
+- `accurate` profile: higher-precision math where it lost precision against fp32. The MoE prefill matmuls now
+  accumulate in fp32 (they ran HiFi4 already); the dense QKV, output-projection and shared-MLP matmuls, the one-token
+  RMSNorms (the seven of each decoder layer, the router norm, the final norm), the LM head and decode attention run at
+  HiFi4 with fp32 accumulation (`code/tt_medgemma2/tt/accurate.py`, installed by `tt/model.py` `build`, so the Python
+  API, the server and every script use it). The decode per-head norms stay as upstream has them. `fast` is unchanged.
+  `MEDGEMMA2_ACCURATE_OFF` turns single settings off, for device diagnostics.
+- Speed cost of that change on the WAVEFIVE p150a, measured against the earlier settings in the same session
+  (`docs/PERFORMANCE.md`): traced decode about 0.2 ms more per token (24.0 to 24.2 ms), the prefill of the 1119-token
+  VQA-RAD image prompt 2342 to 2710 ms (+16%). The speed tables of the README and the model card are those of the
+  earlier settings.
+- Container package: torch is pinned to 2.11.0 (CPU wheel), the version tt-metal 18b718f8 pins, and the image verify
+  step checks it.
+- Accuracy validation is still in progress; this release has no accuracy results.
+
+### Fixed
+
+- Model card `related`: it links every other 1c99 package published on the Hugging Face Hub on 2026-12-18
+  (`gr00t-h-p150`, `cosmos-h-dreams-p150`, `nnunet-resenc-p150`, `rad-dino-p150`, `midnight-p150` and
+  `totalsegmentator-p150`) and no unpublished one (the earlier list had 404 links).
+
 ## [0.1.2] - 2026-12-17
 
 ### Removed

@@ -53,10 +53,13 @@ source:
 runtime:
   app: "tt_medgemma2.server.app:app"
   mesh_shape_env: TT_MESH_SHAPE
-  # On top of the kind defaults (fastapi, uvicorn, pydantic, pillow) and the auto-pinned torch. numpy stays < 2
+  # On top of the kind defaults (fastapi, uvicorn, pydantic, pillow) and the pinned torch. numpy stays < 2
   # (ttnn); transformers is the version tt-metal 18b718f8 pins; torchvision is imported by the Gemma-4 image
   # processor and must be the build that matches the image's torch.
+  # torch==2.11.0 (CPU wheel) is the WAVEFIVE reference environment and tt-metal 18b718f8's own pin. tt-model reads
+  # that pin only from a local tt-metal tree; source.tt_metal here is a git ref, so it is pinned explicitly.
   packages:
+    - "torch==2.11.0"
     - "numpy>=1.24.4,<2"
     - huggingface_hub
     - safetensors
@@ -85,7 +88,7 @@ serve_profiles:
     env:
       MEDGEMMA2_PROFILE: fast
   - name: accurate
-    description: "every matmul weight (experts, attention, dense MLP) in bfloat8_b; router, LM head and embedding in bf16"
+    description: "every matmul weight (experts, attention, dense MLP) in bfloat8_b; router, LM head and embedding in bf16; the MoE prefill, the dense attention and shared-MLP matmuls, the one-token RMSNorms, the LM head and decode attention at HiFi4 with fp32 accumulation"
     env:
       MEDGEMMA2_PROFILE: accurate
 default_profile: accurate
@@ -104,6 +107,7 @@ verify:
   - "from pathlib import Path; s = Path('/opt/tt-metal/tt_medgemma2/samples'); assert all((s / f).is_file() for f in ('vqa_rad_test_0000.png', 'vqa_rad_test_0000.request.json', 'text_question.request.json', 'chest_xray_pa_3-8-2010.png', 'cxr_describe.request.json', 'text_long.request.json'))"
   - "from models.demos.gemma4.tt.model import Gemma4Model; from models.demos.gemma4.tt.precision import Gemma4Precision"
   - "import ttnn; assert hasattr(ttnn, 'open_mesh_device') and hasattr(ttnn, 'DispatchCoreConfig') and hasattr(ttnn, 'bfloat4_b')"
+  - "import torch; assert torch.__version__ == '2.11.0+cpu', torch.__version__"
 
 card:
   # The published README.md is generated from this block (render_model_card). packaging/CARD_SOURCES.md gives the
@@ -220,12 +224,12 @@ card:
     - Samples: `code/tt_medgemma2/samples/vqa_rad_test_0000.png` is VQA-RAD test row 0 (`flaviagiammarino/vqa-rad`, CC0-1.0) and `vqa_rad_test_0000.request.json` carries that row's question (CC0-1.0); `chest_xray_pa_3-8-2010.png` is from Wikimedia Commons (CC0); the other request files were written for this package (Apache-2.0). The eval reads VQA-RAD test rows (CC0-1.0) and MedQA test rows (`openlifescienceai/medqa`); neither is shipped.
     - Media: [`media/ATTRIBUTION.md`](media/ATTRIBUTION.md).
   related: |
-    - [1c99/medgemma-4b-p150](https://huggingface.co/1c99/medgemma-4b-p150): MedGemma 4B image and text question answering on the p150.
+    - [1c99/gr00t-h-p150](https://huggingface.co/1c99/gr00t-h-p150): GR00T-H-N1.7 surgical vision-language-action policy on the p150.
+    - [1c99/cosmos-h-dreams-p150](https://huggingface.co/1c99/cosmos-h-dreams-p150): Cosmos-H-Dreams surgical world model on the p150.
+    - [1c99/nnunet-resenc-p150](https://huggingface.co/1c99/nnunet-resenc-p150): nnU-Net ResEnc 3D CT and MR segmentation on the p150.
     - [1c99/rad-dino-p150](https://huggingface.co/1c99/rad-dino-p150): RAD-DINO chest X-ray image encoder on the p150.
-    - [1c99/medsam-p150](https://huggingface.co/1c99/medsam-p150): MedSAM box-prompted medical image segmentation on the p150.
+    - [1c99/midnight-p150](https://huggingface.co/1c99/midnight-p150): Midnight histology tile embeddings on the p150.
     - [1c99/totalsegmentator-p150](https://huggingface.co/1c99/totalsegmentator-p150): TotalSegmentator CT and MR segmentation on the p150.
-    - [1c99/flexray-p150](https://huggingface.co/1c99/flexray-p150): FleXray anatomy segmentation in 2D X-ray radiographs on the p150.
-    - [1c99/h-optimus-0-p150](https://huggingface.co/1c99/h-optimus-0-p150): H-optimus-0 histology tile embeddings on the p150.
   license:
     id: other
     name: Health AI Developer Foundations

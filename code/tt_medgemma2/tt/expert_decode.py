@@ -82,7 +82,10 @@ def program_config(role: str, m: int, k: int, n: int):
 def compute_config(device):
     import ttnn
 
-    return ttnn.init_device_compute_kernel_config(device.arch(), math_fidelity=ttnn.MathFidelity.HiFi2,
+    from . import accurate
+
+    fidelity = ttnn.MathFidelity.HiFi4 if accurate.active().expert_decode else ttnn.MathFidelity.HiFi2
+    return ttnn.init_device_compute_kernel_config(device.arch(), math_fidelity=fidelity,
                                                   math_approx_mode=False, fp32_dest_acc_en=True, packer_l1_acc=True)
 
 
