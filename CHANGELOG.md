@@ -6,6 +6,28 @@ All notable changes to medgemma-2-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-18
+
+### Added
+
+- Accuracy check v2 results from the WAVEFIVE p150a: every row with its numbers in
+  [docs/ACCURACY.md](docs/ACCURACY.md), the evidence in `packaging/evidence/p150/wavefive-r7-9700x/cleanroom-v2/` and
+  the reference manifest `eval/v2/reference_manifest.v2.json`.
+- The post-fix measurement of the changed `accurate` profile, a separate run of the same check that does not replace
+  the verdict: `packaging/evidence/p150/wavefive-r7-9700x/cleanroom-v2/results.2026-12-18-fix.json`
+  (`cleanroom-v2/NOTE.md`).
+- The root-cause record of the `accurate` profile's drift from fp32, with its per-layer and per-op records:
+  `packaging/evidence/p150/wavefive-r7-9700x/accurate-fix-2026-12-18/rootcause/`.
+
+### Changed
+
+- The README's Validation section is now an Accuracy section, and `docs/VALIDATION.md` points to `docs/ACCURACY.md`.
+- The README speed table, the model card and `docs/PERFORMANCE.md` give `accurate` as measured on 2026-12-18 with the
+  0.1.3 `accurate` change (`packaging/evidence/p150/wavefive-r7-9700x/accurate-fix-2026-12-18/`): traced decode 24.2
+  ms per token (41.3 tok/s), time to first token on the VQA-RAD image prompt 4015 ms. `fast` still reads the earlier
+  run. The time-to-first-token row of the before/after table in `docs/PERFORMANCE.md` now reads the same field as the
+  README row (`stages_ms.model_total`: 3640 and 4015 ms; it read `stages_ms.e2e`: 3646 and 4022 ms).
+
 ## [0.1.3] - 2026-12-18
 
 ### Added

@@ -6,7 +6,7 @@ from tt_medgemma2 import host_kernels
 
 host_kernels.set_env()
 
-__version__ = "0.1.3"
+__version__ = "0.2.0"
 PACKAGE_REPO = "1c99/medgemma-2-p150"
 WEIGHTS_REPO = "google/medgemma-2-26B-A4B-it"
 # Head of the gated repo when access arrived; every MedGemma 2 gate and golden is keyed to it.

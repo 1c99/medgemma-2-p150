@@ -20,13 +20,13 @@ Google's MedGemma 2 26B-A4B mixture-of-experts vision-language model (`google/me
 
 | measurement | fast | accurate | unit |
 | --- | --- | --- | --- |
-| Vision tower and its host inputs, one image, Python API stage (p50, N=5) | 1250 | 1246 | ms |
-| Time to first token, Python `model(...)`, VQA-RAD sample (p50, N=5) | 3608 | 3619 | ms |
-| Decode, traced, 36-token text prompt (median of 63 steps) | 43.3 | 42.0 | tok/s |
+| Vision tower and its host inputs, one image, Python API stage (p50, N=5) | 1250 | 1274 | ms |
+| Time to first token, Python `model(...)`, VQA-RAD sample (p50, N=5) | 3608 | 4015 | ms |
+| Decode, traced, 36-token text prompt (median of 63 steps) | 43.3 | 41.3 | tok/s |
 
-Source: [`decode_trace.medgemma2.bfp8.text_question.json`](packaging/evidence/p150/wavefive-r7-9700x/decode_trace.medgemma2.bfp8.text_question.json), [`fast/decode_trace.medgemma2.bfp4-experts.text_question.json`](packaging/evidence/p150/wavefive-r7-9700x/fast/decode_trace.medgemma2.bfp4-experts.text_question.json), [`serve/bench.accurate.image_first_token.json`](packaging/evidence/p150/wavefive-r7-9700x/serve/bench.accurate.image_first_token.json), [`serve/bench.fast.image_first_token.json`](packaging/evidence/p150/wavefive-r7-9700x/serve/bench.fast.image_first_token.json) in [`packaging/evidence/p150/wavefive-r7-9700x/`](https://github.com/1c99/medgemma-2-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x/).
+Source: [`accurate-fix-2026-12-18/bench.accurate.image_first_token.json`](packaging/evidence/p150/wavefive-r7-9700x/accurate-fix-2026-12-18/bench.accurate.image_first_token.json), [`accurate-fix-2026-12-18/decode_trace.medgemma2.bfp8.text_question.json`](packaging/evidence/p150/wavefive-r7-9700x/accurate-fix-2026-12-18/decode_trace.medgemma2.bfp8.text_question.json), [`fast/decode_trace.medgemma2.bfp4-experts.text_question.json`](packaging/evidence/p150/wavefive-r7-9700x/fast/decode_trace.medgemma2.bfp4-experts.text_question.json), [`serve/bench.fast.image_first_token.json`](packaging/evidence/p150/wavefive-r7-9700x/serve/bench.fast.image_first_token.json) in [`packaging/evidence/p150/wavefive-r7-9700x/`](https://github.com/1c99/medgemma-2-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x/).
 
-Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Status: **Runs on p150a**.
+Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Status: **Runs on p150a** (it runs; accuracy is in [Accuracy](#accuracy)).
 
 Every speed row and how it was measured: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
@@ -62,9 +62,99 @@ MEDGEMMA2_BACKEND=tt MEDGEMMA2_PROFILE=accurate TT_DISPATCH_CORE_TYPE=worker \
 
 More: [PYTHON.md](PYTHON.md) (Python API), [SERVING.md](SERVING.md) (HTTP server).
 
-## Validation
+## Accuracy
 
-**Accuracy validation in progress: the p150a outputs are being compared against fp32 reference outputs, using pass criteria fixed before measurement. Results will be published in v0.2.**
+This check asks one question: does the p150a give the same answer as the same model on a CPU? It does not measure how often the model is right on real cases (clinical or task accuracy).
+
+Accuracy check v2 compares each p150a output with the fp32 output of the same model on a CPU.
+The p150a computes in lower precision than an fp32 CPU, so its answer differs a little from the fp32 answer. To judge how much difference is normal, the same model also ran in bf16 on the CPU. How far that bf16 CPU answer lands from the fp32 answer (`e_ref`) is the **bf16 envelope**: how much the answer naturally moves at bf16 precision. A row passes when the p150a's distance from the fp32 answer (`d_device`) is at most 1.5 x `e_ref` plus a small floor; together that is the `bound`. The rule, the factor and the floors were fixed before anything was measured ([pre-registration](https://github.com/1c99/tt-med/blob/main/docs/GATES_V2_PREREG.md)). An [addendum](https://github.com/1c99/tt-med/blob/main/docs/GATES_V2_1_ADDENDUM.md) of 2026-12-16 added two rules. It changed no constant and re-scored no result, and it discloses two ports measured before it.
+
+| profile | rows | PASS | FAIL | NO-DATA | NOT-GATED | INCONCLUSIVE |
+| --- | --- | --- | --- | --- | --- | --- |
+| `accurate` | 32 | 17 | 15 | 0 | 0 | 0 |
+| `fast` | 32 | 12 | 20 | 0 | 0 | 0 |
+
+Port verdict: **FAIL** (one failed row makes the port FAIL). Scored on 2026-12-17 on the WAVEFIVE p150a, code at `11f49be`. This is the first complete run of the check, of the code before the change described below, and it stays the verdict. Accuracy check v2 measures agreement with the same model in fp32 on a CPU, not clinical accuracy. This release ships the changed code; its separate measurement is in the post-fix section below.
+
+Rows that did not pass:
+
+- `accurate`, gate, text_question_first_pcc: device vs fp32 0.99878, d_device 0.00122 > bound 0.0002872 (e_ref 0.0001848): **FAIL**, outside the bf16 envelope.
+- `accurate`, gate, text_question_step_pcc: device vs fp32 0.99878, d_device 0.00122 > bound 0.0003022 (e_ref 0.0001948): **FAIL**, outside the bf16 envelope.
+- `accurate`, gate, vqa_rad_test_0000_first_pcc: device vs fp32 0.997076, d_device 0.002924 > bound 0.001224 (e_ref 0.0008094): **FAIL**, outside the bf16 envelope.
+- `accurate`, gate, vqa_rad_test_0000_step_pcc: device vs fp32 0.997076, d_device 0.002924 > bound 0.0015 (e_ref 0.0009931): **FAIL**, outside the bf16 envelope.
+- `accurate`, heldout, text_long_first_pcc: device vs fp32 0.998775, d_device 0.001225 > bound 0.0001503 (e_ref 9.355e-05): **FAIL**, outside the bf16 envelope.
+- `accurate`, heldout, cxr_describe_first_pcc: device vs fp32 0.998114, d_device 0.001886 > bound 0.001676 (e_ref 0.001111): **FAIL**, outside the bf16 envelope.
+- `accurate`, heldout, cxr_describe_step_pcc: device vs fp32 0.995114, d_device 0.004886 > bound 0.002756 (e_ref 0.00183): **FAIL**, outside the bf16 envelope.
+- `accurate`, gate-gemma4, text_question_first_pcc: device vs fp32 0.998276, d_device 0.001724 > bound 0.0009831 (e_ref 0.0006487): **FAIL**, outside the bf16 envelope.
+- `accurate`, gate-gemma4, text_question_step_pcc: device vs fp32 0.991508, d_device 0.008492 > bound 0.0009831 (e_ref 0.0006487): **FAIL**, outside the bf16 envelope.
+- `accurate`, gate-gemma4, vqa_rad_test_0000_first_pcc: device vs fp32 0.995165, d_device 0.004835 > bound 0.002241 (e_ref 0.001487): **FAIL**, outside the bf16 envelope.
+- `accurate`, gate-gemma4, vqa_rad_test_0000_step_pcc: device vs fp32 0.995165, d_device 0.004835 > bound 0.002973 (e_ref 0.001976): **FAIL**, outside the bf16 envelope.
+- `accurate`, heldout-gemma4, text_long_first_pcc: device vs fp32 0.996743, d_device 0.003257 > bound 0.0004708 (e_ref 0.0003072): **FAIL**, outside the bf16 envelope.
+- `accurate`, heldout-gemma4, text_long_step_pcc: device vs fp32 0.990096, d_device 0.009904 > bound 0.007584 (e_ref 0.005049): **FAIL**, outside the bf16 envelope.
+- `accurate`, heldout-gemma4, cxr_describe_first_pcc: device vs fp32 0.997262, d_device 0.002738 > bound 0.001563 (e_ref 0.001035): **FAIL**, outside the bf16 envelope.
+- `accurate`, heldout-gemma4, cxr_describe_step_pcc: device vs fp32 0.99278, d_device 0.00722 > bound 0.004524 (e_ref 0.003009): **FAIL**, outside the bf16 envelope.
+- `fast`, gate, text_question_first_pcc: device vs fp32 0.996001, d_device 0.003999 > bound 0.0002872 (e_ref 0.0001848): **FAIL**, outside the bf16 envelope; `accurate` misses this row too.
+- `fast`, gate, text_question_step_pcc: device vs fp32 0.990822, d_device 0.009178 > bound 0.0003022 (e_ref 0.0001948): **FAIL**, outside the bf16 envelope; `accurate` misses this row too.
+- `fast`, gate, vqa_rad_test_0000_first_pcc: device vs fp32 0.992518, d_device 0.007482 > bound 0.001224 (e_ref 0.0008094): **FAIL**, outside the bf16 envelope; `accurate` misses this row too.
+- `fast`, gate, vqa_rad_test_0000_step_pcc: device vs fp32 0.989522, d_device 0.01048 > bound 0.0015 (e_ref 0.0009931): **FAIL**, outside the bf16 envelope; `accurate` misses this row too.
+- `fast`, gate, vqa_rad_test_0000_near_tie: device vs fp32 0.666667, d_device 0.3333 > bound 0.001 (e_ref 0): **FAIL**, outside the bf16 envelope (by design: bfloat4_b (bfp4) expert weights and bfloat8_b (bfp8) weights for the other matmuls); `accurate` passes this row.
+- `fast`, gate, vqa_rad_test_0000_prefix: device vs fp32 0.333333, d_device 0.6667 > bound 0.001 (e_ref 0): **FAIL**, outside the bf16 envelope (by design: bfloat4_b (bfp4) expert weights and bfloat8_b (bfp8) weights for the other matmuls); `accurate` passes this row.
+- `fast`, heldout, text_long_first_pcc: device vs fp32 0.991236, d_device 0.008764 > bound 0.0001503 (e_ref 9.355e-05): **FAIL**, outside the bf16 envelope; `accurate` misses this row too.
+- `fast`, heldout, text_long_step_pcc: device vs fp32 0.978686, d_device 0.02131 > bound 0.0125 (e_ref 0.008329): **FAIL**, outside the bf16 envelope (by design: bfloat4_b (bfp4) expert weights and bfloat8_b (bfp8) weights for the other matmuls); `accurate` passes this row.
+- `fast`, heldout, cxr_describe_first_pcc: device vs fp32 0.986301, d_device 0.0137 > bound 0.001676 (e_ref 0.001111): **FAIL**, outside the bf16 envelope; `accurate` misses this row too.
+- `fast`, heldout, cxr_describe_step_pcc: device vs fp32 0.977812, d_device 0.02219 > bound 0.002756 (e_ref 0.00183): **FAIL**, outside the bf16 envelope; `accurate` misses this row too.
+- `fast`, gate-gemma4, text_question_first_pcc: device vs fp32 0.994788, d_device 0.005212 > bound 0.0009831 (e_ref 0.0006487): **FAIL**, outside the bf16 envelope; `accurate` misses this row too.
+- `fast`, gate-gemma4, text_question_step_pcc: device vs fp32 0.977378, d_device 0.02262 > bound 0.0009831 (e_ref 0.0006487): **FAIL**, outside the bf16 envelope; `accurate` misses this row too.
+- `fast`, gate-gemma4, vqa_rad_test_0000_first_pcc: device vs fp32 0.982371, d_device 0.01763 > bound 0.002241 (e_ref 0.001487): **FAIL**, outside the bf16 envelope; `accurate` misses this row too.
+- `fast`, gate-gemma4, vqa_rad_test_0000_step_pcc: device vs fp32 0.982371, d_device 0.01763 > bound 0.002973 (e_ref 0.001976): **FAIL**, outside the bf16 envelope; `accurate` misses this row too.
+- `fast`, gate-gemma4, vqa_rad_test_0000_near_tie: device vs fp32 0.75, d_device 0.25 > bound 0.001 (e_ref 0): **FAIL**, outside the bf16 envelope (by design: bfloat4_b (bfp4) expert weights and bfloat8_b (bfp8) weights for the other matmuls); `accurate` passes this row.
+- `fast`, heldout-gemma4, text_long_first_pcc: device vs fp32 0.986431, d_device 0.01357 > bound 0.0004708 (e_ref 0.0003072): **FAIL**, outside the bf16 envelope; `accurate` misses this row too.
+- `fast`, heldout-gemma4, text_long_step_pcc: device vs fp32 0.953612, d_device 0.04639 > bound 0.007584 (e_ref 0.005049): **FAIL**, outside the bf16 envelope; `accurate` misses this row too.
+- `fast`, heldout-gemma4, cxr_describe_first_pcc: device vs fp32 0.986229, d_device 0.01377 > bound 0.001563 (e_ref 0.001035): **FAIL**, outside the bf16 envelope; `accurate` misses this row too.
+- `fast`, heldout-gemma4, cxr_describe_step_pcc: device vs fp32 0.943236, d_device 0.05676 > bound 0.004524 (e_ref 0.003009): **FAIL**, outside the bf16 envelope; `accurate` misses this row too.
+- `fast`, heldout-gemma4, cxr_describe_near_tie: device vs fp32 0.9375, d_device 0.0625 > bound 0.001 (e_ref 0): **FAIL**, outside the bf16 envelope (by design: bfloat4_b (bfp4) expert weights and bfloat8_b (bfp8) weights for the other matmuls); `accurate` passes this row.
+
+`fast` uses bfloat4_b (bfp4) expert weights and bfloat8_b (bfp8) weights for the other matmuls, which are less precise than bf16 by design, so its rows can fall outside the bf16 envelope. Its agreement with fp32 is the `device vs fp32` value.
+
+`accurate` also misses rows. It is not a bf16 profile: to fit the 26B-parameter model on one card, both profiles store every expert, attention and MLP weight in bfloat8_b (an 8-bit block format) or smaller. After this run a layer-by-layer comparison found where most of the extra difference from fp32 came from: math settings of the `accurate` profile, mainly matrix multiplies that added up their products in 16-bit instead of 32-bit precision. The release before this one changed them (sections below).
+
+The speed numbers above come from separate runs, not from this check. Commit hashes on this page (for example `11f49be`) are from the development history, which is not public, so they cannot be looked up in this repository. `results.json` records the commit of the run, and `build_info.json` records the sha256 of the `code/` folder this release ships.
+
+Every row with its numbers: [docs/ACCURACY.md](docs/ACCURACY.md). Evidence: [`cleanroom-v2/results.json`](packaging/evidence/p150/wavefive-r7-9700x/cleanroom-v2/results.json), [`eval/v2/reference_manifest.v2.json`](eval/v2/reference_manifest.v2.json) (reference manifest).
+
+### What caused the misses, and the fix
+
+After the run above, the p150a was compared with the CPU on the same prompts, layer by layer and operation by operation, with each layer fed the exact fp32 output of the layer before. Three groups of math settings in the `accurate` profile made its answers drift further from fp32 than the bf16 CPU reference does: (1) The mixture-of-experts layers, while reading the prompt, added up their matrix products in 16-bit precision (the tt-metal model this port builds on turns 32-bit accumulation off there). This was the main source: on its own, every layer's expert output differed from fp32 five to ten times as much as the bf16 CPU reference's. (2) The attention and shared-MLP matrix multiplies ran at the library's default math fidelity (HiFi2), and while reading the prompt also added up in 16-bit precision. (3) The normalisation layers of each generated token, the LM head (which turns the last hidden state into a score for every word) and the attention of each generated token ran at the lower defaults too.
+
+The change, shipped in the release before this one, runs these at the highest math fidelity (HiFi4) with 32-bit (fp32) accumulation in `accurate`; `fast` is unchanged. It applies to the whole package (Python API, server and scripts). One setting was tried and left off because it made the generated tokens worse: fp32 accumulation in the per-head norms of each generated token. On the three samples studied, the first generated token's scores now differ from fp32 a little more than the bf16 CPU reference's do; before, it was about four times as much. What is left is thought to come from the bfloat8_b weights that both profiles use; that was not changed or measured. Evidence: [`accurate-fix-2026-12-18/rootcause/README.md`](packaging/evidence/p150/wavefive-r7-9700x/accurate-fix-2026-12-18/rootcause/README.md).
+
+### Post-fix measurement (separate, not the verdict)
+
+After the run above, the cause of the misses was found and fixed (see [What caused the misses, and the fix](#what-caused-the-misses-and-the-fix)). The fixed code then went through the same check once more: the same steps, reference manifest, fp32 and bf16 references, factor and floors, scored 2026-12-18 with the code at `c6bccda` ([`cleanroom-v2/results.2026-12-18-fix.json`](packaging/evidence/p150/wavefive-r7-9700x/cleanroom-v2/results.2026-12-18-fix.json)). It is a second, separate measurement, so it does not replace the verdict above. Its own result: **FAIL**.
+
+| post-fix profile | rows | PASS | FAIL | NO-DATA | NOT-GATED | INCONCLUSIVE |
+| --- | --- | --- | --- | --- | --- | --- |
+| `accurate` | 32 | 27 | 5 | 0 | 0 | 0 |
+| `fast` | 32 | 12 | 20 | 0 | 0 | 0 |
+
+- post-fix `accurate`, gate, text_question_step_pcc: device vs fp32 0.999614, d_device 0.000386 > bound 0.0003022 (e_ref 0.0001948): **FAIL**.
+- post-fix `accurate`, gate, vqa_rad_test_0000_first_pcc: device vs fp32 0.998559, d_device 0.001441 > bound 0.001224 (e_ref 0.0008094): **FAIL**.
+- post-fix `accurate`, heldout, text_long_first_pcc: device vs fp32 0.999767, d_device 0.0002326 > bound 0.0001503 (e_ref 9.355e-05): **FAIL**.
+- post-fix `accurate`, gate-gemma4, text_question_step_pcc: device vs fp32 0.992959, d_device 0.007041 > bound 0.0009831 (e_ref 0.0006487): **FAIL**.
+- post-fix `accurate`, heldout-gemma4, text_long_first_pcc: device vs fp32 0.999335, d_device 0.000665 > bound 0.0004708 (e_ref 0.0003072): **FAIL**.
+- post-fix `fast`: not changed by the fix. Its outputs are byte-identical to the first run's (the same sha256 of every output file in both results files), so its 32 rows are the same as above.
+- The change was chosen by studying three samples that this check also scores: `heldout` text_long and cxr_describe, and `heldout-gemma4` text_long. Those two splits are therefore not an independent check of it. The `gate` and `gate-gemma4` splits were not used to choose anything. On the splits that were not used to find the fix (`gate`, `gate-gemma4`), post-fix `accurate` passes 13 of 16 rows.
+
+### Speed cost of the fix
+
+The fix makes `accurate` slower. p50 on the p150a, before (the earlier `accurate` settings, measured 2026-12-18) -> after (the fixed code, measured 2026-12-18); the speed table at the top of the README shows the fixed code:
+
+| `accurate`, p50 | MedGemma 2 |
+| --- | --- |
+| Decode, one token, traced, 36-token text prompt (median of 63 steps) | 24.0 -> 24.2 ms (+0.9%) |
+| Prefill, 1119-token VQA-RAD prompt with its image (N=5) | 2342.1 -> 2710.1 ms (+15.7%) |
+
+Sources: [`accurate-fix-2026-12-18/old/decode_trace.medgemma2.bfp8.text_question.json`](packaging/evidence/p150/wavefive-r7-9700x/accurate-fix-2026-12-18/old/decode_trace.medgemma2.bfp8.text_question.json), [`accurate-fix-2026-12-18/old/bench.accurate.image_first_token.json`](packaging/evidence/p150/wavefive-r7-9700x/accurate-fix-2026-12-18/old/bench.accurate.image_first_token.json), [`accurate-fix-2026-12-18/old/bench.accurate.text_long_32.json`](packaging/evidence/p150/wavefive-r7-9700x/accurate-fix-2026-12-18/old/bench.accurate.text_long_32.json), [`accurate-fix-2026-12-18/decode_trace.medgemma2.bfp8.text_question.json`](packaging/evidence/p150/wavefive-r7-9700x/accurate-fix-2026-12-18/decode_trace.medgemma2.bfp8.text_question.json), [`accurate-fix-2026-12-18/bench.accurate.image_first_token.json`](packaging/evidence/p150/wavefive-r7-9700x/accurate-fix-2026-12-18/bench.accurate.image_first_token.json), [`accurate-fix-2026-12-18/bench.accurate.text_long_32.json`](packaging/evidence/p150/wavefive-r7-9700x/accurate-fix-2026-12-18/bench.accurate.text_long_32.json). `fast` was not changed. All rows: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
 ## Limitations
 

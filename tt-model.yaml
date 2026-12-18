@@ -200,15 +200,15 @@ card:
     Gemma-4 26B-A4B weights (`google/gemma-4-26B-A4B-it`, Apache-2.0) for the server, the Python API and the scripts,
     with the same request and response fields; they are fetched at startup.
   performance: |
-    Accuracy validation in progress: the p150a outputs are being compared against fp32 reference outputs, using pass criteria fixed before measurement. Results will be published in v0.2.
+    Accuracy check v2 on the WAVEFIVE p150a, scored 2026-12-17: port verdict FAIL; `accurate` 17 PASS, 15 FAIL; `fast` 12 PASS, 20 FAIL. That is the first complete run, of the code before the fix this release ships. A separate post-fix measurement of the fixed code, scored 2026-12-18, does not replace it: FAIL; `accurate` 27 PASS, 5 FAIL; `fast` 12 PASS, 20 FAIL. It measures agreement with the same model in fp32 on a CPU, not clinical accuracy. Every row with its numbers: https://github.com/1c99/medgemma-2-p150/blob/main/docs/ACCURACY.md
 
     ### Speed on a p150
 
-    Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence in `packaging/evidence/p150/wavefive-r7-9700x/`; `docs/PERFORMANCE.md` has every speed row and how it was measured.
+    Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence at https://github.com/1c99/medgemma-2-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x, and https://github.com/1c99/medgemma-2-p150/blob/main/docs/PERFORMANCE.md has every speed row and how it was measured.
 
-    - Vision tower and its host inputs, one image, Python API stage (p50, N=5): 1250 ms (`fast`), 1246 ms (`accurate`)
-    - Time to first token, Python `model(...)`, VQA-RAD sample (p50, N=5): 3608 ms (`fast`), 3619 ms (`accurate`)
-    - Decode, traced, 36-token text prompt (median of 63 steps): 43.3 tok/s (`fast`), 42.0 tok/s (`accurate`)
+    - Vision tower and its host inputs, one image, Python API stage (p50, N=5): 1250 ms (`fast`), 1274 ms (`accurate`)
+    - Time to first token, Python `model(...)`, VQA-RAD sample (p50, N=5): 3608 ms (`fast`), 4015 ms (`accurate`)
+    - Decode, traced, 36-token text prompt (median of 63 steps): 43.3 tok/s (`fast`), 41.3 tok/s (`accurate`)
   limitations: |
     - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
     - Research use only. MedGemma 2's own limitations apply: outputs need independent clinical review. Do not use the device numbers as a MedGemma 2 accuracy benchmark.

@@ -1,0 +1,73 @@
+device accurate gate: 38.9s
+device accurate heldout: 0.0s
+device accurate gate-gemma4: 33.1s
+device accurate heldout-gemma4: 0.0s
+device fast gate: 37.4s
+device fast heldout: 0.0s
+device fast gate-gemma4: 26.0s
+device fast heldout-gemma4: 0.0s
+medgemma-2-p150: v2 verdict FAIL {'PASS': 39, 'FAIL': 25, 'INCONCLUSIVE': 0, 'NO-DATA': 0, 'NOT-GATED': 0}
+  PASS         accurate:gate.text_question_first_pcc: d_device 0.000270783 <= 1.5 * 0.000184831 + 1e-05
+  FAIL         accurate:gate.text_question_step_pcc: d_device 0.000386018 > 1.5 * 0.000194774 + 1e-05
+  PASS         accurate:gate.text_question_near_tie: d_device 0 <= 1.5 * 0 + 0.001
+  PASS         accurate:gate.text_question_prefix: d_device 0 <= 1.5 * 0 + 0.001
+  FAIL         accurate:gate.vqa_rad_test_0000_first_pcc: d_device 0.00144073 > 1.5 * 0.000809369 + 1e-05
+  PASS         accurate:gate.vqa_rad_test_0000_step_pcc: d_device 0.00144073 <= 1.5 * 0.000993101 + 1e-05
+  PASS         accurate:gate.vqa_rad_test_0000_near_tie: d_device 0 <= 1.5 * 0 + 0.001
+  PASS         accurate:gate.vqa_rad_test_0000_prefix: d_device 0 <= 1.5 * 0 + 0.001
+  FAIL         accurate:heldout.text_long_first_pcc: d_device 0.000232634 > 1.5 * 9.35457e-05 + 1e-05
+  PASS         accurate:heldout.text_long_step_pcc: d_device 0.00882527 <= 1.5 * 0.00832863 + 1e-05
+  PASS         accurate:heldout.text_long_near_tie: d_device 0 <= 1.5 * 0 + 0.001
+  PASS         accurate:heldout.text_long_prefix: d_device 0 <= 1.5 * 0 + 0.001
+  PASS         accurate:heldout.cxr_describe_first_pcc: d_device 0.001066 <= 1.5 * 0.00111083 + 1e-05
+  PASS         accurate:heldout.cxr_describe_step_pcc: d_device 0.00267322 <= 1.5 * 0.00183042 + 1e-05
+  PASS         accurate:heldout.cxr_describe_near_tie: d_device 0 <= 1.5 * 0 + 0.001
+  PASS         accurate:heldout.cxr_describe_prefix: d_device 0 <= 1.5 * 0 + 0.001
+  PASS         accurate:gate-gemma4.text_question_first_pcc: d_device 0.000662883 <= 1.5 * 0.000648707 + 1e-05
+  FAIL         accurate:gate-gemma4.text_question_step_pcc: d_device 0.00704079 > 1.5 * 0.000648707 + 1e-05
+  PASS         accurate:gate-gemma4.text_question_near_tie: d_device 0 <= 1.5 * 0 + 0.001
+  PASS         accurate:gate-gemma4.text_question_prefix: d_device 0 <= 1.5 * 0 + 0.001
+  PASS         accurate:gate-gemma4.vqa_rad_test_0000_first_pcc: d_device 0.00201632 <= 1.5 * 0.00148729 + 1e-05
+  PASS         accurate:gate-gemma4.vqa_rad_test_0000_step_pcc: d_device 0.00201632 <= 1.5 * 0.00197551 + 1e-05
+  PASS         accurate:gate-gemma4.vqa_rad_test_0000_near_tie: d_device 0 <= 1.5 * 0 + 0.001
+  PASS         accurate:gate-gemma4.vqa_rad_test_0000_prefix: d_device 1 <= 1.5 * 1 + 0.001
+  FAIL         accurate:heldout-gemma4.text_long_first_pcc: d_device 0.000665027 > 1.5 * 0.000307224 + 1e-05
+  PASS         accurate:heldout-gemma4.text_long_step_pcc: d_device 0.00589265 <= 1.5 * 0.0050495 + 1e-05
+  PASS         accurate:heldout-gemma4.text_long_near_tie: d_device 0 <= 1.5 * 0 + 0.001
+  PASS         accurate:heldout-gemma4.text_long_prefix: d_device 0 <= 1.5 * 0 + 0.001
+  PASS         accurate:heldout-gemma4.cxr_describe_first_pcc: d_device 0.00142048 <= 1.5 * 0.00103519 + 1e-05
+  PASS         accurate:heldout-gemma4.cxr_describe_step_pcc: d_device 0.00268287 <= 1.5 * 0.00300915 + 1e-05
+  PASS         accurate:heldout-gemma4.cxr_describe_near_tie: d_device 0 <= 1.5 * 0 + 0.001
+  PASS         accurate:heldout-gemma4.cxr_describe_prefix: d_device 0.65625 <= 1.5 * 0.71875 + 0.001
+  FAIL         fast:gate.text_question_first_pcc: d_device 0.00399944 > 1.5 * 0.000184831 + 1e-05
+  FAIL         fast:gate.text_question_step_pcc: d_device 0.00917774 > 1.5 * 0.000194774 + 1e-05
+  PASS         fast:gate.text_question_near_tie: d_device 0 <= 1.5 * 0 + 0.001
+  PASS         fast:gate.text_question_prefix: d_device 0 <= 1.5 * 0 + 0.001
+  FAIL         fast:gate.vqa_rad_test_0000_first_pcc: d_device 0.00748226 > 1.5 * 0.000809369 + 1e-05
+  FAIL         fast:gate.vqa_rad_test_0000_step_pcc: d_device 0.0104778 > 1.5 * 0.000993101 + 1e-05
+  FAIL         fast:gate.vqa_rad_test_0000_near_tie: d_device 0.333333 > 1.5 * 0 + 0.001
+  FAIL         fast:gate.vqa_rad_test_0000_prefix: d_device 0.666667 > 1.5 * 0 + 0.001
+  FAIL         fast:heldout.text_long_first_pcc: d_device 0.00876396 > 1.5 * 9.35457e-05 + 1e-05
+  FAIL         fast:heldout.text_long_step_pcc: d_device 0.0213138 > 1.5 * 0.00832863 + 1e-05
+  PASS         fast:heldout.text_long_near_tie: d_device 0 <= 1.5 * 0 + 0.001
+  PASS         fast:heldout.text_long_prefix: d_device 0 <= 1.5 * 0 + 0.001
+  FAIL         fast:heldout.cxr_describe_first_pcc: d_device 0.0136993 > 1.5 * 0.00111083 + 1e-05
+  FAIL         fast:heldout.cxr_describe_step_pcc: d_device 0.0221876 > 1.5 * 0.00183042 + 1e-05
+  PASS         fast:heldout.cxr_describe_near_tie: d_device 0 <= 1.5 * 0 + 0.001
+  PASS         fast:heldout.cxr_describe_prefix: d_device 0 <= 1.5 * 0 + 0.001
+  FAIL         fast:gate-gemma4.text_question_first_pcc: d_device 0.00521212 > 1.5 * 0.000648707 + 1e-05
+  FAIL         fast:gate-gemma4.text_question_step_pcc: d_device 0.0226215 > 1.5 * 0.000648707 + 1e-05
+  PASS         fast:gate-gemma4.text_question_near_tie: d_device 0 <= 1.5 * 0 + 0.001
+  PASS         fast:gate-gemma4.text_question_prefix: d_device 0 <= 1.5 * 0 + 0.001
+  FAIL         fast:gate-gemma4.vqa_rad_test_0000_first_pcc: d_device 0.0176292 > 1.5 * 0.00148729 + 1e-05
+  FAIL         fast:gate-gemma4.vqa_rad_test_0000_step_pcc: d_device 0.0176292 > 1.5 * 0.00197551 + 1e-05
+  FAIL         fast:gate-gemma4.vqa_rad_test_0000_near_tie: d_device 0.25 > 1.5 * 0 + 0.001
+  PASS         fast:gate-gemma4.vqa_rad_test_0000_prefix: d_device 1 <= 1.5 * 1 + 0.001
+  FAIL         fast:heldout-gemma4.text_long_first_pcc: d_device 0.0135693 > 1.5 * 0.000307224 + 1e-05
+  FAIL         fast:heldout-gemma4.text_long_step_pcc: d_device 0.0463875 > 1.5 * 0.0050495 + 1e-05
+  PASS         fast:heldout-gemma4.text_long_near_tie: d_device 0 <= 1.5 * 0 + 0.001
+  PASS         fast:heldout-gemma4.text_long_prefix: d_device 0 <= 1.5 * 0 + 0.001
+  FAIL         fast:heldout-gemma4.cxr_describe_first_pcc: d_device 0.0137712 > 1.5 * 0.00103519 + 1e-05
+  FAIL         fast:heldout-gemma4.cxr_describe_step_pcc: d_device 0.0567643 > 1.5 * 0.00300915 + 1e-05
+  FAIL         fast:heldout-gemma4.cxr_describe_near_tie: d_device 0.0625 > 1.5 * 0 + 0.001
+  PASS         fast:heldout-gemma4.cxr_describe_prefix: d_device 0.65625 <= 1.5 * 0.71875 + 0.001

@@ -1,0 +1,95 @@
+{
+ "label": "device",
+ "backend": "tt",
+ "profile": "accurate",
+ "sample": "text_long",
+ "max_new_tokens": 32,
+ "iters": 5,
+ "device": {
+  "backend": "tt",
+  "arch": "blackhole",
+  "mesh_shape": "1x1",
+  "dispatch": "worker",
+  "grid": "11x10",
+  "device_id": 0,
+  "decode_trace": true,
+  "host_kernels": {
+   "isa": "AVX2",
+   "mkl_cbwr": "AVX2,STRICT",
+   "mkl_probe": "canonical",
+   "threads": 8
+  }
+ },
+ "stages_ms": {
+  "preprocess": {
+   "p50": 0.858,
+   "p99": 0.914,
+   "min": 0.834,
+   "max": 0.914,
+   "n": 5
+  },
+  "vision": {
+   "p50": 0.001,
+   "p99": 0.001,
+   "min": 0.0,
+   "max": 0.001,
+   "n": 5
+  },
+  "prefill": {
+   "p50": 458.907,
+   "p99": 459.305,
+   "min": 458.603,
+   "max": 459.305,
+   "n": 5
+  },
+  "decode": {
+   "p50": 874.087,
+   "p99": 879.884,
+   "min": 870.925,
+   "max": 879.884,
+   "n": 5
+  },
+  "decode_per_token": {
+   "p50": 28.196,
+   "p99": 28.383,
+   "min": 28.094,
+   "max": 28.383,
+   "n": 5
+  },
+  "generate": {
+   "p50": 1333.428,
+   "p99": 1340.054,
+   "min": 1330.735,
+   "max": 1340.054,
+   "n": 5
+  },
+  "postprocess": {
+   "p50": 0.086,
+   "p99": 0.09,
+   "min": 0.085,
+   "max": 0.09,
+   "n": 5
+  },
+  "model_total": {
+   "p50": 1334.428,
+   "p99": 1340.997,
+   "min": 1331.682,
+   "max": 1340.997,
+   "n": 5
+  },
+  "e2e": {
+   "p50": 1334.44,
+   "p99": 1341.011,
+   "min": 1331.696,
+   "max": 1341.011,
+   "n": 5
+  },
+  "generated_tokens": {
+   "p50": 32,
+   "p99": 32,
+   "min": 32,
+   "max": 32,
+   "n": 5
+  }
+ }
+}
