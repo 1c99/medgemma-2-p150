@@ -22,7 +22,7 @@ changes apply to one token only:
   38 us instead of 59 us (`packaging/evidence/p150/wavefive-r7-9700x/perf/opt_round3/router_tail.json`).
 - The router RMSNorm (no weight) runs width-sharded on the decoder layer's residual (`layer_decode.py`) instead of
   the plain one-core norm: 14.7 us with its conversion against 19.5 us, and half the error against fp32 (0.032
-  against 0.062 max abs).
+  against 0.062 max abs). Under the `accurate` profile it runs at HiFi4 with fp32 accumulation (`accurate.py`).
 """
 
 from __future__ import annotations
@@ -86,12 +86,14 @@ def decode_route(self, hidden_states, ckc):
     on its cores; the top k are taken of the fp32 scores and weighted by a softmax over those k."""
     import ttnn
 
+    from . import accurate
     from .expert_decode import route
     from .layer_decode import sharded_config
 
     cfg = sharded_config(self.norm, hidden_states.shape[-1]) if hidden_states.is_sharded() else None
     if cfg is not None and cfg[0] == hidden_states.memory_config():
-        normed_sh = ttnn.rms_norm(hidden_states, epsilon=self.norm.eps, program_config=cfg[1])
+        normed_sh = ttnn.rms_norm(hidden_states, epsilon=self.norm.eps, program_config=cfg[1],
+                                  **accurate.norm_kwargs(hidden_states))
         normed = ttnn.sharded_to_interleaved(normed_sh, ttnn.DRAM_MEMORY_CONFIG)
         normed_sh.deallocate(True)
     elif hidden_states.is_sharded():

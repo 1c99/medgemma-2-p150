@@ -1,6 +1,6 @@
 """Build the tt-metal 18b718f8 `models/demos/gemma4` text model on one p150 (1x1 mesh) from a lazy state dict.
 
-Upstream code is used unchanged except for eight things done here (`install_overlay`, `PROFILES`):
+Upstream code is used unchanged except for nine things done here (`install_overlay`, `PROFILES`):
 - `substate` in the gemma4 modules is swapped for the lazy-aware one, so each weight is read from its shard only when
   its module is built (`lazy_state.py`);
 - the per-module dtypes come from `PROFILES` instead of `precision_overrides.json`, which has no 26B-A4B 1x1 entry;
@@ -11,7 +11,9 @@ Upstream code is used unchanged except for eight things done here (`install_over
 - the expert decode runs on the 8 routed experts only (indexed sparse_matmuls, compact outputs), on more cores, with
   deeper K blocks and fp32 accumulation (`expert_decode.py`);
 - the one-token o_proj and shared-MLP matmuls run planned program configs with fp32 accumulation (`dense_decode.py`);
-- the one-token decoder layer keeps its residual stream width-sharded between the norms (`layer_decode.py`).
+- the one-token decoder layer keeps its residual stream width-sharded between the norms (`layer_decode.py`);
+- the `accurate` profile (device row bfp8) runs the one-token RMSNorms, the decode per-head norms, the LM head and
+  decode SDPA at HiFi4 with fp32 accumulation where upstream leaves the op default (`accurate.py` ROWS).
 
 A build writes the ttnn tensor cache (bfp8: about 30 GB in all) for the layers it constructs, then a marker with the
 layer count and every cache file. Later builds check the marker and hand out placeholders for the cached layers, except
@@ -136,7 +138,7 @@ def build(mesh_device, model_dir: Path, cache_root: Path, profile: str = "bfp8",
     from models.tt_transformers.tt.common import PagedAttentionConfig
 
     from ..reference.streaming import Checkpoint
-    from . import dense_decode, expert_decode, layer_decode, moe_prefill, router
+    from . import accurate, dense_decode, expert_decode, layer_decode, moe_prefill, router
     from .lazy_state import LazyStateDict
 
     install_overlay()
@@ -145,6 +147,7 @@ def build(mesh_device, model_dir: Path, cache_root: Path, profile: str = "bfp8",
     expert_decode.install()
     dense_decode.install()
     layer_decode.install()
+    accurate.install(profile)
     hf_config = Gemma4ModelArgs.load_hf_config(str(model_dir))
     args = Gemma4ModelArgs.from_hf_config(hf_config)
     args._hf_text_config = getattr(hf_config, "text_config", hf_config)

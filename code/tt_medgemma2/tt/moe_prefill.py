@@ -24,8 +24,12 @@ def dense_prefill_forward(hidden_states, routing_weights, weights, config, prefi
     # The upstream expert prefill config, kept: HiFi4 and fp32_dest_acc_en=False. Upstream leaves fp32 accumulation off
     # because it halves the matmul dest on Blackhole, which corrupted the 26B expert output (tt-metal #49068), and
     # HiFi4 alone gave the PCC (models/demos/gemma4/tt/experts/prefill.py).
+    from . import accurate
+
     ckc = ttnn.init_device_compute_kernel_config(hidden_states.device().arch(), math_fidelity=ttnn.MathFidelity.HiFi4,
-                                                 math_approx_mode=False, fp32_dest_acc_en=False, packer_l1_acc=False)
+                                                 math_approx_mode=False,
+                                                 fp32_dest_acc_en=accurate.active().moe_prefill_fp32,
+                                                 packer_l1_acc=False)
     outs = []
     for start in range(0, seq_len, c):
         n = min(c, seq_len - start)

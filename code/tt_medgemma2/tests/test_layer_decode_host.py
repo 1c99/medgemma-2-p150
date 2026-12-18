@@ -9,7 +9,7 @@ from types import ModuleType, SimpleNamespace
 
 import pytest
 
-from tt_medgemma2.tt import layer_decode
+from tt_medgemma2.tt import accurate, layer_decode
 
 MEMCFG = "width_sharded_11x8"
 
@@ -29,9 +29,11 @@ def fake_ttnn(log):
     ttnn = ModuleType("ttnn")
     ttnn.DRAM_MEMORY_CONFIG = "dram"
 
-    def rms_norm(x, weight, epsilon, program_config):
+    def rms_norm(x, weight, epsilon, program_config, **kw):
         assert x.sharded, f"norm of interleaved {x.name}"
         log.append(("norm", weight))
+        if kw:
+            log.append(("norm_kw", weight, kw))
         return T(f"norm({weight})", sharded=True)
 
     def to_memory_config(x, memcfg):
@@ -160,3 +162,15 @@ def test_a_router_replaced_by_a_plain_callable_keeps_the_sharded_path(env):
     layer = a_layer(env.cls, env.log)
     layer.moe.router = lambda x: x
     assert decode(layer) != "upstream"
+
+
+def test_fast_norms_pass_no_compute_config(env):
+    decode(a_layer(env.cls, env.log))
+    assert not any(e[0] == "norm_kw" for e in env.log)
+
+
+def test_accurate_norms_pass_the_rows_compute_config(env, monkeypatch):
+    monkeypatch.setattr(accurate, "norm_kwargs", lambda x: {"compute_kernel_config": "hifi4_fp32"})
+    decode(a_layer(env.cls, env.log))
+    kws = [e for e in env.log if e[0] == "norm_kw"]
+    assert len(kws) == 7 and all(e[2] == {"compute_kernel_config": "hifi4_fp32"} for e in kws)
