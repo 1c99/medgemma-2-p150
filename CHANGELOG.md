@@ -6,6 +6,34 @@ All notable changes to medgemma-2-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-23
+
+### Added
+
+- The corrected-reference re-score of both runs, scored 2026-12-23, a separate result that does not replace the
+  recorded one: `packaging/evidence/p150/wavefive-r7-9700x/cleanroom-v2/corrected-reference-2026-12-23/` (First
+  complete run (the recorded result), re-scored: FAIL, 28 of 64 rows pass (PARTIAL); Post-fix measurement, re-scored:
+  FAIL, 36 of 64 rows pass (PARTIAL); `docs/ACCURACY.md`, section "Reference defect found after the release").
+- `docs/V2_REFERENCE_FIX_PREREG.md`: the procedure for re-scoring the accuracy check v2 runs against corrected fp32
+  references, written down before any re-score, and its script `code/scripts/cleanroom_v2_reffix.py`. The README's
+  Accuracy section, `docs/ACCURACY.md` and the model card say what the defect was and that the recorded results stay.
+
+### Fixed
+
+- Container package: the tt weight cache now goes to the host folder that tt-model mounts at `/tensor-cache`
+  (`MEDGEMMA2_CACHE=/tensor-cache` in the serve environment of both profiles). In 0.2.0 it went to the container's
+  writable layer, so every start converted the weights again and `tt-model stop` deleted the cache. The model card's
+  disk note and first-start line and `SERVING.md` now describe what the container does. The start times they give were
+  measured with the weights already downloaded and the device kernel cache already partly built by earlier runs; on a
+  new machine the first start also compiles the device kernels and can take longer.
+- The fp32 CPU reference builder (`code/tt_medgemma2/reference/streaming.py`) built the streamed model from the
+  checkpoint's configuration, which says bfloat16, so `embed_scale`, a value that is not stored in the checkpoint,
+  stayed in bfloat16 in the fp32 reference. It now builds the model in the requested dtype, as
+  `from_pretrained(dtype=...)` does; bfloat16 builds are unchanged. Host tests:
+  `code/tt_medgemma2/tests/test_streaming_reference.py`. The device code is unchanged.
+- Model card `related`: it also links `fast-foundationstereo-p150`, which went on the Hugging Face Hub after 0.2.0 was
+  released.
+
 ## [0.2.0] - 2026-12-18
 
 ### Added

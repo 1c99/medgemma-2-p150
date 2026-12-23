@@ -81,6 +81,10 @@ serve:
     MEDGEMMA2_MAX_BODY_MB: "32"
     MEDGEMMA2_MAX_IMAGE_PIXELS: "40000000"
     TT_DISPATCH_CORE_TYPE: "worker"
+    # The tt weight cache (<root>/<revision>/<precision>) goes to the host folder tt-model mounts at /tensor-cache, so
+    # it survives `tt-model stop`. Without it the cache landed in the container's writable layer (~/.cache/...) and
+    # every start converted the weights again (v0.2.0).
+    MEDGEMMA2_CACHE: "/tensor-cache"
 
 serve_profiles:
   - name: fast
@@ -134,7 +138,9 @@ card:
     the gated MedGemma 2 weights.
   prerequisites: |
     - A Hugging Face login (`hf auth login`) on an account that accepted the google/medgemma-2-26B-A4B-it terms
-    - About 52 GB of free disk for the weights, fetched at serve time
+    - About 52 GB of free disk for the weights, fetched at serve time, and room on the host for the tt weight cache
+      that the first start of each profile writes to `~/.cache/tt-model/medgemma-2-p150/tensors` (about 18 GB for `fast` and 29 GB for `accurate`,
+      measured by the v0.2.1 served smoke on 2026-12-23)
   quickstart: |
     Send the VQA-RAD sample image shipped in this repo with its question to `/predict` on the serving port (20000 by default).
     The served weights are gated: the server needs a Hugging Face login that has accepted the MedGemma 2 terms.
@@ -200,7 +206,7 @@ card:
     Gemma-4 26B-A4B weights (`google/gemma-4-26B-A4B-it`, Apache-2.0) for the server, the Python API and the scripts,
     with the same request and response fields; they are fetched at startup.
   performance: |
-    Accuracy check v2 on the WAVEFIVE p150a, scored 2026-12-17: port verdict FAIL; `accurate` 17 PASS, 15 FAIL; `fast` 12 PASS, 20 FAIL. That is the first complete run, of the code before the fix this release ships. A separate post-fix measurement of the fixed code, scored 2026-12-18, does not replace it: FAIL; `accurate` 27 PASS, 5 FAIL; `fast` 12 PASS, 20 FAIL. It measures agreement with the same model in fp32 on a CPU, not clinical accuracy. Every row with its numbers: https://github.com/1c99/medgemma-2-p150/blob/main/docs/ACCURACY.md
+    Accuracy check v2 on the WAVEFIVE p150a, scored 2026-12-17: port verdict FAIL; `accurate` 17 PASS, 15 FAIL; `fast` 12 PASS, 20 FAIL. That is the first complete run, of the code before the fix this release ships. A separate post-fix measurement of the fixed code, scored 2026-12-18, does not replace it: FAIL; `accurate` 27 PASS, 5 FAIL; `fast` 12 PASS, 20 FAIL. A defect in the fp32 CPU reference was found on 2026-12-23, after the previous release: the results above stay as recorded, and a re-score with corrected references is a separate result. Corrected-reference re-score, scored 2026-12-23, a separate result that does not replace the results above: First complete run (the recorded result), re-scored: FAIL, 28 of 64 rows pass (PARTIAL), `accurate` 16 PASS, 16 FAIL; `fast` 12 PASS, 20 FAIL; Post-fix measurement, re-scored: FAIL, 36 of 64 rows pass (PARTIAL), `accurate` 24 PASS, 8 FAIL; `fast` 12 PASS, 20 FAIL. PARTIAL: the rows of `gate-gemma4.vqa_rad_test_0000` are marked not rescorable: with the corrected reference, this sample's fp32 answer differs from the old reference's answer (the `embed_scale` error had flipped a near tie at the first step; the corrected fp32 answer is the same as the bf16 CPU answer and the p150a answer of both runs). Its saved p150a step logits were teacher-forced on the old answer, so its `step_pcc` and `near_tie` rows now compare the p150a and fp32 on different text: those verdicts are artefacts and do not measure the p150a. Its `first_pcc` and `prefix` rows need no teacher forcing and are valid. On every other row, in both runs, the verdict is the same as with the old references. It measures agreement with the same model in fp32 on a CPU, not clinical accuracy. Every row with its numbers: https://github.com/1c99/medgemma-2-p150/blob/main/docs/ACCURACY.md
 
     ### Speed on a p150
 
@@ -215,7 +221,7 @@ card:
     - Batch 1 on one chip, one request at a time. At most one image per request; prompt plus generated tokens at most 4096. Greedy decoding only: no sampling, streaming, thinking mode, tool calling, audio, video or volume input.
     - The weights are gated: accept the Health AI Developer Foundations terms on Hugging Face before the first run.
     - The `cpu_fp32` backend streams the decoder layers from disk in about 10 GB of RAM and takes minutes per answer.
-    - The first start on a chip converts the weights into the tt weight cache before it serves. The package pins `TT_DISPATCH_CORE_TYPE=worker`.
+    - The first start of each profile converts the weights into the tt weight cache before it serves; later starts read it. The container keeps that cache on the host, in `~/.cache/tt-model/medgemma-2-p150/tensors` (checked by the v0.2.1 served smoke on 2026-12-23: on the WAVEFIVE p150a, with the weights already downloaded and the device kernel cache already partly built by earlier runs (792 MB before the `fast` start, 1117 MB before the `accurate` start), the first start took 85 s for `fast` and 93 s for `accurate` until the server was ready, a second start 16 s and 25 s; the second start rewrote no cache file; on a new machine the first start also compiles the device kernels and can take longer). The package pins `TT_DISPATCH_CORE_TYPE=worker`.
   licensing: |
     - Weights: [google/medgemma-2-26B-A4B-it](https://huggingface.co/google/medgemma-2-26B-A4B-it) at commit `7b3cfd24a9016d61812993108993b225c840f38e`, under the [Health AI Developer Foundations terms of use](https://developers.google.com/health-ai-developer-foundations/terms) (gated: accept them on the model page before use). Downloaded at serve time, never redistributed here, and neither are tensors derived from them (tt weight caches, goldens). The Gemma-4 26B-A4B stand-in, [google/gemma-4-26B-A4B-it](https://huggingface.co/google/gemma-4-26B-A4B-it) at commit `4d7ae4984b7db7de8f8457170b3f1a419ee76d52`, is Apache-2.0 (with the [Gemma 4 license page](https://ai.google.dev/gemma/docs/gemma_4_license)).
     - Upstream code: none vendored. The tt-metal model code (`models/demos/gemma4`, `models/tt_transformers`, `models/common`) is used from tt-metal; the fp32 CPU reference runs the transformers Gemma-4 modules. The MedQA prompt template and answer prefix of the eval are from Google-Health/medgemma (Apache-2.0).
@@ -230,6 +236,7 @@ card:
     - [1c99/rad-dino-p150](https://huggingface.co/1c99/rad-dino-p150): RAD-DINO chest X-ray image encoder on the p150.
     - [1c99/midnight-p150](https://huggingface.co/1c99/midnight-p150): Midnight histology tile embeddings on the p150.
     - [1c99/totalsegmentator-p150](https://huggingface.co/1c99/totalsegmentator-p150): TotalSegmentator CT and MR segmentation on the p150.
+    - [1c99/fast-foundationstereo-p150](https://huggingface.co/1c99/fast-foundationstereo-p150): C-Fast-FoundationStereo stereo disparity network on the p150.
   license:
     id: other
     name: Health AI Developer Foundations

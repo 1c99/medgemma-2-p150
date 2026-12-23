@@ -106,9 +106,15 @@ def build(model_dir: Path, dtype: torch.dtype = torch.float32, attn_implementati
     from transformers import AutoConfig, Gemma4ForConditionalGeneration
 
     config = AutoConfig.from_pretrained(model_dir)
+    # The model is built in config.dtype, and the shipped config says bfloat16. Non-persistent buffers (embed_scale,
+    # rotary inv_freq) are not in the checkpoint, so load_state_dict below never replaces them: built from the
+    # shipped config, float32 runs scaled the token embedding by bf16(sqrt(2816)) = 53.0, not 53.066. Build in the
+    # requested dtype, as from_pretrained(dtype=...) does; for bfloat16 this is the shipped config unchanged.
+    config.dtype = dtype
     config._attn_implementation = attn_implementation
     for sub in ("text_config", "vision_config", "audio_config"):
         if getattr(config, sub, None) is not None:
+            getattr(config, sub).dtype = dtype
             getattr(config, sub)._attn_implementation = attn_implementation
     with params_on_meta():
         model = Gemma4ForConditionalGeneration(config)

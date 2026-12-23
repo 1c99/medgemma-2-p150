@@ -238,3 +238,19 @@ def test_served_package_does_not_disable_the_hf_token():
 
     card = yaml.safe_load((Path(__file__).parents[3] / "tt-model.yaml").read_text())
     assert "HF_HUB_DISABLE_IMPLICIT_TOKEN" not in card["serve"]["env"], "the default weights are gated"
+
+
+def test_served_package_keeps_the_tt_cache_on_the_host_mount(monkeypatch):
+    """v0.2.1: the container's tt weight cache goes to /tensor-cache, the host folder tt-model mounts (and keeps after
+    `tt-model stop`), for every serve profile; v0.2.0 left it in the container's writable layer."""
+    import yaml
+    from pathlib import Path
+
+    from tt_medgemma2.tt import session
+
+    card = yaml.safe_load((Path(__file__).parents[3] / "tt-model.yaml").read_text())
+    assert card["serve"]["env"]["MEDGEMMA2_CACHE"] == "/tensor-cache"
+    for p in card["serve_profiles"]:
+        assert "MEDGEMMA2_CACHE" not in (p.get("env") or {}), p["name"]
+    monkeypatch.setenv("MEDGEMMA2_CACHE", card["serve"]["env"]["MEDGEMMA2_CACHE"])
+    assert session.default_cache_root() == Path("/tensor-cache")
