@@ -1,6 +1,6 @@
 # Performance: MedGemma 2 on Tenstorrent p150a
 
-Speed of this port on one Tenstorrent p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16,
+Speed of this port on one Tenstorrent p150a in the test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16,
 Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`). The text below is the speed section of the model card
 (`tt-model.yaml`, `card.performance`), copied unchanged. File names in it are relative to
 [`packaging/evidence/p150/wavefive-r7-9700x/`](../packaging/evidence/p150/wavefive-r7-9700x/).

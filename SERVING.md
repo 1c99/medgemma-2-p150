@@ -151,7 +151,7 @@ non-finite logits (naming them).
   a time. Health and info probes still answer while they queue.
 - The container package sets `MEDGEMMA2_CACHE=/tensor-cache`, the host folder tt-model mounts there
   (`~/.cache/tt-model/medgemma-2-p150/tensors`), so the tt weight cache survives `tt-model stop`: the first start of
-  each profile converts every layer into it, later starts read it (checked by the v0.2.1 served smoke on 2026-12-23: on the WAVEFIVE p150a, with the weights already downloaded and the device kernel cache already partly built by earlier runs (792 MB before the `fast` start, 1117 MB before the `accurate` start), the first start took 85 s for `fast` and 93 s for `accurate` until the server was ready, a second start 16 s and 25 s; the second start rewrote no cache file; on a new machine the first start also compiles the device kernels and can take longer). Outside
+  each profile converts every layer into it, later starts read it (checked by the v0.2.1 served smoke on 2026-12-23: on the test PC's p150a, with the weights already downloaded and the device kernel cache already partly built by earlier runs (792 MB before the `fast` start, 1117 MB before the `accurate` start), the first start took 85 s for `fast` and 93 s for `accurate` until the server was ready, a second start 16 s and 25 s; the second start rewrote no cache file; on a new machine the first start also compiles the device kernels and can take longer). Outside
   the container the default is `~/.cache/tt_medgemma2/tt_cache`.
 - vLLM serving (`kind: vllm-plugin`) is not built: it would need a registered model class that applies this
   package's precision profiles and vision tower, and an image-block prefill mask in the paged attention path.
