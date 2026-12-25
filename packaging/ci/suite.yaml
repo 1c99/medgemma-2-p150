@@ -1,5 +1,5 @@
 # Device CI for tt-med ci-device and tt-med bench (tt-med docs/CI.md). Same commands as the 2026-12-12 p150a runs
-# (jobs/wavefive.jobs: e2e_accurate, e2e_fast and the run_decode_trace.py text_question rows of the card).
+# (the test PC's job list: e2e_accurate, e2e_fast and the run_decode_trace.py text_question rows of the card).
 schema: tt-med-ci/1
 port: medgemma-2-p150
 env:

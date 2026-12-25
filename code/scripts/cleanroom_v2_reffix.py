@@ -9,7 +9,7 @@ eval/cache/v2-reffix/ (git-ignored), and their manifest into the evidence folder
 score: for each saved device-output set (DEVICE_SETS), check its files against the sha256 its original results file
 recorded, check that the regenerated ref_fp32 answer tokens equal the original ones, and score with the unchanged
 gates_v2 code into rescore.<set>.json beside a summary. Paths of the originals come from environment variables, so
-the WAVEFIVE folders are not written into the repo.
+the test PC's folders are not written into the repo.
 """
 
 from __future__ import annotations
