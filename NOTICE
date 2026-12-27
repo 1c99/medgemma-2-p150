@@ -40,3 +40,35 @@ Data
   no licence, so no MedQA text is in this repository; the eval files hold row numbers, letters and logits only.
   Details and checksums: code/tt_medgemma2/samples/README.md.
   The repository holds no patient data beyond these public, de-identified dataset images.
+
+Adapted code and upstream NOTICE files (Apache-2.0 section 4(d))
+
+Files here that are adapted from another project, each with the original's own copyright line:
+
+  code/tt_medgemma2/_vendor/tt_med_common/vit.py: from tt-metal models/experimental/depth_anything_v2/tt/model_def.py: "SPDX-FileCopyrightText: © 2025 Tenstorrent AI ULC"
+  code/tt_medgemma2/eval_tasks.py: from Google-Health/medgemma (a60a660) notebooks/evaluate_on_medqa.ipynb: "Copyright 2026 Google LLC"
+  code/tt_medgemma2/tt/expert_decode.py: from tt-metal models/demos/gemma4/tt/experts/decode.py: "SPDX-FileCopyrightText: © 2026 Tenstorrent USA, Inc."
+  code/tt_medgemma2/tt/router.py: from tt-metal models/demos/gemma4/tt/router.py: "SPDX-FileCopyrightText: © 2026 Tenstorrent USA, Inc."
+  code/tt_medgemma2/tt/moe_prefill.py: from tt-metal models/demos/gemma4/tt/experts/prefill.py: "SPDX-FileCopyrightText: © 2026 Tenstorrent USA, Inc."
+  code/tt_medgemma2/tt/layer_decode.py: from tt-metal models/demos/gemma4/tt/layer.py: "SPDX-FileCopyrightText: © 2026 Tenstorrent USA, Inc."
+  code/tt_medgemma2/tt/lazy_state.py: from tt-metal models/demos/gemma4/utils/substate.py: "SPDX-FileCopyrightText: © 2026 Tenstorrent USA, Inc."
+  code/tt_medgemma2/vision_prep.py: from transformers 5.12.1 src/transformers/models/gemma4/modeling_gemma4.py: "Copyright 2026 the HuggingFace Team. All rights reserved."
+  code/tt_medgemma2/tt/vision.py: from transformers 5.12.1 src/transformers/models/gemma4/modeling_gemma4.py: "Copyright 2026 the HuggingFace Team. All rights reserved."
+
+tt-metal's NOTICE (18b718f8):
+
+  Copyright 2026 Tenstorrent USA, Inc.
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+The rest of tt-metal's NOTICE covers LLVM-derived files and third-party build dependencies that this repository does not include.
