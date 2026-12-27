@@ -6,8 +6,20 @@ All notable changes to medgemma-2-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-27
+
+### Changed
+
+- The container package ships only the tt-metal files it uses; same outputs bit for bit (both profiles); older
+  revisions still hold the removed files.
+- Port code unchanged from 0.2.1, so `__version__` and /info report 0.2.1.
 - docs: NOTICE now carries tt-metal's NOTICE lines and the adapted files' copyright lines (Apache-2.0 section 4(d)).
 - Docs wording only: the machine the numbers were measured on is now called "the test PC". No code, number or link changed.
+
+### Fixed
+
+- Model card `related`: it also links `cosmos3-edge-policy-p150`, which went on the Hugging Face Hub after 0.2.1 was
+  released.
 
 ## [0.2.1] - 2026-12-23
 

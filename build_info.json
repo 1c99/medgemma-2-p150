@@ -1,10 +1,10 @@
 {
  "schema": "tt-medical-build-info/1",
  "bundle": "medgemma-2-p150",
- "recorded_at": "2026-12-23T14:55:30Z",
+ "recorded_at": "2026-12-27T11:50:17Z",
  "image": null,
  "image_status": "not built: tt-model package --container needs amd64 Docker; not run",
- "code_sha256": "8c564b058f247905ebf495b9bc656f9693e65b73924a92508f8f444d39863a85",
+ "code_sha256": "d5127b94ebd2bb7401283a04e39887ae84e8bf52e7133dedc8a6726bda1e4dd9",
  "tt_metal": {
   "sha": "18b718f8cc9c9f15ecec754e28489d1dc915dd81",
   "describe": "v0.81.0-rc1",
