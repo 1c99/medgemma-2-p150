@@ -6,6 +6,34 @@ All notable changes to medgemma-2-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-31
+
+### Added
+
+- Evidence that published numbers already rest on: the `fast` VQA-RAD decode trace of the 2026-12-12 run (the
+  1119-token prefill row of `docs/PERFORMANCE.md`) and the record of the v0.2.1 served smoke of 2026-12-23 (first and
+  second start times and tt weight cache sizes), under `packaging/evidence/p150/wavefive-r7-9700x/`.
+
+### Fixed
+
+- `docs/ACCURACY.md` said the fp32 reference defect did not enter the bf16 envelope (`e_ref`). It did: `e_ref` is
+  measured from the fp32 reference and changes on 34 of 64 rows in the re-score. No result or verdict changes.
+- The `accurate` precision change was described as shipped in "the release before this one"; it first shipped in v0.1.3.
+- README and model card said that on every other row the re-scored verdict is the same. That holds for the other samples
+  only: in the post-fix re-score the valid `accurate` `first_pcc` row of the PARTIAL sample changes PASS -> FAIL.
+- `patches/README.md`, `SERVING.md` and `NOTICE` said two attributes of the tt-metal gemma4 modules are replaced at run
+  time; there are more. `SERVING.md` and `PYTHON.md` said the decode trace is captured at start; each request captures
+  it. `PYTHON.md` says the two profiles also differ in math precision.
+- `docs/PERFORMANCE.md` no longer says it is a copy of the model card; `SERVING.md` says the smoke test's reference
+  files are not shipped and drops stale "not run" notes; `NOTICE` and a `tt-model.yaml` comment no longer name files
+  that are not in this repository.
+
+### Changed
+
+- `__version__` is 0.2.3, equal to the release tag. Two files under `code/` changed: `tt_medgemma2/__init__.py` (the
+  version) and `PYTHON.md`. The container image is still the one built for 0.2.2, whose `__version__` and /info report
+  0.2.1; the model card says so.
+
 ## [0.2.2] - 2026-12-27
 
 ### Changed

@@ -1,0 +1,7 @@
+2026-12-23T20:07:38+09:00 fast: both locks held; avail=182962MB eff_free=182962MB mem_avail=42681MB; kernel cache host folder (/cache) 792 MB before the first start
+2026-12-23T20:09:46+09:00 SMOKE medgemma-2-p150 fast first-start rc=0 boot_s=85 cache_bytes=17591530181 files=574 samples: text=rc=0 image=rc=0 cxr=rc=0 
+2026-12-23T20:10:17+09:00 SMOKE medgemma-2-p150 fast second-start rc=0 boot_s=16 cache_unchanged=yes
+2026-12-23T20:10:18+09:00 accurate: both locks held; avail=182636MB eff_free=182636MB mem_avail=43089MB; kernel cache host folder (/cache) 1117 MB before the first start
+2026-12-23T20:12:25+09:00 SMOKE medgemma-2-p150 accurate first-start rc=0 boot_s=93 cache_bytes=29010522813 files=574 samples: text=rc=0 image=rc=0 cxr=rc=0 
+2026-12-23T20:12:56+09:00 SMOKE medgemma-2-p150 accurate second-start rc=0 boot_s=25 cache_unchanged=yes
+2026-12-23T23:58:09+09:00 the smoked image tt-model/medgemma-2-p150:51d78ec3e6ae and the staged tt-model/medgemma-2-p150:ba59c8c718d0 have the same config and layers (identity 47114786719b): the smoke evidence applies

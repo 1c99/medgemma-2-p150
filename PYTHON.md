@@ -78,7 +78,8 @@ snapshot, then builds the backend.
 
 - `tt`: opens the chip (mesh 1x1, worker dispatch by default; `TT_DISPATCH_CORE_TYPE=eth` selects Ethernet
   dispatch), builds tt-metal's Gemma-4 text model (`models/demos/gemma4`) with the profile's precision and this
-  package's vision tower, and captures the decode trace. Converted device weights are cached under
+  package's vision tower. Each request captures its own decode trace and releases it when it ends. Converted device
+  weights are cached under
   `$MEDGEMMA2_CACHE/<revision>/<precision>` (default `~/.cache/tt_medgemma2/tt_cache`); the first start on new
   weights converts every layer, later starts read the cache. If any step after the device opens fails, the device is
   closed before the error is raised; there is no CPU fallback.
@@ -89,7 +90,10 @@ The serving profiles map to device precisions (`tt_medgemma2.api.PROFILES`, rows
 | profile | device precision |
 |---|---|
 | `accurate` (default) | every matmul weight in bfloat8_b; router, LM head and embedding in bf16 |
-| `fast` | the 128 experts per layer in bfloat4_b, the rest as `accurate` |
+| `fast` | the 128 experts per layer in bfloat4_b, the other weights as `accurate` |
+
+The table gives the weight formats. `accurate` also runs several ops at higher math precision than `fast`
+([docs/PERFORMANCE.md](https://github.com/1c99/medgemma-2-p150/blob/main/docs/PERFORMANCE.md#precision-profiles)).
 
 `MedGemma2.MODEL_NAME`, `ENV_PREFIX`, `DEFAULT_PROFILE`, `DEFAULT_SOURCE`, `MAX_NEW_TOKENS` and `MAX_IMAGE_PIXELS`
 hold the defaults; `tt_medgemma2.SOURCES` maps each source name to its repo and revision.

@@ -1,9 +1,12 @@
 # Performance: MedGemma 2 on Tenstorrent p150a
 
 Speed of this port on one Tenstorrent p150a in the test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16,
-Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`). The text below is the speed section of the model card
-(`tt-model.yaml`, `card.performance`), copied unchanged. File names in it are relative to
-[`packaging/evidence/p150/wavefive-r7-9700x/`](../packaging/evidence/p150/wavefive-r7-9700x/).
+Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`). The model card (`tt-model.yaml`, `card.performance`) gives the
+three headline rows; this page gives the full tables. File names on this page are relative to
+[`packaging/evidence/p150/wavefive-r7-9700x/`](../packaging/evidence/p150/wavefive-r7-9700x/). The `fast` column is
+from `serve/bench.fast.image_first_token.json` (vision tower, time to first token) and
+`fast/decode_trace.medgemma2.bfp4-experts.*.json` (prefill: median of `prefill_seconds_warm`; decode: the
+`text_question` trace).
 
 ## Precision profiles
 

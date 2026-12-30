@@ -15,7 +15,7 @@ Research use only. Not a medical device, not for diagnosis, and not for any clin
 
 | item | value |
 |---|---|
-| tt-metal | `https://github.com/tenstorrent/tt-metal.git` @ `18b718f8cc9c9f15ecec754e28489d1dc915dd81` (v0.81.0-rc1), unpatched; `models/demos/gemma4` is used as is, with two in-process attribute replacements (`tt_medgemma2/tt/model.py` `install_overlay`) |
+| tt-metal | `https://github.com/tenstorrent/tt-metal.git` @ `18b718f8cc9c9f15ecec754e28489d1dc915dd81` (v0.81.0-rc1), unpatched; the `models/demos/gemma4` files are not modified, and the `tt` backend replaces some of their functions and methods in-process when it builds the model (`tt_medgemma2/tt/model.py` `build`; `patches/README.md`) |
 | weights | `google/medgemma-2-26B-A4B-it` @ `7b3cfd24a9016d61812993108993b225c840f38e`, Health AI Developer Foundations terms, gated; weights, config, tokenizer, processor and chat-template files |
 | app | `tt_medgemma2.server.app:app` (uvicorn; the lifespan does weights, then device, then warm-up) |
 | device recipe | `ttnn.open_mesh_device(mesh_shape=MeshShape(1, 1), trace_region_size=200000000)` with worker dispatch; `TT_DISPATCH_CORE_TYPE=eth` adds `dispatch_core_config=DispatchCoreConfig(ETH)` (`code/tt_medgemma2/tt/session.py`) |
@@ -42,7 +42,8 @@ the chip until it exits, so never start the server from a process that has alrea
 Boot: weights (snapshot download at the pinned commit, or `MEDGEMMA2_WEIGHTS_DIR`), then the device open, the weight
 conversion into the tt weight cache (`$MEDGEMMA2_CACHE/<revision>/<precision>`, default
 `~/.cache/tt_medgemma2/tt_cache`; the first start converts all 30 layers, later starts read the cache), the vision
-tower, the decode-trace capture and the warm-up prompt. uvicorn logs `Application startup complete` after that. A
+tower and the warm-up prompt (each request captures its own decode trace and releases it when it ends). uvicorn logs
+`Application startup complete` after that. A
 startup failure closes the device, raises, and uvicorn exits non-zero; there is no CPU fallback. SIGTERM closes the
 chip under the model lock.
 
@@ -50,7 +51,8 @@ chip under the model lock.
 
 The fp32 CPU reference of the same weights behind the same app: the decoder layers are streamed from the shards
 (about 10 GB of RAM, minutes per answer, about 52 GB of weights on disk). The smoke test compares against the
-shipped `<sample>.reference.json`.
+`<sample>.<source>.reference.json`, which is not in this release, so it ends with `FAIL` on that check
+(`no fp32 CPU reference`); the server still answers and the other checks still run.
 
 ```bash
 uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -e '.[server,test]'
@@ -69,21 +71,21 @@ the working directory) and point `--out` outside it.
 # offline validation (no Docker, no device): must print VALID
 python -c "from tt_kernel.container_manifest import load_container_manifest as L; m=L('tt-model.yaml', check_sources=True); p=m.resolve_profile(); print('VALID', m.name, m.kind, p.hardware, p.mesh_device)"
 
-# build the image: requires amd64 + Docker; not run
+# build the image: requires amd64 + Docker
 tt-model package --container tt-model.yaml --out <build dir>
 
-# serve + smoke + stop, once per serve profile: requires amd64 + Docker + p150; not run
+# serve + smoke + stop, once per serve profile: requires amd64 + Docker + p150
 HF_TOKEN=<token of an account that accepted the terms> \
   bash code/scripts/container_smoke.sh <build dir>/medgemma-2-p150 20000 --profile accurate
 HF_TOKEN=... bash code/scripts/container_smoke.sh <build dir>/medgemma-2-p150 20000 --profile fast
 
-# publish: copy the overlay files onto the staged dir, then push: requires the owner; not run
+# publish: copy the overlay files onto the staged dir, then push: requires the owner
 rsync -a PYTHON.md SERVING.md tt-model.yaml pyproject.toml build_info.json examples media patches <build dir>/medgemma-2-p150/
 HF_TOKEN=... tt-model push <build dir>/medgemma-2-p150 --publish
 ```
 
-`container_smoke.sh` and `tt-model package --container` are written, not run: the image needs amd64 and Docker.
-Before publishing, the owner records the image in `build_info.json`. The
+`tt-model package` and `container_smoke.sh` need amd64 and Docker (the smoke also a p150). Before publishing, the owner records the image in `build_info.json` (the copy in the Hugging Face
+package records it). The
 published README.md is generated from the `card:` block of `tt-model.yaml`.
 
 ## 3. Request and response contract
@@ -151,7 +153,7 @@ non-finite logits (naming them).
   a time. Health and info probes still answer while they queue.
 - The container package sets `MEDGEMMA2_CACHE=/tensor-cache`, the host folder tt-model mounts there
   (`~/.cache/tt-model/medgemma-2-p150/tensors`), so the tt weight cache survives `tt-model stop`: the first start of
-  each profile converts every layer into it, later starts read it (checked by the v0.2.1 served smoke on 2026-12-23: on the test PC's p150a, with the weights already downloaded and the device kernel cache already partly built by earlier runs (792 MB before the `fast` start, 1117 MB before the `accurate` start), the first start took 85 s for `fast` and 93 s for `accurate` until the server was ready, a second start 16 s and 25 s; the second start rewrote no cache file; on a new machine the first start also compiles the device kernels and can take longer). Outside
+  each profile converts every layer into it, later starts read it (checked by the v0.2.1 served smoke on 2026-12-23: on the test PC's p150a, with the weights already downloaded and the device kernel cache already partly built by earlier runs (792 MB before the `fast` start, 1117 MB before the `accurate` start), the first start took 85 s for `fast` and 93 s for `accurate` until the server was ready, a second start 16 s and 25 s; the second start rewrote no cache file; on a new machine the first start also compiles the device kernels and can take longer; record, in the GitHub repository: `packaging/evidence/p150/wavefive-r7-9700x/serve/cache-smoke-2026-12-23/`). Outside
   the container the default is `~/.cache/tt_medgemma2/tt_cache`.
 - vLLM serving (`kind: vllm-plugin`) is not built: it would need a registered model class that applies this
   package's precision profiles and vision tower, and an image-block prefill mask in the paged attention path.

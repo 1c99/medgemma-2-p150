@@ -13,18 +13,18 @@ Model weights (not included in this repository)
   (https://developers.google.com/health-ai-developer-foundations/terms). The weights are downloaded at run time with
   your own Hugging Face token after you accept those terms on the model page, and are not redistributed here. Nor
   are tensors derived from them (device weight caches, fp32 goldens) or their chat template.
-  The *.medgemma2.reference.json sample files, eval result files and evidence logs contain outputs of this model.
+  The evidence files under packaging/evidence/ of the GitHub repository contain outputs of this model.
 
   Stand-in weights (MEDGEMMA2_SOURCE=gemma4): google/gemma-4-26B-A4B-it, commit
   4d7ae4984b7db7de8f8457170b3f1a419ee76d52 (https://huggingface.co/google/gemma-4-26B-A4B-it), Apache-2.0 with the
   Gemma 4 license page (https://ai.google.dev/gemma/docs/gemma_4_license), downloaded at run time and not
-  redistributed here. The *.gemma4.reference.json sample files contain outputs of that model.
+  redistributed here. Some of those evidence files are computed from outputs of that model.
   Paper: Gemma 4 technical report, arXiv:2607.02770.
 
 Third-party code used or followed
   tt-metal / TTNN v0.81.0-rc1 (18b718f8cc9c9f15ecec754e28489d1dc915dd81), Tenstorrent, Apache-2.0, unmodified.
-  tt-metal models/demos/gemma4, models/tt_transformers and models/common are used from tt-metal, Apache-2.0; two
-  attributes of models/demos/gemma4 modules are replaced in-process at run time (patches/README.md).
+  tt-metal models/demos/gemma4, models/tt_transformers and models/common are used from tt-metal, Apache-2.0; some
+  functions and methods of models/demos/gemma4 modules are replaced in-process at run time (patches/README.md).
   The MedQA prompt template and answer prefix of the eval come from Google-Health/medgemma
   (https://github.com/Google-Health/medgemma), Apache-2.0.
   Hugging Face transformers (Gemma 4 modules, the fp32 CPU reference), Apache-2.0, a dependency.

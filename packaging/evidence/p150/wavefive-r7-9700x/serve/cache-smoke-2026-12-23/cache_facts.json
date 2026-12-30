@@ -1,0 +1,97 @@
+{
+ "image": {
+  "tag": "tt-model/medgemma-2-p150:51d78ec3e6ae",
+  "digest": "sha256:51d78ec3e6ae4c9e62d7bccc094d34100873cfd18d4042763711e645ef790c76"
+ },
+ "memory_cap": "24g",
+ "fast": {
+  "measured": "2026-12-23T20:10:17+0900",
+  "precision": "bfp4-experts",
+  "host_cache_dir": "~/.cache/tt-model/medgemma-2-p150/tensors",
+  "cache_subdir": "~/.cache/tt-model/medgemma-2-p150/tensors/7b3cfd24a9016d61812993108993b225c840f38e/bfp4-experts",
+  "cache_existed_before": false,
+  "files_before": 0,
+  "first_start": {
+   "rc": 0,
+   "boot_s": 85,
+   "container_state": "oom_killed=false status=running exit=0 memory=25769803776 memory_swap=25769803776",
+   "samples": [
+    [
+     "text",
+     "rc=0"
+    ],
+    [
+     "image",
+     "rc=0"
+    ],
+    [
+     "cxr",
+     "rc=0"
+    ]
+   ],
+   "cache_files_written": 574,
+   "cache_bytes_written": 17591530181,
+   "in_cache_subdir": 574
+  },
+  "second_start": {
+   "rc": 0,
+   "boot_s": 16,
+   "container_state": "oom_killed=false status=running exit=0 memory=25769803776 memory_swap=25769803776",
+   "samples": [
+    [
+     "text",
+     "rc=0"
+    ]
+   ],
+   "cache_unchanged": true,
+   "files_added": 0,
+   "files_removed": 0,
+   "files_rewritten": 0
+  }
+ },
+ "accurate": {
+  "measured": "2026-12-23T20:12:56+0900",
+  "precision": "bfp8",
+  "host_cache_dir": "~/.cache/tt-model/medgemma-2-p150/tensors",
+  "cache_subdir": "~/.cache/tt-model/medgemma-2-p150/tensors/7b3cfd24a9016d61812993108993b225c840f38e/bfp8",
+  "cache_existed_before": false,
+  "files_before": 0,
+  "first_start": {
+   "rc": 0,
+   "boot_s": 93,
+   "container_state": "oom_killed=false status=running exit=0 memory=25769803776 memory_swap=25769803776",
+   "samples": [
+    [
+     "text",
+     "rc=0"
+    ],
+    [
+     "image",
+     "rc=0"
+    ],
+    [
+     "cxr",
+     "rc=0"
+    ]
+   ],
+   "cache_files_written": 574,
+   "cache_bytes_written": 29010522813,
+   "in_cache_subdir": 574
+  },
+  "second_start": {
+   "rc": 0,
+   "boot_s": 25,
+   "container_state": "oom_killed=false status=running exit=0 memory=25769803776 memory_swap=25769803776",
+   "samples": [
+    [
+     "text",
+     "rc=0"
+    ]
+   ],
+   "cache_unchanged": true,
+   "files_added": 0,
+   "files_removed": 0,
+   "files_rewritten": 0
+  }
+ }
+}
